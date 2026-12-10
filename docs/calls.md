@@ -175,7 +175,7 @@ Not PQ, but it sets the Hegotá clock.
 |---|---|---|
 | Dec 11 | PQ-CL #9 | FastPath. hegota-devnet-0 launches. leanSPHINCS freeze. |
 | Dec 14 | ACDT #107 | Devnet status |
-| Dec 15 | PQ-EL #2 | Glamsterdam on Hoodi the same day |
+| Dec 15 | PQAI Community Call: App and Wallet Impact | 14:00 UTC. One-time call, posted Dec 10 ([pm #2343](https://github.com/ethereum/pm/issues/2343)). Overview of the migration EIPs, EIP-8151 breaking changes, frames' ecosystem impact, Q&A. No PQ-EL #2 agenda is posted as of Dec 10. Glamsterdam on Hoodi the same day. |
 | Dec 15 | PQ-CL | Maybe the consensus-path choice |
 | Dec 17 | ACDE #251 | **Final Hegotá scope** |
 | Dec 22 | ACDC #194 (confirmed, 14:00 UTC) | Maybe the consensus-path choice |

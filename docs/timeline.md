@@ -13,7 +13,7 @@ Newest first. Add a line whenever something changes.
 | Dec 22, 2026 | Possible special ACDC to pick the consensus path |
 | ~Dec 19, 2026 | Core devs pick the fork path for PQ accounts (Q1, Q2 or Q3) |
 | Dec 17, 2026 | ACDE #251 — final Hegotá scope |
-| Dec 15, 2026 | Glamsterdam on Hoodi testnet |
+| Dec 15, 2026 | Glamsterdam on Hoodi testnet. PQAI Community Call for apps and wallets, 14:00 UTC ([pm #2343](https://github.com/ethereum/pm/issues/2343)). |
 | Dec 11, 2026 | hegota-devnet-0. PQ-CL breakout #9. |
 
 ## December 2026

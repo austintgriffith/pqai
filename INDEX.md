@@ -42,7 +42,7 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 |---|---|
 | Dec 11 | PQ-CL #9. hegota-devnet-0. leanSPHINCS parameter freeze. |
 | Dec 14 | ACDT #107 |
-| Dec 15 | Glamsterdam on Hoodi. PQ-EL #2. |
+| Dec 15 | Glamsterdam on Hoodi. [PQAI Community Call: App and Wallet Impact](https://github.com/ethereum/pm/issues/2343), 14:00 UTC, 90 min. Agenda: the migration EIPs, EIP-8151 breaking changes, frames' impact on apps. No PQ-EL #2 agenda is posted. |
 | Dec 17 | ACDE #251: final Hegotá scope, EIP-7851 |
 | Dec 22 | ACDC #194, 14:00 UTC |
 | Jan 26, 2027 | Glamsterdam mainnet |
