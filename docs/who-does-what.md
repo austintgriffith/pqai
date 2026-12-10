@@ -65,8 +65,10 @@ Note the split in tone. The EF site says plan around H1 2027. Drake says big cus
 - I\*: switch to signing with it. **Validators with no registered PQ key get exited at the fork.**
 - Keys are stateful: "one key must never sign from two machines."
 - You register with your **withdrawal address**, not your validator key (PQ-CL #1).
-- Registration may be limited to 0x02 (compounding) validators. If so, a 0x01 validator has to convert first and a 0x00 validator has to set a withdrawal address first. This is being fought over. See [calls](calls.md).
+- The EIP-8483 text (Dec 10) says only 0x02 (compounding) validators can register. A 0x01 validator converts first; a 0x00 validator sets a withdrawal address first. This was argued on the calls. See [calls](calls.md).
 - Miss registration and you are exited at the fork. Funds come back after about 72 days.
+- **Still on 0x00 credentials at the switch fork: funds are locked** (EIP-8530 draft). BLS-signed credential changes stop working then. Fix it before.
+- Use one leanXMSS key per validator per network. Signing the registration proof twice with one key weakens it (EIP-8483).
 - If pq-orbit ships: small validators attest rarely, with rewards and penalties scaled up. More variance, same expected return.
 - Bandwidth and hardware needs go up. Numbers not final.
 

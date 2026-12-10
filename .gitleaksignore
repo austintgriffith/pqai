@@ -6,3 +6,12 @@ sources/calls/pqel/2026-12-08_001/chat.txt:bip39-mnemonic:1133
 sources/calls/pqcl/2026-11-17_001/transcript_corrected.vtt:bip39-mnemonic:619
 sources/calls/pqcl/2026-11-17_001/transcript_corrected.vtt:bip39-mnemonic:667
 sources/calls/pqcl/2026-11-17_001/transcript_corrected.vtt:bip39-mnemonic:3451
+# Public EIP texts: prose lines and a published deployment transaction hash (read by hand 2026-12-10)
+sources/eips/eip-8288.md:bip39-mnemonic:460
+sources/eips/eip-8141.md:ethereum-private-key-bare:431
+sources/eips/eip-8141.md:bip39-mnemonic:599
+sources/eips/eip-8141.md:bip39-mnemonic:693
+sources/eips/eip-8141.md:bip39-mnemonic:1036
+sources/eips/eip-8141.md:bip39-mnemonic:1385
+sources/eips/eip-8141.md:bip39-mnemonic:1469
+sources/eips/eip-8141.md:bip39-mnemonic:1765

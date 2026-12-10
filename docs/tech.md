@@ -75,39 +75,114 @@ Proposals that exist:
 
 ## Frame transactions (EIP-8141)
 
-The execution-layer piece. A new transaction type made of frames:
+*Read from the [EIP text](https://eips.ethereum.org/EIPS/eip-8141) on 2026-12-10 (copy in `sources/eips/`). Status: Draft. It lists EIP-7851 as a requirement.*
 
-- **VERIFY frame** — the account's own code checks the signature. This is what breaks the hard link to secp256k1. Any scheme the code can verify works.
-- **SENDER frame** — does the actual action. Can also rotate the signer.
-- Existing EOAs get default code so they can use frames with their current key.
+A new transaction type (`0x06`). It has no signature field. It is a list of up to 64 frames, and each frame has a mode:
+
+| Mode | What it does |
+|---|---|
+| **PROOF** | Carries a signature or proof and names a verifier. Says "this key signed this message". Must come first. |
+| **VERIFY** | Read-only call into the account (or a paymaster). The code checks which claims were proved, then calls `APPROVE` for execution, payment or both. If it fails, the transaction is invalid. |
+| **SENDER** | The actual call, made as the account. Only runs after approval. |
+| **DEFAULT** | A call from a fixed entry-point address. Used to deploy the account or for a paymaster's clean-up. |
+
+Things I had wrong or missing before reading it:
+
+- **Signatures live in proof frames, not in the account's code.** The account's VERIFY code never sees the signature. It asks `HASCLAIM(verifier, key, message)` and gets yes or no. This is what lets a later fork remove the signature from the transaction and replace it with one proof per block.
+- **Three built-in verifiers:** secp256k1 (3,000 gas), P-256 (6,900), leanSPHINCS (13,200). They are not precompiles. Only a proof frame can use them; a contract can't call them. Addresses `0x81a1`–`0x81a3` are devnet placeholders.
+- **Any contract can be a verifier too**, if it is pure: no storage reads, no calls except to precompiles. So other schemes (Falcon, a STARK) work without a fork, at full EVM cost.
+- **A plain EOA works as is.** An account with no code gets "default code": it approves if the transaction proves a secp256k1 signature from that address.
+- **One-transaction migration is in the spec** (Example 1c). Frame 0 proves the old ECDSA key. Frame 1 proves the new leanSPHINCS key. Then a "set-delegate" call turns ECDSA off and points the account at wallet code, and the next frame stores the new key. The last two are an atomic batch: if setup fails, ECDSA stays on.
+- **Batches.** Frames can be flagged as an atomic batch (approve + swap, both or neither).
+- **Paymasters** are a second VERIFY frame that approves payment. Any EOA can be one.
+- **The signature bytes are not signed.** The signed hash covers the claim and the proof's length, not the proof. A relay can swap in another valid proof, so the transaction hash can change. Code must rely on claims, never on proof bytes.
+- **Public mempool limit:** validation, proofs included, must fit in 100,000 gas. A STARK checked by a contract won't fit, so it can't use the public mempool.
+- **Wallets must estimate gas per frame, in two kinds** (execution and state), and set one `max_fee` in wei. A proof frame is charged its full limit.
+- `tx.origin` is the frame's caller, not the old meaning.
 
 What Frames does and does not do:
 
 - It lets an account pick a new signature scheme. "They do not choose one or migrate anyone automatically."
 - An account can keep its address, history and tokens when it moves to PQ.
-- It also gives key rotation, separate recovery keys, scoped access.
 - By itself it is not post-quantum. The tracking site says: "EIP-8141 is necessary but not sufficient."
 
-**Vitalik's take (Dec 3):** the protocol side is simple and well understood. Most of the work is in wallets. The hard part is one standard leanSPHINCS smart-contract wallet, formally verified, with normal everyday features. That work is underway. SPHINCS can be verified in plain EVM today, so a dedicated leanSPHINCS frame is "not strictly necessary," but it makes accounts created now get cheaper automatically once aggregation (EIP-8288) lands. ([Crypto Briefing](https://cryptobriefing.com/ethereum-pqai-eip-8141-leansphincs-wallet/))
+**leanSPHINCS in the EIP text:** 7,740-byte signature, 32-byte public key (16-byte seed + 16-byte root), 13,200 gas (515 Keccak permutations), at most 2^30 signatures per key, pinned to a commit of the leanVM repo. The [lean-sphincs repo](https://github.com/ethereum/lean-sphincs) has a newer set: 5,646 bytes, 36-byte key, 340,000 signatures. The EIP has not been updated to it.
+
+**Vitalik's take (Dec 3):** the protocol side is simple and well understood. Most of the work is in wallets. The hard part is one standard leanSPHINCS smart-contract wallet, formally verified, with normal everyday features. ([Crypto Briefing](https://cryptobriefing.com/ethereum-pqai-eip-8141-leansphincs-wallet/))
 
 ## Retiring the old key
 
+*Read from the EIP texts on 2026-12-10. All three are Drafts.*
+
 Adding a PQ key is half the job. The old ECDSA key still works until you kill it. Two paths have to be closed:
 
-1. **Transaction level.** The old key must not be able to send transactions. Candidate: SETSELFDELEGATE (EIP-7851). Earlier candidate: SETCODEFROM (EIP-8298).
-2. **Contract level.** Contracts that call `ecrecover` (permits, for example) still accept the old key. EIP-8151 makes `ecRecover` return nothing for migrated accounts. Custom verifiers need their own handling.
+**1. Transactions — [EIP-7851](https://eips.ethereum.org/EIPS/eip-7851), SETSELFDELEGATE.**
+
+- Today a delegated EOA's code is `0xef0100 || address`. This adds a second form, `0xef0101 || address`: same delegation, ECDSA off.
+- With `0xef0101`, the old key can't send transactions or sign new EIP-7702 delegations. The mempool rejects them.
+- It can never be turned back on. The wallet code can still point the account at different code later.
+- Two ways in: wallet code runs the new opcode, or (for a plain EOA) the frame transaction's set-delegate call does it.
+- Ways to brick the account, all permanent: delegate to an address with no code, to a precompile, or to another delegated account. Whoever can later deploy code at the delegate address controls the account. Wallets must check.
+- It does **not** stop contracts that check ECDSA themselves (`permit`). That is EIP-8151.
+
+**2. Contracts — [EIP-8151](https://eips.ethereum.org/EIPS/eip-8151), restricted `ecRecover`.**
+
+- `ecRecover` returns nothing if the recovered address holds code other than a plain `0xef0100` delegation. A migrated account (`0xef0101` or real code) is rejected.
+- Exception ("vouch"): the account's own code can mark one exact signature as valid for the rest of the transaction. This keeps old multisigs with fixed owner lists usable.
+- Costs more gas: 6,100 cold, 3,200 warm (was 3,000). **A contract that forwards exactly 3,000 gas to `ecrecover` breaks for every valid signature.**
+- Does not cover contracts with their own ECDSA code in Solidity.
+- L2s that re-run `ecrecover` in fault proofs must apply the same check with their own state.
+
+**Still open after both:** `HASCLAIM` does not look at account code, so a contract that tests a secp256k1 claim (a paymaster the account owns, say) keeps accepting the old key. The EIP tells owners to withdraw first.
+
+**The alternative — [EIP-8298](https://eips.ethereum.org/EIPS/eip-8298), SETCODEFROM.** Instead of a delegation flag, the account takes real contract code copied from a deployed template. ECDSA then stops under the existing rule that accounts with code can't sign transactions. Also gives cheap clones and in-place upgrades. EIP-7851 and EIP-8298 both claim opcode `0xA7`. EIP-7851's text says a later fork may add SETCODEFROM on top. PQ-EL #1 (Dec 8) preferred 7851; no call has ratified it.
 
 **EIP-7702 delegation alone does not make you quantum-safe.** The ECDSA key keeps authority.
 
-## Cost
+## Cost per send
 
-- One leanSPHINCS check measured at about 60k gas of VERIFY work.
-- With the EIP-8288 scheme, 3,000 gas.
-- Falcon-512 in plain EVM: over 1M gas.
-- Ephemeral-key approach: about 136k gas per ERC-20 transfer.
-- pq-orbit at 8k attesters: about 0.55 MB of signatures per slot. Block cap 1,024 signatures, about 2.2 MB.
+*My arithmetic from the EIP-8141 gas rules, 2026-12-10. Draft numbers; they will move.*
 
-These are from [eip8141.io](https://eip8141.io/pq-roadmap) and [pq-orbit](https://ethlabs.org/writings/pq-orbit.html). Parameters are not frozen, so expect them to move.
+A frame transaction pays the larger of (a) normal gas or (b) a floor of 12,000 + 64 gas per byte. For a multi-kilobyte signature the floor always wins, so **the cost is the signature's size, not the checking.**
+
+| Send ETH from... | Signature | Gas, about | At 1 gwei |
+|---|---|---|---|
+| EOA, frame transaction, ECDSA | 65 bytes | 27,000 | 0.00003 ETH |
+| PQ account, leanSPHINCS as in EIP-8141 | 7,740 bytes | 516,000 | 0.0005 ETH |
+| PQ account, leanSPHINCS as in the repo | 5,646 bytes | 382,000 | 0.0004 ETH |
+| PQ account, after aggregation (EIP-8288) | not in the block | roughly 50,000 | 0.00005 ETH |
+
+- Checking a leanSPHINCS signature natively is 13,200 gas. That is 3% of the bill.
+- EIP-8288 charges 3,000 gas per signature plus 30,000 per dependency for the block proof. Its draft still uses its own frame mode (5) and has not been lined up with EIP-8141's proof frames.
+- Before the fork, in a smart account: the Solidity verifier is ≤82,988 gas to run plus a 390,040-gas data floor (lean-sphincs README). Measured on Base: 367,119 gas a send ([implementations](implementations.md)).
+- A block is also limited by bytes. 5.6 KB per transaction is the network cost until aggregation ships.
+
+Other numbers: Falcon-512 in plain EVM is over 1M gas. pq-orbit at 8k attesters is about 0.55 MB of signatures per slot ([eip8141.io](https://eip8141.io/pq-roadmap), [pq-orbit](https://ethlabs.org/writings/pq-orbit.html)).
+
+## Validators: registering and switching
+
+*Read from [EIP-8483](https://eips.ethereum.org/EIPS/eip-8483) and [EIP-8530](https://eips.ethereum.org/EIPS/eip-8530) on 2026-12-10. Both Drafts.*
+
+**EIP-8483 (in Hegotá): register a PQ key.**
+
+- The validator's **withdrawal address** calls a system contract with 72 bytes: a 36-byte leanXMSS public key and 36 bytes meant for randomness (VRF) data. Builders register 36 bytes.
+- The BLS key is not used. That is the point: once BLS is in doubt, a BLS-signed "here is my new key" proves nothing.
+- Needs a 1,894-byte proof that you hold the key. Fee 0.0005 ETH until the fork (provisional), then a moving fee.
+- **Only `0x02` (compounding) validators can register.** `0x00` and `0x01` must convert first.
+- You can register again to replace it. What counts is what is registered when the switch fork activates.
+- The contract can be deployed and used before the fork.
+- Trap: the proof always uses the key's first one-time slot. Signing two different proofs with one key (two validators, testnet and mainnet, or a re-signed replacement) weakens it. One key per validator per network.
+
+**EIP-8530 (Izar candidate): switch from BLS to XMSS.**
+
+- At the fork, registered validators switch keys. **Unregistered validators are exited**, and can withdraw only after a long delay.
+- **Validators still on `0x00` credentials have no withdrawal address, so their funds are locked.** BLS-signed credential changes stop being accepted.
+- Aggregate signatures become STARK proofs. One proof per block.
+- Committees per slot drop from 64 to 16. Four assigned aggregators each. Attestations are included two slots later, not one.
+- Deposits are no longer signed.
+- **Sync committees and the light-client protocol are removed.** Light clients and bridges built on them stop at the fork. The EIP points to optional execution proofs (EIP-8025) instead.
+- Running one key on two machines, or restoring without the slashing-protection history, can leak the key.
+- Offences from just before the fork can't be slashed in protocol; the plan is a social slashing by hard fork.
 
 ## Bunker mode — what works today
 
@@ -125,15 +200,17 @@ One gap: a public key is visible in the mempool between broadcast and inclusion.
 
 | EIP | What | Status (Dec 10) |
 |---|---|---|
-| 8141 | Frame transactions | Scheduled for Hegotá, headliner |
-| 8288 | Signature/proof aggregation in the mempool | Merged. Targeted at I\*. |
-| 7851 | SETSELFDELEGATE — retire the EOA key | Declined Sept 10, now the candidate again. Ratification pending. |
-| 8298 | SETCODEFROM — earlier candidate for the same job | Replaced as candidate Dec 8 |
-| 8151 | Restricted `ecRecover` | Considered for Hegotá. Flagged high-risk. Dec 9: exception added so a migrated wallet can vouch for one permit-style signature per transaction. |
-| 8483 | Validator PQ key registration | Proposed for Hegotá |
+| 8141 | Frame transactions. Read. | Scheduled for Hegotá, headliner. Draft. |
+| 8288 | One recursive STARK per block stands in for signatures and proofs. Read in part. | Draft. Targeted at Izar. |
+| 7851 | SETSELFDELEGATE — retire the EOA key. Read. | Declined Sept 10, now the candidate again. EIP-8141 requires it. Ratification pending. |
+| 8298 | SETCODEFROM — copy real code onto the account. Read. | Replaced as candidate Dec 8 |
+| 8151 | Restricted `ecRecover`. Read. | Considered for Hegotá. Flagged high-risk. Dec 9: exception added so a migrated wallet can vouch for one permit-style signature per transaction. |
+| 8483 | Validator and builder PQ key registration. Read. | Scheduled for Hegotá (ACDC #193) |
 | 8450 | PQ consensus key registry | Draft |
-| 8365 | No new BLS withdrawal credentials | Considered for Hegotá |
-| 8310 | Recovery and backup for stateful keys | Referenced by EF guidance |
+| 8365 | Reject deposits that create new `0x00` validators | Scheduled for Hegotá (ACDC #193) |
+| 8433 | Exit remaining `0x00` validators after a grace period | Moved to Izar (ACDC #193) |
+| 8015 | Remove old deposit and eth1data fields | Scheduled for Hegotá |
+| 8310 | Keystore format for stateful keys (XMSS) | Draft. Referenced by EF guidance |
 | 8479 | PQ data availability (hash-based blob commitments) | Draft. I\*. |
 | 8292 | PQ attestation aggregator | Not in any fork |
 | 8425 | Quantum Freeze (emergency) | Merged |
@@ -141,11 +218,11 @@ One gap: a public key is visible in the mempool between broadcast and inclusion.
 | 8512 | eth/74 messages to fetch proofs | Merged |
 | 8215 | Hash-committed accounts | Open |
 | 8250 / 8272 | Keyed nonces / recent roots for frames. Help privacy apps. | Lined up |
-| 8530 | Breaks sync-committee light clients and bridges | Research |
+| 8530 | Replace BLS with XMSS in consensus. Removes sync committees. Read. | Draft. Izar candidate. |
 | 8355 / 8051 / 8052 | ML-DSA / Dilithium / Falcon | Declined or research |
-| 7805 | FOCIL | Being removed from Hegotá |
+| 7805 | FOCIL | Declined for Hegotá (ACDC #193) |
 | 8198 | Quick Slots | Declined |
 | 7732 / 7928 | ePBS / block-level access lists | Glamsterdam |
 | 7702 | EOA delegation | Live. Not PQ by itself. |
 
-I have these from summaries, not from reading each EIP. See [open questions](open-questions.md).
+Rows marked "Read" I read in the EIP text on Dec 10 (copies in `sources/eips/`). The rest are from summaries. Every EIP here is still a Draft; "scheduled" is a call decision, not an EIP status.

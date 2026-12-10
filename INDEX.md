@@ -21,6 +21,7 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | Killing the old key | EIP-7851 SETSELFDELEGATE picked over EIP-8298 SETCODEFROM at PQ-EL #1. Not ratified. | PQ-EL #1 | `docs/tech.md` |
 | Izar (was I\*) | Consensus fork. Validators move to leanXMSS. Path not chosen: pq-gasper or pq-orbit. Headliner decided in January. | ACDC #193 | `docs/forks.md` |
 | leanSPHINCS | 5,646-byte signature, 36-byte key in the repo. EIP-8141 still says 7,740 and 32. Under audit. | `ethereum/lean-sphincs`, EIP-8141 | `docs/implementations.md` |
+| Cost per send | About 380K–520K gas for a PQ send in Hegotá. The signature's bytes are the cost, not the check (13,200 gas). | EIP-8141, my arithmetic | `docs/tech.md` |
 | leanXMSS | 1.8 KiB signatures. Without aggregation, 4K–16K attesters. | ACDC #193 | `docs/tech.md` |
 | Accounts today | Two no-fork options: a leanSPHINCS smart account, or the Bunker Mode Account. Neither audited. | public repos | `docs/implementations.md` |
 | Threat | AI labs say models found weaknesses; no method public. BN254 treated as broken. | Drake, EF | `docs/threat.md` |
@@ -54,6 +55,7 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | `docs/open-questions.md` | What is open, what I have not verified |
 | `RESOURCES.md` | Every good source and what it is good for |
 | `sources/calls/INDEX.md` | All 29 calls since Nov 10 with decisions. Transcripts next to it. |
+| `sources/eips/` | Primary EIP texts, fetched Dec 10 |
 | `sources/tweets/` | 22 full tweets and an index of 83 from the X search |
 | `tools/sync_calls.py` | Pulls new call files, rebuilds the call index |
 | `private/INDEX.md` | Index of private material. Gitignored. Never copied to public docs. |
@@ -72,5 +74,5 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 
 ## Not done
 
-- Read primary EIP texts (7851, 8151, 8288, 8483). EIP-8141 partly read.
+- EIP-8288 read only in part. EIPs 8365, 8433, 8015, 8148, 8310, 7819 saved in `sources/eips/`, headers read only.
 - Leo Glisic's 16-part EOA migration thread. Forkcast per-audience views.
