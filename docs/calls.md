@@ -182,15 +182,6 @@ Not PQ, but it sets the Hegotá clock.
 
 ## How to refresh this
 
-No login needed.
+Run `python3 tools/sync_calls.py`. It downloads any new call files from Forkcast into `sources/calls/` and rebuilds [`sources/calls/INDEX.md`](../sources/calls/INDEX.md), which lists every call with its decisions. Then update this page from the new entries.
 
-```sh
-# every call
-curl -s https://forkcast.org/api/calls.json
-# one call's files: tldr.json, key_decisions.json, transcript_corrected.vtt, chat.txt
-curl -s https://forkcast.org/artifacts/acde/2026-12-03_250/tldr.json
-# upcoming agendas
-gh issue list --repo ethereum/pm --state open
-```
-
-The page at forkcast.org is JavaScript, so fetch these files, not the page. Backup copies live in `ethereum/pm` under `.github/ACDbot/artifacts/`.
+Raw endpoints, if needed: `https://forkcast.org/api/calls.json` and `https://forkcast.org/artifacts/{series}/{date}_{number}/{tldr.json,key_decisions.json,transcript_corrected.vtt,chat.txt}`. Agendas: `gh issue list --repo ethereum/pm`.

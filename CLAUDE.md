@@ -11,7 +11,8 @@ Austin's public notes on Ethereum's PQAI (post-quantum + post-AI) transition.
 - **Keep `RESOURCES.md` current.** Any time a source turns out to be good, add it with a one-line note on what it's good for.
 - Every claim in `docs/` needs a source link and a date. This topic changes weekly. Say "as of <date>".
 - Mark what is decided vs proposed vs someone's guess. Core dev calls decide; blog posts and tweets propose.
-- Core dev calls: fetch fresh from forkcast (recipe at the bottom of `docs/calls.md`). Only the last few weeks matter. Summaries are AI-written; check the transcript before stating something as fact.
+- **Core dev calls are stored locally. Answer from them, don't crawl first.** Transcripts, chats and summaries live in `sources/calls/`; the index is `sources/calls/INDEX.md`. At the start of every session run `python3 tools/sync_calls.py` (it only downloads what is new), read the new entries, fold them into `docs/calls.md` and the other docs, commit. Summaries are AI-written; check the transcript before stating something as fact. If the secret scanner flags a transcript line, read the line; add it to `.gitleaksignore` only if it is plainly a spoken sentence.
+- Same habit for private sources: at session start check Austin's recorded calls for new PQ meetings and save transcripts and notes to `private/calls/`. Digest: `private/calls/SUMMARY.notes.md`.
 - When new info contradicts a doc, fix the doc and add a line to `docs/timeline.md`.
 - Plain English, short sentences.
 
@@ -20,5 +21,6 @@ Austin's public notes on Ethereum's PQAI (post-quantum + post-AI) transition.
 - `README.md` — the short version and current status
 - `docs/` — the understanding, by topic
 - `RESOURCES.md` — running list of good sources
-- `sources/` — saved public material
+- `sources/` — saved public material (`sources/calls/` = core dev call transcripts + index)
+- `tools/sync_calls.py` — pulls new call files from Forkcast and rebuilds the index
 - `private/` — gitignored

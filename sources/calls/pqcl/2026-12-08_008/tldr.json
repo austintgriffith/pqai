@@ -1,0 +1,119 @@
+{
+  "meeting": "PQ-CL Breakout #8 - December 8, 2026",
+  "highlights": {
+    "testing_progress": [
+      {
+        "timestamp": "00:06:47",
+        "highlight": "PQ devnet 2 launched today; early missing slots were a setup issue, now resolved; some orphan blocks not yet explained; Sam analyzing, wants it kept up at least 12 hours"
+      },
+      {
+        "timestamp": "00:09:23",
+        "highlight": "Kamil: fewer than 4 aggregates per subnet in practice \u2014 an early aggregator covers all subnet signatures and later aggregators send nothing, so the worst case isn't exercised; Justin: working as intended with staggered aggregation"
+      },
+      {
+        "timestamp": "00:11:53",
+        "highlight": "Mark: initial bandwidth results show capped nodes with ~200ms delay at 8 committees per slot; 16-committee geometry (most stressful) runs next"
+      }
+    ],
+    "pqcl_fast_path_proposal": [
+      {
+        "timestamp": "00:13:52",
+        "highlight": "Francesco's PQCL FastPath: drop leanVM aggregation and fancier networking; only the top-N validators by stake (e.g. 16K) attest; the rest still propose, join the PTC and get most of their rewards until leanVM ships"
+      },
+      {
+        "timestamp": "00:17:49",
+        "highlight": "Optional one-time consolidation at the fork: validators sharing a withdrawal credential register the same PQ pubkey and are merged, using PQ registration as the forcing function"
+      },
+      {
+        "timestamp": "00:20:40",
+        "highlight": "Greg K (Lido): PQ registrations were planned for 0x02 only, but CSM validators are 0x01; registration steps and milestones need fleshing out soon"
+      },
+      {
+        "timestamp": "00:25:15",
+        "highlight": "Oisin: raising max EB is the biggest lever; top 30 operators run 66% of validators and 73% of stake, while 7,252 small operators hold 3.4% of stake"
+      },
+      {
+        "timestamp": "00:27:16",
+        "highlight": "Potuz: removing aggregates raises serious fork-choice issues \u2014 a 1MB block fits one attestation for 16K validators, but healing forks needs 3\u20134; doubts >5K validators without deep P2P changes"
+      },
+      {
+        "timestamp": "00:51:39",
+        "highlight": "Potuz supports FastPath and forking post-PQ ASAP without leanVM, but sees the staking-landscape change as the biggest danger (CSM operators would be gone)"
+      },
+      {
+        "timestamp": "01:01:44",
+        "highlight": "Potuz: slashing to be disabled for attesters but kept for proposers; knows of no strong low-stake fork-choice attack without colluding proposers"
+      }
+    ],
+    "pq_gasper_vs_fast_path": [
+      {
+        "timestamp": "00:31:07",
+        "highlight": "Barnab\u00e9: every blocker to a fast PQ transition has fallen away so far; argues against blocking the PQ transition on leanVM"
+      },
+      {
+        "timestamp": "00:56:32",
+        "highlight": "Justin proposes keeping PQ Gasper the default while FastPath gets its own spec branch and maybe devnets; consider switching if it looks feasible in about a week"
+      },
+      {
+        "timestamp": "00:57:11",
+        "highlight": "Barnab\u00e9 estimates FastPath reaches mainnet at least a quarter sooner than waiting for leanVM"
+      },
+      {
+        "timestamp": "00:57:46",
+        "highlight": "Ben: give the community a genuine choice between PQ Gasper and FastPath with timelines attached, rather than strong-arming a drastic change"
+      },
+      {
+        "timestamp": "01:06:27",
+        "highlight": "danny: assume the threats are real and compounding; move on extremely accelerated timelines. Ben's counterpoint: don't gut the validator set so far that Ethereum isn't worth defending"
+      },
+      {
+        "timestamp": "01:08:35",
+        "highlight": "When to decide is open: ACDC in two weeks falls on Christmas Eve; options are next week's PQCL (Tue Dec 15) or an irregular ACDC on Tue Dec 22; Potuz expects next week to present options rather than decide"
+      }
+    ],
+    "hegota_zero_devnet": [
+      {
+        "timestamp": "01:17:32",
+        "highlight": "Ansgar asked when CL clients can ship Hegota-0; Prysm says it's ready (PR open); Nimbus targets the agreed Friday on its trunk branch; today not feasible"
+      },
+      {
+        "timestamp": "01:19:12",
+        "highlight": "Justin: likely consensus-specs release Thursday with the updated Heze spec for clients to test against"
+      }
+    ],
+    "xmss_signature_spec": [
+      {
+        "timestamp": "01:14:04",
+        "highlight": "Tom aims to freeze XMSS (at least its shape) today, with a release; blog post timing isn't his call"
+      }
+    ]
+  },
+  "action_items": [
+    {
+      "timestamp": "01:08:12",
+      "action": "Evaluate the FastPath specs, prototype it, and possibly launch a devnet",
+      "owner": "Justin Traglia / CL client teams"
+    },
+    {
+      "timestamp": "01:15:50",
+      "action": "Determine the maximum CL block size broadcastable in time (and whether chunking is needed) and how attestation propagation changes without aggregates",
+      "owner": "P2P researchers"
+    },
+    {
+      "timestamp": "01:13:08",
+      "action": "Write up the FastPath proposal and widen community consultation",
+      "owner": "Caspar, Barnab\u00e9 Monnot, Francesco D'Amato"
+    }
+  ],
+  "decisions": [],
+  "targets": [
+    {
+      "timestamp": "01:19:12",
+      "target": "consensus-specs release with updated Heze spec \u2014 Thursday, December 10, 2026"
+    },
+    {
+      "timestamp": "01:20:51",
+      "target": "Hegota-0 devnet launch \u2014 Friday, December 11, 2026"
+    }
+  ]
+}

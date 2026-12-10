@@ -1,0 +1,8 @@
+# False positives: plain English sentences in public core dev call transcripts,
+# matched by the seed-phrase rule. Each line was read by hand on 2026-12-10.
+sources/calls/pqcl/2026-11-27_005/transcript_corrected.vtt:bip39-mnemonic:793
+sources/calls/pqcl/2026-11-27_005/transcript_corrected.vtt:bip39-mnemonic:1453
+sources/calls/pqel/2026-12-08_001/chat.txt:bip39-mnemonic:1133
+sources/calls/pqcl/2026-11-17_001/transcript_corrected.vtt:bip39-mnemonic:619
+sources/calls/pqcl/2026-11-17_001/transcript_corrected.vtt:bip39-mnemonic:667
+sources/calls/pqcl/2026-11-17_001/transcript_corrected.vtt:bip39-mnemonic:3451
