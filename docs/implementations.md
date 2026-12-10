@@ -83,3 +83,53 @@ The account never checks a signature for ERC-1271. A hash is valid only after `a
 | Extra cost per transaction | About 390K gas calldata before Hegotá | About 30K gas |
 | Offchain signatures | Through ERC-1271 | Each one needs an onchain transaction first |
 | Needs a fork | No | No |
+
+## Austin's builds — a hardware signer and a two-key Safe owner
+
+Prototypes. Not audited by a person. Not for real funds. Facts below are from the public repos, as of Dec 10.
+
+- [clawdbotatg/wedgie-pq](https://github.com/clawdbotatg/wedgie-pq) — C signer, contracts, tests
+- [clawdbotatg/wedgie-pqsafe](https://github.com/clawdbotatg/wedgie-pqsafe) — the app that runs on the wedgie
+- [clawdbotatg/wedgie-dev](https://github.com/clawdbotatg/wedgie-dev) — the wedgie.dev site (`/pq`, `/pqsafe`)
+- [clawdbotatg/instant-wallet](https://github.com/clawdbotatg/instant-wallet), branch `pq`, `docs/PQ.md` — the browser wallet version
+
+**The idea: a Safe owner that needs two keys.** `BothSigner` is a small contract that owns a Safe. A signature is good only if a P-256 key and a leanSPHINCS key both sign. A copied post-quantum key, or a bug in the new scheme's check, moves nothing without the other key.
+
+**Scheme.** The exact `ethereum/lean-sphincs` scheme and its verifier bytes: 5,646-byte signatures, 36-byte key, 340,000 signatures per key. Not the 7,740-byte set in EIP-8141.
+
+**Contracts (Ethereum and Base)**
+
+- Verifier (the EF's bytes): `0x141120F50842B1334d7237d300cc5Dd003eA28cD`
+- Factory that makes the signers and a Safe 1.4.1 in one transaction: `0x5851516b5f65f1fDE632568F0dc6e35F81A8cc44`
+- The verifier was rebuilt once already. A new build means a new address and an owner swap.
+
+**The wedgie (hardware)**
+
+- An RP2040 with a secure chip. The secure chip holds the seed and only derives from it; it never gives it out. No seed phrase, no backup.
+- The RP2040 does the hashing. The post-quantum key is in its memory while signing.
+- The secure chip's own P-256 key is the second key. One press signs with both.
+
+| On the wedgie | Time | Measured on |
+|---|---|---|
+| leanSPHINCS: make the key | about 2 minutes | virtual RP2040 |
+| leanSPHINCS: one signature | about 19 seconds | virtual RP2040 |
+| leanSPHINCS: sign in the app (signs twice and compares) | about 40 seconds | virtual RP2040 |
+| SLH-DSA-128f: make the key / sign | 0.35 s / 8.2 s | real wedgie |
+| SLH-DSA-128s: make the key / sign | 22.4 s / 170 s | real wedgie |
+
+The leanSPHINCS numbers are from an emulated chip, not a real device.
+
+**Why it signs twice.** One flipped bit during signing can leak enough to forge. In a test, 353 of 400 one-bit faults got past a single check. Signing twice and comparing catches them.
+
+**Instant Wallet (browser)**
+
+- Same contracts. The post-quantum secret is derived from the passkey, remade for each signature and never stored.
+- An existing wallet upgrades in place: same address, one transaction that swaps the Safe's owner.
+- Signing takes about 3 seconds on a laptop. No phone timing yet.
+- Real sends on Base, Dec 9: 1,655,600 gas for the upgrade, then 367,119 gas for a send.
+
+**What this shows about the migration**
+
+- A post-quantum signer on small hardware works, but it is slow: minutes for a key, tens of seconds to sign.
+- The scheme moved three times in two weeks. Each change meant a new key and a new Safe.
+- Before Hegotá, a post-quantum send costs roughly 370K gas.
