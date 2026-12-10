@@ -101,7 +101,7 @@ First replies on the [forum thread](https://ethereum-magicians.org/t/the-fastest
 - "FastPath" and pq-orbit are the same family of idea. FastPath was first shown at PQ-CL #8 on Dec 8 as "top ~16,000 validators by stake attest." pq-orbit (Dec 10) is the written-up version, with rotating seats for small validators.
 - The choice between PQ Gasper and decoupled consensus was due end of January. FastPath may force a decision on Dec 15 or a special call on Dec 22.
 - Potuz doubts more than ~5,000 attesters works without deep networking changes, because healing a fork needs several attestations per validator in one block.
-- Validators that don't register a PQ key are exited at the PQ fork, with a ~72 day withdrawal delay.
+- Validators that don't register a PQ key are exited at the PQ fork, with a withdrawal delay of about 73 days.
 - Fight in progress: should only 0x02 (compounding) validators be allowed to register? It pushes consolidation. It also risks losing Rocket Pool and Lido CSM home operators, who run 0x01 validators.
 - Proposals to disable or cap attester slashing during the transition, so forged signatures can't mass-slash.
 

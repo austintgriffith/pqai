@@ -8,7 +8,7 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 
 1. `python3 tools/sync_calls.py` — pull new core dev calls. Read the new entries in `sources/calls/INDEX.md`.
 2. Check the private index (`private/INDEX.md`) and Austin's recorded calls for new PQ meetings.
-3. Fold anything new into `docs/`, update this file, commit.
+3. Fold anything new into `docs/`, update this file and `FACTS.md`, run `python3 tools/check_docs.py`, commit.
 
 ## The state of things (2026-12-10)
 
@@ -51,7 +51,10 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | `docs/threat.md` | What is at risk and why now |
 | `docs/forks.md` | Glamsterdam, Hegotá, Izar, J\* |
 | `docs/hegota-scope.md` | Every EIP still on the table for Hegotá and what Dec 17 has to decide. Rewrite after ACDE #251. |
+| `FACTS.md` | The key numbers and dates, one row each. Change here first. |
+| `docs/frames.md` | Frames explained simply. Start here for EIP-8141. |
 | `docs/tech.md` | Schemes, EIP table, seed phrase to PQ key, glossary |
+| `tools/check_docs.py` | Flags broken links and old values listed in `FACTS.md` |
 | `docs/implementations.md` | leanSPHINCS repo, Bunker Mode Account, Austin's builds |
 | `docs/bn254.md` | Curve status, exposed apps, what replaces it |
 | `docs/wallets.md` | Seed-phrase standards, wallet RPC gaps, hardware and software wallet status |

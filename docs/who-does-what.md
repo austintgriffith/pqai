@@ -108,7 +108,7 @@ Two voices disagree on urgency. The EF site says plan around H1 2027 ([for-you](
 - **Only `0x02` validators can register a PQ key** in the current text (EIP-8483). `0x01` converts first. This was questioned on the calls because many pooled validators are `0x01`.
 - After Hegotá: your **withdrawal address** registers a leanXMSS key. Not your validator key.
 - One key per validator per network. Reusing a key across validators or testnets weakens it.
-- Miss registration and you are exited at the switch fork. Funds return after about 72 days.
+- Miss registration and you are exited at the switch fork. Funds return after about 73 days.
 - Keys are stateful. Never run one key on two machines. Never restore an old backup and start signing.
 - If pq-orbit is chosen: small validators attest rarely, with rewards and penalties scaled up.
 

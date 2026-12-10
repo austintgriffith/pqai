@@ -29,7 +29,7 @@ Breakouts work things out. ACDE and ACDC make it official.
 - The PQ signature rides in a **PROOF frame**. Picked over three other designs. (ACDT #105)
 - No signature aggregation in the first PQ devnets. (PQTS #19)
 - Validators register PQ keys using their **withdrawal credentials**, not their validator key. (PQ-CL #1)
-- Validators that don't register are **exited at the PQ fork**, with a 16,384-epoch (~72 day) withdrawal delay. (PQ-CL #2)
+- Validators that don't register are **exited at the PQ fork**, with a 16,384-epoch (about 73 days) withdrawal delay. (PQ-CL #2)
 - leanXMSS is a **single-layer** tree with a 2^32 lifetime. Two-layer dropped. (PQ-CL #7)
 - Post-quantum proofs won't travel over gossipsub. New protocols on top of Waggle; the proof one is called WOOF. (P2P #12)
 

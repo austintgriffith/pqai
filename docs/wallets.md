@@ -52,7 +52,6 @@ Three drafts. None defines leanSPHINCS.
 - Current app has not run on a real device. Modelled: about 50 s to make a key, 18–29 s to sign (the slower figure has fault protection on), about 35 s for the first signature in each new part of the key.
 - Measured on a real device, older parameter set: 11.3 s to sign, 90.8 s to make a key.
 - It uses a 5,826-byte signature, a third size next to the EIP's 7,740 and the repo's 5,646.
-- I could not confirm the "14 seconds" figure quoted elsewhere in these notes.
 
 Plain SLH-DSA-128s is much slower: 53–120 s to sign across Ledger, Trezor, Jade and BitBox ([Blockstream, Aug 19](https://blog.blockstream.com/hardware-wallets-post-quantum-signatures)).
 

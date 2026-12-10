@@ -15,7 +15,7 @@ The cost: hash-based signatures are big, and they can't be combined the way BLS 
 | Name | What it is | Where |
 |---|---|---|
 | **leanSPHINCS** | Hash-based signature for user accounts. SPHINCS family. Parameters chosen Dec 9 ("chosen, not final"): 5,646-byte signature, 36-byte public key, 143-bit security. | Execution |
-| **leanXMSS** | Hash-based signature for validators. Single-layer tree, 2^32 lifetime (PQ-CL #7). 2,404 bytes on pq-devnet-2, specs moving to 1,556. BLS is 96 bytes. **Stateful**: each signature uses up a one-time slot. | Consensus |
+| **leanXMSS** | Hash-based signature for validators. Single-layer tree, 2^32 lifetime (PQ-CL #7). 1,894 bytes in the current spec (EIP-8483; calls say "1.8 KiB"), down from 2,404 on pq-devnet-2. BLS is 96 bytes. **Stateful**: each signature uses up a one-time slot. | Consensus |
 | **leanVM** | A minimal zkVM. Proves "these N signatures are valid" in one SNARK. Replaces BLS aggregation. One implementation so far. | All |
 | **leanPCS** | Enshrined support for cheap post-quantum ZK proof verification. The replacement for what BN254 pairings did for privacy apps and rollups. | Execution |
 | **leanDA** | Hash-based commitments and STARK proofs for blobs. Replaces KZG. | Data |
@@ -49,7 +49,7 @@ From [pqtracker](https://pqtracker.xyz/updates/), checked by hand there:
 - Own repo: [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs). One parameter set, a Lean 4 security proof, a reference EVM verifier.
 - Signature 5,646 bytes. An ECDSA signature is 65.
 - The 143-bit security holds if one key signs at most 340,000 times (normal users) or 32.61 million times (automated signers). Forkcast lists this as decided (PQTS #18, parameters set Dec 9, still under audit). EIP-8141's text and the EF site still say 2^30; they are older.
-- On a Ledger Nano S+: modelled at about 50 seconds to make a key and 18–29 to sign ([proof-of-concept repo](https://github.com/nconsigny/lean-sphincs-HW-PoC); ACDT #106 heard the same). An earlier "14 seconds" figure I could not confirm. See [wallets](wallets.md).
+- On a Ledger Nano S+: modelled at about 50 seconds to make a key and 18–29 to sign ([proof-of-concept repo](https://github.com/nconsigny/lean-sphincs-HW-PoC); ACDT #106 heard the same). See [wallets](wallets.md).
 - A Solidity verifier costs about 400K gas if used before the fork.
 - First audit started Dec 9. The README says don't use in production.
 - EIP-8141 still specifies the older 7,740-byte version. That is where the "7.5 KB, 118x bigger" complaint on X comes from. The chosen set is 5,646 bytes, about 87x.

@@ -1,0 +1,82 @@
+# Facts
+
+The key numbers and dates, one row each. **Change a number here first, then in the docs.** `python3 tools/check_docs.py` reads the "Old values" column and flags any doc still using one.
+
+Last checked 2026-12-10.
+
+## Forks and dates
+
+| Fact | Value | Status | Source | Old values |
+|---|---|---|---|---|
+| Glamsterdam mainnet | Jan 26, 2027 | Decided, depends on a clean Hoodi fork | ACDE #250, ACDC #193 | |
+| Glamsterdam on Hoodi | Dec 15, 2026 | Scheduled | ACDE #250 | |
+| Hegotá final scope | Dec 17, 2026 (ACDE #251) | Scheduled call | ACDE #250 | |
+| Hegotá mainnet | No date. Views run from end of Q1 2027 to June. | Open | ACDE #250, ACDT #106 | |
+| Izar | Consensus fork after Hegotá. Path not chosen (pq-gasper or pq-orbit). | Open | ACDC #193 | |
+| hegota-devnet-0 | Dec 11, 2026 | Target | devnet spec | |
+| EF overall target | H1 2027, review in January | EF statement | pq.ethereum.org | |
+
+## leanSPHINCS (user accounts)
+
+| Fact | Value | Status | Source | Old values |
+|---|---|---|---|---|
+| Signature size, current | 5,646 bytes | Set Dec 9, under audit | `ethereum/lean-sphincs`, Forkcast | |
+| Signature size, in EIP-8141 text | 7,740 bytes | Older set, not yet updated | EIP-8141, devnet spec | |
+| Public key, current | 36 bytes | Set Dec 9, under audit | `ethereum/lean-sphincs` | |
+| Public key, in EIP-8141 text | 32 bytes | Older | EIP-8141 | |
+| Signatures per key | 340,000 (people), 32,610,000 (automated) | Decided at PQTS #18 per Forkcast, under audit | Forkcast, repo README | |
+| Signatures per key, in EIP-8141 text | 2^30 | Older | EIP-8141, EF site | |
+| Security level | 143-bit | | repo README | |
+| Check cost, built in | 13,200 gas | Draft | EIP-8141 | |
+| Verify gas cap for the public mempool | 100,000 | Staying for now | EIP-8141, PQ-EL #1 | |
+
+## Cost of a send
+
+| Fact | Value | Status | Source | Old values |
+|---|---|---|---|---|
+| PQ send, 7,740-byte signature | about 516,000 gas (Ethlabs measured 518,881) | My arithmetic, draft gas rules | EIP-8141, PQAI-Accounts README | |
+| PQ send, 5,646-byte signature | about 382,000 gas | My arithmetic | EIP-8141 | |
+| ECDSA send as a frame transaction | about 27,000 gas | My arithmetic | EIP-8141 | |
+| PQ send through ERC-4337 today | 339,190 gas (7,740-byte set) | Measured by Ethlabs | PQAI-Accounts README | |
+| Aggregated (EIP-8288) | 33,000 gas per signature plus base costs | Draft, not in Hegotá | EIP-8288 | |
+| `ecRecover` after EIP-8151 | 6,100 gas cold, 3,200 warm (3,000 today) | Draft, contested | EIP-8151 | |
+
+## Validators
+
+| Fact | Value | Status | Source | Old values |
+|---|---|---|---|---|
+| leanXMSS signature | 1,894 bytes (calls say "1.8 KiB") | Current spec | EIP-8483, devnet spec, ACDC #193 | `1,556` |
+| leanXMSS public key | 36 bytes | Current spec | EIP-8483 | |
+| leanXMSS key lifetime | 2^32 slots, single tree | Decided for devnets | PQ-CL #7 | |
+| Who can register | `0x02` validators only | Draft text, questioned on calls | EIP-8483 | |
+| Unregistered at the switch | Exited. Withdrawal delay 16,384 epochs, about 73 days. | Breakout design | PQ-CL #2 | `72 day` |
+| `0x00` validators left | about 9,200 (Aug 2026), roughly 300,000 ETH | | EIP-8365, EIP-8433 | |
+| Attesters without aggregation | 4,000 to 16,000 | Estimate | ACDC #193 | |
+
+## Migration
+
+| Fact | Value | Status | Source | Old values |
+|---|---|---|---|---|
+| Retire-the-key EIP | EIP-7851 SETSELFDELEGATE. Picked at PQ-EL #1. Still formally declined for Hegotá. | Not ratified | PQ-EL #1, Forkcast | |
+| Disabled-key code prefix | `0xef0101` | Draft | EIP-7851 | |
+| Opcode | `0xA7`, provisional. EIP-8298 claims the same. | Open | devnet spec | |
+| Permit tokens that still accept the old key | 359 of 406 | Third-party census, Dec 6 | ethresear.ch 26358 | |
+
+## BN254
+
+| Fact | Value | Status | Source | Old values |
+|---|---|---|---|---|
+| Status of the curve | "Treat as insecure." No break shown. | EF statement, Dec 6 | EF blog | `considered broken`, `BN254 is broken` |
+| Tornado Cash balance | $398.7M on Dec 10 ($443.8M on Dec 7) | Moves daily | ETHBEAT | |
+
+## Things that were wrong before
+
+These phrases should not come back.
+
+| Fact | Value | Status | Source | Old values |
+|---|---|---|---|---|
+| Ledger signing time | Modelled 18–29 s, nothing measured on current parameters | | PoC README | `14 seconds` |
+| XRPL scheme | Not chosen | | XRPL Foundation | `ML-DSA-44 leading` |
+| EIP-8479 | Open pull request, not merged | | EIPs #12604 | `Draft. Planned for Izar` |
+| ERC-8291 | Open pull request in the ERCs repo | | ERCs #2362 | `EIP-8291` |
+| Coinbase 2027 goal | "As close to 100% as possible" | | Coinbase | `all by end of 2027` |
