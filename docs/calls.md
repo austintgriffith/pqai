@@ -35,7 +35,7 @@ Breakouts work things out. ACDE and ACDC make it official.
 
 **Agreed in a breakout, not yet official:**
 
-- **FOCIL out of Hegotá.** Its champions withdrew it and all six execution clients agreed (ACDE #250). Formal removal was for ACDC #193 today.
+- **FOCIL out of Hegotá.** Its champions withdrew it and all six execution clients agreed (ACDE #250). ACDC #193 declined it formally on Dec 10.
 - **SETSELFDELEGATE (EIP-7851) instead of SETCODEFROM (EIP-8298)** for retiring an account's old key. No veto at PQ-EL #1. Needs its September decline reversed.
 - **Hegotá is PQ-only.** Execution: 8141, 7851, 8151. Consensus: key pre-registration (8483), no new 0x00 credentials, eth1 data removal (8015). That is hegota-devnet-0. (ACDT #106)
 
@@ -47,21 +47,37 @@ Breakouts work things out. ACDE and ACDC make it official.
 - **How validators go post-quantum:** PQ Gasper, decoupled consensus, or FastPath. Was due end of January. FastPath may force it sooner.
 - **Who can register a PQ validator key.** Only 0x02 validators, or everyone.
 
-## Today: ACDC #193 (Dec 10)
+## ACDC #193 (Dec 10)
 
-**No transcript or summary yet.** From the [agenda](https://github.com/ethereum/pm/issues/2322), it was set to cover:
+Source: [Forkcast](https://forkcast.org/artifacts/acdc/2026-12-10_193/tldr.json). Four items checked against the transcript: the Glamsterdam date, Izar, EIP-8483, and no path decision.
 
-- Formal FOCIL removal from Hegotá.
-- EIP-7851 back from declined to considered.
-- **pq-fast** as the way to get consensus post-quantum (Caspar).
-- **Glamsterdam date:** Lido says Jan 26 is "very challenging" and asks for Feb 2.
-- **0x02-only registration.** eth2353 is "strongly against": it would lose "a ton of Rocket Pool, Lido CSM home node operators."
-- Retire 0x00 validators at the fork (EIP-8433).
-- Cap attester slashings at 512 keys per block as a soft fork (Potuz). Disable slashing (Ansgar).
-- Faster consolidation churn.
-- "Urgent mode" for shipping faster (Barnabas).
-- A name for the I\* consensus upgrade. Izar leads.
-- A Teku dev asks: if pq-fast exists only because leanVM is late, why not finish a smaller leanVM?
+**Decided**
+
+- **Glamsterdam mainnet stays Jan 26, 2027.** Lido's request for Feb 2 was declined.
+- **Out of Hegotá (declined):** FOCIL (EIP-7805), EIP-8334, EIP-8383, EIP-8411.
+- **In Hegotá (scheduled):** EIP-8483 validator PQ key registration (straight from proposed to scheduled), EIP-8365 no new 0x00 validators (deposits after the fork are burned), EIP-8015.
+- **The I\* consensus upgrade is named Izar.** The execution half has no name yet.
+- **Next ACDC is Dec 22, 14:00 UTC.** ACDC and ACDE may each decide things for the other layer.
+
+**Agreed in principle**
+
+- Limit or disable attester slashings, shipped with Glamsterdam as a soft fork. The cap (0, 512 or other) is not set. An EIP still has to be written.
+
+**Not decided**
+
+- **The consensus path.** pq-dc is ruled out for the near term. The choice is pq-gasper (needs leanVM) or pq-orbit (no dependency, smaller attester set). Both stay open. Ben Edgington: Izar's headliner gets decided in January.
+- EIP-8148 stays "considered" until the fate of 0x01 validators is decided.
+- Retiring 0x00 validators (EIP-8433) moves to Izar.
+- "Urgent mode" for ACD was proposed, not switched on.
+
+**Said on the call**
+
+- leanXMSS signatures are now 1.8 KiB, down from 2.2.
+- Without leanVM aggregation, block size caps attesters at about 4K–16K.
+- leanVM spec expected "extremely solid" by Jan 31. The Rust prover (~10K lines) is the main risk.
+- hegota-devnet-0 launches Dec 11.
+
+**Not on this call:** EIP-7851 (SETSELFDELEGATE). It is not in the transcript or chat. That is an execution-layer item; watch ACDE #251 on Dec 17.
 
 ## Call by call, newest first
 
@@ -157,13 +173,12 @@ Not PQ, but it sets the Hegotá clock.
 
 | Date | Call | What |
 |---|---|---|
-| Dec 10 | ACDC #193 | Transcript due within hours |
 | Dec 11 | PQ-CL #9 | FastPath. hegota-devnet-0 launches. leanSPHINCS freeze. |
 | Dec 14 | ACDT #107 | Devnet status |
 | Dec 15 | PQ-EL #2 | Glamsterdam on Hoodi the same day |
 | Dec 15 | PQ-CL | Maybe the consensus-path choice |
 | Dec 17 | ACDE #251 | **Final Hegotá scope** |
-| Dec 22 | ACDC (special, maybe) | Consensus-path decision |
+| Dec 22 | ACDC #194 (confirmed, 14:00 UTC) | Maybe the consensus-path choice |
 
 ## How to refresh this
 

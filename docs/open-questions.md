@@ -4,7 +4,7 @@
 
 ## Undecided in the protocol
 
-1. **Did FOCIL formally leave Hegotá, and was EIP-7851 ratified?** ACDC #193 was Dec 10. Outcome not yet seen.
+1. **Is EIP-7851 ratified?** FOCIL formally left Hegotá at ACDC #193 (Dec 10). EIP-7851 did not come up there. Watch ACDE #251, Dec 17.
 2. **Final Hegotá scope.** Due Dec 17 at ACDE #251.
 3. **Which consensus path.** pq-orbit (no aggregation, Q1), pq-gasper (leanVM, H1), or decoupled consensus (H2). And which fork it rides in.
 4. **Is pq-orbit's security cut acceptable?** 60–80% of today's economic security until stake consolidates. The post's own finality numbers don't agree with each other (8.8M ETH in the text, ~4M in the table).
@@ -48,7 +48,7 @@
 
 This first pass came from web search and page summaries on Dec 10, 2026. Weak spots:
 
-- **Call summaries.** `docs/calls.md` is built from AI-written summaries. I spot-checked three claims against transcripts. Today's ACDC #193 has no files yet.
+- **Call summaries.** `docs/calls.md` is built from AI-written summaries. I spot-checked three claims against transcripts. Four more checked for ACDC #193.
 - **EIP texts.** Still only from summaries. The key tweets (Drake, Vitalik, EF, Ethlabs) I have now read in full; they are in `sources/tweets/`. PQAI #2 I have as a close paraphrase.
 - **The AI attack.** Nothing technical is public. Everything about its strength is someone's guess.
 - **Glamsterdam's Jan 26 date.** Only pq.ethereum.org/plan says it. Other sources say no date.

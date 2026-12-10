@@ -8,9 +8,9 @@ Main source: [pq.ethereum.org/plan](https://pq.ethereum.org/plan/) (updated Dec 
 
 | Fork | When | PQ content | Status |
 |---|---|---|---|
-| **Glamsterdam** | Penciled in Jan 26, 2027 | None | On Sepolia since Oct 6. Hoodi on Dec 15. |
+| **Glamsterdam** | Jan 26, 2027 (kept at ACDC #193, Dec 10) | None | On Sepolia since Oct 6. Hoodi on Dec 15. |
 | **Hegotá** | Q1 2027 (EF's preference) | PQ accounts via Frames + leanSPHINCS. Validators pre-register PQ keys. | Scope being cut down. Final scope Dec 17. |
-| **I\*** | H1 2027 (target) | Validators sign with leanXMSS. PQ blobs. Signature aggregation. | Design open |
+| **I\*** (consensus half named **Izar**, Dec 10) | H1 2027 (target) | Validators sign with leanXMSS. PQ blobs. Signature aggregation. | Design open |
 | **J\*** | No date | ECDSA retired. Hash-based L1. | Far out |
 | K\* and later | No date | Blob transaction removal, maybe more | Uncertain |
 
@@ -23,7 +23,7 @@ Scaling, already in motion. No PQ content.
 - Headliners: ePBS (EIP-7732) and block-level access lists (EIP-7928).
 - Running on Sepolia at a 200M gas limit since Oct 6, 2026.
 - Hoodi testnet fork: Dec 15, 2026. An earlier October Hoodi date was pulled.
-- Mainnet: Jan 26, 2027 (epoch 505600) if Hoodi goes well (ACDE #250). Lido says that date is "very challenging" for its own upgrade and asked for Feb 2.
+- Mainnet: Jan 26, 2027 (epoch 505600) if Hoodi goes well (ACDE #250). Lido asked for Feb 2; ACDC #193 declined on Dec 10 and kept Jan 26.
 - Glamsterdam's gas change (EIP-8037) breaks about 10–15K contracts with hardcoded gas. Core devs chose to ship it unchanged. It has to ship first: dropping it would delay PQ accounts by about 4 months. See [calls](calls.md).
 - Ethlabs' position: ship it as planned. Its scaling is the capacity "pqai-ready" runs on.
 
@@ -43,7 +43,7 @@ Status letters below are from [Forkcast](https://forkcast.org/pqai/) (Dec 9): SF
 
 **Out:**
 
-- **FOCIL (EIP-7805).** Was the consensus headliner. Its own champions withdrew it Dec 3. All six execution clients back removal. Formal decision was due at ACDC #193 on Dec 10 — outcome not yet checked.
+- **FOCIL (EIP-7805).** Was the consensus headliner. Its own champions withdrew it Dec 3. All six execution clients back removal. ACDC #193 declined it formally on Dec 10.
 - **Quick Slots (EIP-8198).** Ethlabs withdrew it Nov 11 to free up engineers. Declined.
 - **ML-DSA precompiles (EIP-8355).** Declined. The bet is on hash-based, not lattice. Adding a NIST scheme was raised again at ACDT #106 and met pushback.
 - **Signature aggregation (EIP-8288).** Not expected for Hegotá (ACDT #105).
@@ -114,7 +114,9 @@ First replies on the [forum thread](https://ethereum-magicians.org/t/the-fastest
 
 The EF plan page still lists decoupled consensus as the I\* headliner. A related idea, "FastPath" (ship the first PQ fork without leanVM aggregation), was heard at PQ-CL #8 on Dec 8. Which fork a no-aggregation consensus switch lands in is undecided.
 
-## I\* — full PQAI
+## I\* (Izar) — full PQAI
+
+ACDC #193 named the consensus upgrade Izar on Dec 10. The execution half has no name yet. Its headliner gets decided in January.
 
 Target H1 2027. All of it depends on leanVM.
 

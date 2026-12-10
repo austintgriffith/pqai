@@ -20,7 +20,7 @@ Newest first. Add a line whenever something changes.
 
 | Date | What |
 |---|---|
-| Dec 10 | ACDC #193 — formal FOCIL decision and EIP-7851 ratification due. **Outcome not yet seen** (call was still running when I checked). |
+| Dec 10 | ACDC #193 — FOCIL formally out of Hegotá. EIP-8483 and EIP-8365 scheduled. Glamsterdam stays Jan 26 (Lido's Feb 2 request declined). I\* named Izar. Consensus path not chosen. |
 | Dec 10 | Ethlabs publishes pq-orbit: PQ consensus by Q1 2027 with no aggregation |
 | Dec 9 | Ben Edgington, "The view from the chair #0": no consensus path chosen yet |
 | Dec 9 | leanSPHINCS parameters chosen (5,646-byte signatures). First audit starts. EIP-8151 gets a permit-compatibility exception. |
