@@ -54,7 +54,7 @@ This first pass came from web search and page summaries on Dec 10, 2026. Weak sp
 - **Glamsterdam's Jan 26 date.** Only pq.ethereum.org/plan says it. Other sources say no date.
 - **Who Ethlabs is.** Described as a nonprofit R&D group. I don't know its people beyond the post authors (Caspar Schwarz-Schilling, Francesco, Barnabé, Mislav Javor) or how it relates to the EF.
 - **Forkcast audience views.** I read the main page. I have not clicked through the five per-audience views.
-- **leanSPHINCS signature limit.** 2^30 (EF site) vs 340,000 / 32.61M (pqtracker).
+- **leanSPHINCS signature limit.** The `ethereum/lean-sphincs` README says 340,000 / 32,610,000 (Dec 10). The EF site said 2^30. The repo is newer.
 - **EIP statuses** change call to call. The Hegotá meta-EIP itself is out of date.
 
 ## Things I'd like from Austin

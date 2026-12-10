@@ -26,6 +26,7 @@ Notes on Ethereum's **PQAI** transition: what it is, what Ethereum is shipping, 
 | [The threat](docs/threat.md) | Quantum, AI math, AI bug-finding, and the December 2026 scare |
 | [The forks](docs/forks.md) | Glamsterdam, Hegotá, I\*, J\* and what is in each |
 | [The tech](docs/tech.md) | Frames, leanSPHINCS, leanXMSS, leanVM, the EIP list, glossary |
+| [docs/implementations.md](docs/implementations.md) | Code you can read today: leanSPHINCS and the Bunker Mode Account |
 | [Who has to do what](docs/who-does-what.md) | Users, whales, wallets, exchanges, validators, app devs, L2s, core devs |
 | [The core dev calls](docs/calls.md) | What the last month of calls decided, and what's still open |
 | [Research posts](docs/research.md) | What researchers posted on ethresear.ch in the last month |
