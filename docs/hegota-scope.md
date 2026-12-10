@@ -33,7 +33,7 @@
 | 8015 | Remove old deposit fields | Scheduled |
 | 8148 | Custom sweep threshold | Parked as considered. Greg K: "99.9%" not in Hegotá. Waits on what happens to `0x01` validators. |
 | 7805, 8334, 8383, 8411 | FOCIL and three others | Declined |
-| 8433 | Exit remaining `0x00` validators | Not proposed for Hegotá. Izar. |
+| 8433 | Exit remaining `0x00` validators | Not taken further at ACDC #193. Its text targets Izar. |
 
 Still loose on this side: whether to block new `0x01` deposits, a credential-change contract, and the consolidation speed-up. All were sent to ACDC #193. None appears in that call's recorded decisions.
 

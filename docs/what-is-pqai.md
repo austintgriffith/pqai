@@ -23,7 +23,7 @@ The fix is hash-based cryptography. Hashes are not broken by Shor.
 1. **Math.** AI is now solving open math problems. Cryptographic security is an open math problem. So use cryptography that needs as few assumptions as possible. Hash-based signatures only need the hash to be good. Ethlabs calls this "plausibly" post-AI, because nobody knows how good AI math gets.
 2. **Code.** AI finds bugs faster than people fix them. So: formal verification, client diversity, and findings that are independently reproduced.
 
-The EF FAQ is careful here: post-AI is a resilience goal, not a guarantee, and "no AI cryptanalysis claim is treated as an established break."
+The EF FAQ is careful here: post-AI is a "resilience ambition", not a certificate, and "this site treats no AI cryptanalysis claim as an established break."
 
 ## The two milestones (Ethlabs)
 
@@ -34,7 +34,7 @@ The EF FAQ is careful here: post-AI is a resilience goal, not a guarantee, and "
 
 - Mission: "To carry Ethereum safely into the age of quantum computing and AI."
 - "The Merge changed Ethereum's engine mid-flight. This time, we'll change the locks."
-- Target: H1 2027. Timeline review in January 2027. No fork has a hard date.
+- Target: H1 2027, per the EF's plan site. Timeline review in January 2027. No fork has a hard date.
 
 ## Not everyone agrees on the framing
 

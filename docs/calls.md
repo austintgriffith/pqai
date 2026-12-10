@@ -4,7 +4,7 @@
 
 Ethereum decides things on public calls. Every call gets an official transcript, chat log and AI-written summary within hours. This doc is the last month of those calls, boiled down to what matters for PQAI.
 
-**Where this comes from:** the summaries (`tldr.json`, `key_decisions.json`) on [forkcast.org](https://forkcast.org/calls/). I spot-checked three claims against the transcripts and they held. I did not check every line. Anything you plan to repeat in public, check the transcript first.
+**Where this comes from:** the summaries (`tldr.json`, `key_decisions.json`) on [forkcast.org](https://forkcast.org/calls/). On Dec 10 every line here was checked against the stored transcripts and chats. Words in quote marks are the speaker's own. Still check the transcript before repeating something in public.
 
 ## The calls
 
@@ -22,59 +22,61 @@ Breakouts work things out. ACDE and ACDC make it official.
 
 ## Where things stand after these calls
 
-**Decided:**
+**Official (ACDE or ACDC):**
 
-- Glamsterdam ships as-is. Hoodi testnet Dec 15, 19:12 UTC. Mainnet **Jan 26, 2027** (epoch 505600) if Hoodi is clean. (ACDC #192, ACDE #250)
-- Frames (EIP-8141) is the vehicle for PQ accounts. A built-in PQ transaction type had zero support. (ACDE #249)
-- The PQ signature rides in a **PROOF frame**. Picked over three other designs. (ACDT #105)
-- No signature aggregation in the first PQ devnets. (PQTS #19)
-- Validators register PQ keys using their **withdrawal credentials**, not their validator key. (PQ-CL #1)
-- Validators that don't register are **exited at the PQ fork**, with a 16,384-epoch (about 73 days) withdrawal delay. (PQ-CL #2)
+- Glamsterdam ships as-is. Hoodi testnet Dec 15, 19:12 UTC. Mainnet **Jan 26, 2027** (epoch 505600) if Hoodi is clean. (ACDC #192, ACDE #250, ACDC #193)
+- Frames (EIP-8141) is the vehicle for PQ accounts. A built-in PQ transaction type had "absolutely zero support". (ACDE #249)
+- **FOCIL (EIP-7805) is out of Hegotá.** Its champions withdrew it and six of six execution clients agreed (ACDE #250). Declined at ACDC #193. So were EIP-8334, 8383 and 8411.
+- **Hegotá consensus side:** EIP-8483 key registration, EIP-8365 no new `0x00` validators, EIP-8015. All scheduled. (ACDC #193)
+
+**Agreed in a breakout or testing call, not ratified:**
+
+- The PQ signature rides in a **PROOF frame**. Four designs were compared; the call converged on this one and froze it for the next devnet. (ACDT #105)
+- No signature aggregation in the first PQ devnets. "Let's go for no aggregation, and let's do some benchmark." (PQTS #19)
+- Validators register PQ keys using their **withdrawal credentials**. People spoke for it at PQ-CL #1; nobody called a decision. It is how EIP-8483 works.
+- Validators that don't register are **exited at the PQ fork**, with a 16,384-epoch (about 73 days) withdrawal delay. In the spec; "we can discuss this more later". (PQ-CL #2)
 - leanXMSS is a **single-layer** tree with a 2^32 lifetime. Two-layer dropped. (PQ-CL #7)
 - Post-quantum proofs won't travel over gossipsub. New protocols on top of Waggle; the proof one is called WOOF. (P2P #12)
-
-**Agreed in a breakout, not yet official:**
-
-- **FOCIL out of Hegotá.** Its champions withdrew it and all six execution clients agreed (ACDE #250). ACDC #193 declined it formally on Dec 10.
-- **SETSELFDELEGATE (EIP-7851) instead of SETCODEFROM (EIP-8298)** for retiring an account's old key. No veto at PQ-EL #1. Needs its September decline reversed.
-- **Hegotá is PQ-only.** Execution: 8141, 7851, 8151. Consensus: key pre-registration (8483), no new 0x00 credentials, eth1 data removal (8015). That is hegota-devnet-0. (ACDT #106)
+- **SETSELFDELEGATE (EIP-7851) instead of SETCODEFROM (EIP-8298)** as the "candidate path" for retiring an account's old key. No veto at PQ-EL #1. Needs its September decline reversed.
+- **Hegotá is PQ-only.** Execution for hegota-devnet-0: 8141, 8151, and 7851 (ACDT #106 said 8298; PQ-EL #1 swapped it a day later). Consensus: 8483, 8365, 8015.
 
 **Open:**
 
 - **Hegotá date.** March, April, or May–June. No agreement. (ACDT #106)
 - **Final Hegotá scope.** ACDE #251, Dec 17.
 - **Whether EIP-8151 ships.** It may lock funds in old contracts.
-- **How validators go post-quantum:** PQ Gasper, decoupled consensus, or FastPath. Was due end of January. FastPath may force it sooner.
+- **How validators go post-quantum:** pq-gasper or pq-orbit (was "FastPath"). The Izar headliner is decided in January. (ACDC #193)
 - **Who can register a PQ validator key.** Only 0x02 validators, or everyone.
 
 ## ACDC #193 (Dec 10)
 
-Source: [Forkcast](https://forkcast.org/artifacts/acdc/2026-12-10_193/tldr.json). Four items checked against the transcript: the Glamsterdam date, Izar, EIP-8483, and no path decision.
+Source: [Forkcast](https://forkcast.org/artifacts/acdc/2026-12-10_193/tldr.json). Checked against the transcript.
 
 **Decided**
 
 - **Glamsterdam mainnet stays Jan 26, 2027.** Lido's request for Feb 2 was declined.
 - **Out of Hegotá (declined):** FOCIL (EIP-7805), EIP-8334, EIP-8383, EIP-8411.
-- **In Hegotá (scheduled):** EIP-8483 validator PQ key registration (straight from proposed to scheduled), EIP-8365 no new 0x00 validators (deposits after the fork are burned), EIP-8015.
+- **In Hegotá (scheduled):** EIP-8483 validator PQ key registration (straight from proposed to scheduled), EIP-8365 no new 0x00 validators (deposits after the fork are burned; scheduled "without Barnabas' changes"), EIP-8015. Potuz called 8483 "just a shell" with changes still coming.
 - **The I\* consensus upgrade is named Izar.** The execution half has no name yet.
-- **Next ACDC is Dec 22, 14:00 UTC.** ACDC and ACDE may each decide things for the other layer.
+- **Next ACDC is Dec 22.** ACDC and ACDE may each decide things for the other layer.
 
 **Agreed in principle**
 
-- Limit or disable attester slashings, shipped with Glamsterdam as a soft fork. The cap (0, 512 or other) is not set. An EIP still has to be written.
+- Limit or disable attester slashings, shipped with Glamsterdam as a soft fork. The cap (0, 512 or other) is not set; it should be "before the end of the year". An EIP still has to be written.
 
 **Not decided**
 
-- **The consensus path.** pq-dc is ruled out for the near term. The choice is pq-gasper (needs leanVM) or pq-orbit (no dependency, smaller attester set). Both stay open. Ben Edgington: Izar's headliner gets decided in January.
-- EIP-8148 stays "considered" until the fate of 0x01 validators is decided.
-- Retiring 0x00 validators (EIP-8433) moves to Izar.
+- **The consensus path.** Francesco D'Amato, presenting: pq-dc is "not really an option" for the first step. That is his view, not a ruling. The choice is pq-gasper (needs leanVM) or pq-orbit (no dependency, smaller attester set). Both stay open. Ben Edgington: Izar's headliner gets decided in January.
+- EIP-8148 stays "considered" until the fate of 0x01 validators is decided. Potuz: "pencil in that it's not going to be included by default".
+- Retiring 0x00 validators (EIP-8433): not taken further. Ben Edgington: "we will not PFI this". Others said Izar is a better place. Nothing was moved.
+- The Hegotá timeline was taken offline. The consolidation speed-up that ACDT #106 sent here does not appear in the transcript.
 - "Urgent mode" for ACD was proposed, not switched on.
 
 **Said on the call**
 
 - leanXMSS signatures are now 1.8 KiB, down from 2.2.
 - Without leanVM aggregation, block size caps attesters at about 4K–16K.
-- leanVM spec expected "extremely solid" by Jan 31. The Rust prover (~10K lines) is the main risk.
+- By Jan 31: "extreme confidence that the spec is correct and secure" for leanVM. The Rust prover (~10K lines) is the main risk.
 - hegota-devnet-0 launches Dec 11.
 
 **Not on this call:** EIP-7851 (SETSELFDELEGATE). It is not in the transcript or chat. That is an execution-layer item; watch ACDE #251 on Dec 17.
@@ -83,16 +85,16 @@ Source: [Forkcast](https://forkcast.org/artifacts/acdc/2026-12-10_193/tldr.json)
 
 ### Dec 8 — PQ-CL #8: FastPath arrives
 
-- pq-devnet-2 launched. 65,536 validators.
-- **Francesco's FastPath:** drop leanVM aggregation. Only the top ~16,000 validators by stake attest. Everyone else still proposes and keeps most of their rewards until leanVM ships. Nobody is exited except validators that never registered.
+- pq-devnet-2 launched.
+- **Francesco's FastPath:** drop leanVM aggregation. Only the top ~16,000 validators by stake attest. Everyone else still proposes and gets "some portion" of rewards until leanVM ships. Deposits outside the top 16,000 would be refunded. Nobody is exited except validators that never registered.
 - Why 16,000: at ~2 KB a signature, 16,000 attestations is already a 1 MB block.
-- **Potuz** supports forking without leanVM but sees problems. Healing a fork needs 3–4 attestations per validator in a block, not one, so he doubts more than ~5,000 validators works without deep networking changes. His biggest worry is the staking landscape: small Lido CSM operators "would be gone."
+- **Potuz** supports forking without leanVM but sees problems. Healing a fork needs 3–4 attestations per validator in a block, not one, so he doubts more than ~5,000 validators works without deep networking changes. His biggest worry is the staking landscape: small Lido CSM operators "will just be gone."
 - **Oisin:** the top 30 operators run 66% of validators and 73% of stake. 7,252 small operators hold 3.4%.
-- **Lido:** registration was planned for 0x02 validators only, but CSM validators are 0x01.
+- **Lido (Greg K):** registration was planned for 0x02 validators only, but CSM validators are 0x01.
 - **Barnabé:** FastPath reaches mainnet at least a quarter sooner than waiting for leanVM.
 - **Ben Edgington:** give the community a real choice with timelines attached. Don't gut the validator set so far that Ethereum isn't worth defending.
-- **Danny Ryan:** assume the threats are real and compounding. Move extremely fast.
-- No decision. PQ Gasper stays the default while FastPath gets its own spec branch. Next decision point: PQ-CL on Dec 15, or a special ACDC on Dec 22.
+- **"danny":** assume the threats are real and compounding. Move extremely fast.
+- No decision. PQ Gasper stays the default while FastPath gets its own spec branch. A decision was floated for Dec 15 or a special ACDC on Dec 22; ACDC #193 then moved it to January.
 
 ### Dec 8 — PQ-EL #1: how accounts retire their old key
 
@@ -104,16 +106,18 @@ Source: [Forkcast](https://forkcast.org/artifacts/acdc/2026-12-10_193/tldr.json)
     - CPerezz: fine with whichever is easier, so the fork is not delayed. His warning: without SETCODEFROM "it will be much harder to reason about the protocol in future upgrades".
     - Ben Adams was the main holdout for SETCODEFROM: if it comes later, SETSELFDELEGATE becomes a dead opcode.
     - Set-key was already off the table: flagged the day before as something that "might not be natively offered" (Toni). A chat question asking why got no recorded answer I found.
-- leanSPHINCS parameters: final freeze Friday Dec 11. "Core devs can assume no further changes."
+- leanSPHINCS parameters: final freeze Friday Dec 11. After it, "core devs should be able to just start assuming that this is not gonna change" (Kev).
 - **EIP-8151 is riskier than it looked.** About 1,000 multisigs could lock funds if a signer migrates and `ecRecover` stops working for them. Also hits Optimism fault proofs and contracts with hardcoded gas. Findings: [ethereum/pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis).
-- Toni's fix (PR 12862): a migrated account can vouch for one signature. Accepted into hegota-devnet-0.
+- Toni's fix (PR 12862): a migrated account can vouch for one signature. Accepted into hegota-devnet-0 "for now", unless there was major protest within 24 hours.
+- Not in devnet-0: a DELEGATECALL restriction, the SELFDESTRUCT refund, TCREATE. SSZ for frames goes to Discord. devnet-0 is not the final shape; devnet-1 takes ecosystem feedback.
 - bogota-devnet-3 skipped. Next is the cross-layer hegota-devnet-0.
-- Verify-frame gas stays at 100k for now.
+- Verify-frame gas stays at 100k for now; the decision was taken offline.
+- Next PQ-EL: Tuesday Dec 15.
 
 ### Dec 7 — ACDT #106: PQ-only
 
 - Broad support for stripping every non-PQ EIP from the next devnet.
-- Signature specs soft-frozen: ~5.7 KB, 144-bit security. It was 8 KB at 128-bit before.
+- Signature specs soft-frozen: ~5.7 KB, 144-bit security (chosen over 160). It was 8 KB at 128-bit before.
 - A Solidity verifier costs ~400K gas if deployed before the fork.
 - Ledger Nano S: key generation ~50 seconds, signing ~20 seconds.
 - Timing: Kev says April is reasonable. Potuz wants to aim for March so mainnet lands in April. Ansgar says end of Q1 only works with 2–3 tiny EIPs, otherwise May–June.
@@ -122,13 +126,14 @@ Source: [Forkcast](https://forkcast.org/artifacts/acdc/2026-12-10_193/tldr.json)
 ### Dec 4 — PQ-CL #7
 
 - Single-layer XMSS adopted.
-- Potuz: the signature scheme must be final within about a week, because the deposit contract needs an audit before Hegotá. "The critical bottleneck."
+- Potuz: the signature scheme must be final within about a week, because the contract to be deployed needs an audit before Hegotá. He calls it "the bottleneck".
 - DVT operators can use any leaf counter. The protocol won't enforce slot order.
 
 ### Dec 3 — ACDE #250: the pivot
 
-- FOCIL champions withdraw it, "citing concrete classical cryptography threats from frontier AI labs."
-- Justin Drake on the call: a credible classical attack on elliptic curves. EF announcement within hours.
+- FOCIL champions withdraw it, citing "more concrete threats and classical attacks to cryptography from the Frontier AI labs" (soispoke).
+- Justin Drake on the call: a "classical attack, so no quantum computer required on elliptic curves". Announcement "in the coming hours".
+- The PQ-EL breakout was created here. Three more EIPs were let in as proposed.
 - All six execution clients: remove FOCIL.
 - Glamsterdam mainnet penciled for Jan 26.
 - EIP-8151 contentious: could lock funds, too last-minute for March.
@@ -137,24 +142,24 @@ Source: [Forkcast](https://forkcast.org/artifacts/acdc/2026-12-10_193/tldr.json)
 
 - pq-devnet-1 stable at 10,465 validators. Blobs still use KZG.
 - pq-devnet-2 costs about $40K a month, so it runs for two days.
-- Decision on PQ Gasper vs decoupled consensus targeted for end of January.
+- Justin Traglia: the PQ Gasper vs decoupled consensus deadline "should be end of January".
 - Potuz and Mark want the full PQ consensus switch as a fast-follow fork, not on the normal schedule.
 
 ### Nov 30 — ACDT #105
 
-- PROOF frame selected.
-- Daisugi devnet to be shut down. It lacks the Glamsterdam changes.
+- PROOF frame: "everyone's kind of agreed" to freeze it for the next devnet (Guru).
+- Shutting down the Daisugi devnet was suggested (Stefan), no objection. It lacks the Glamsterdam changes.
 
 ### Nov 26 — ACDC #192
 
 - Glamsterdam ships with EIP-8037 unchanged. Hoodi date locked.
-- FOCIL: seven teams against keeping it, one for, no decision.
-- Keccak-256 presented as the one hash.
+- FOCIL, per Barnabas's chat tally: against for Hegotá: Erigon, Nethermind, Vero, Ethlabs, Prysm, ethPandaOps, Toni, Geth. For a lite version: Besu, ethrex. For: the two champions and Lodestar. No decision.
+- Keccak-256 proposed as the one hash (Kev).
 
 ### Nov 25 — PQTS #19
 
 - Three stages: raw signatures first, then block-builder aggregation, then mempool aggregation.
-- "Users must migrate only once." Shipping two SPHINCS variants would be a failure.
+- lightclient: users should not "have to migrate again. I think that that's, like, a failure."
 - Safe's transaction service caps signatures under 5 KB.
 - Hardware wallet makers want tree pruning. Others call it risky.
 
@@ -170,11 +175,11 @@ Source: [Forkcast](https://forkcast.org/artifacts/acdc/2026-12-10_193/tldr.json)
 
 Not PQ, but it sets the Hegotá clock.
 
-- EIP-8037 breaks contracts with hardcoded gas amounts. About 10–15K contracts out of 90M. Immutable broken ones hold roughly $300–500K.
-- 200+ findings from ChainSecurity, Dedaub and the EF. 50+ teams contacted.
-- Uniswap, Cowswap, Safe and Juicebox raised concerns.
+- EIP-8037 breaks contracts with hardcoded gas amounts. About 10–15K contracts out of 90M in "the highest estimates" (Marius). Immutable broken ones hold roughly $300–500K.
+- About 200 findings from ChainSecurity (152) and the EF; Dedaub's are separate. At least 50 companies contacted.
+- Cowswap and Safe were "a bit stressed out" (Rahul).
 - Decision: no spec change. Any change restarts months of audits.
-- "Glamsterdam is a precondition for Hegota; removing it delays post-quantum accounts by ~4 months."
+- "Glam is a precondition" (danceratopz). Changing or postponing it "would mean 4 months later for [post] quantum accounts with Hegota" (Ansgar, chat).
 
 ## What to watch next
 
@@ -183,9 +188,9 @@ Not PQ, but it sets the Hegotá clock.
 | Dec 11 | PQ-CL #9 | FastPath. hegota-devnet-0 launches. leanSPHINCS freeze. |
 | Dec 14 | ACDT #107 | Devnet status |
 | Dec 15 | PQAI Community Call: App and Wallet Impact | 14:00 UTC. One-time call, posted Dec 10 ([pm #2343](https://github.com/ethereum/pm/issues/2343)). Overview of the migration EIPs, EIP-8151 breaking changes, frames' ecosystem impact, Q&A. No PQ-EL #2 agenda is posted as of Dec 10. Glamsterdam on Hoodi the same day. |
-| Dec 15 | PQ-CL | Maybe the consensus-path choice |
+| Dec 15 | PQ-EL #2 | Set at PQ-EL #1 for this Tuesday. No agenda posted as of Dec 10. |
 | Dec 17 | ACDE #251 | **Final Hegotá scope** |
-| Dec 22 | ACDC #194 (confirmed, 14:00 UTC) | Maybe the consensus-path choice |
+| Dec 22 | ACDC #194 | Slashing cap. The Izar headliner is not expected here; that is January. |
 
 ## How to refresh this
 

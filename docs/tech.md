@@ -206,7 +206,7 @@ The transaction stops carrying its signature. It carries a 96-byte note instead:
 - **Validators still on `0x00` credentials have no withdrawal address, so their funds are locked.** BLS-signed credential changes stop being accepted.
 - The `0x00` wind-down is staged across forks (read Dec 10):
   - [EIP-8365](https://eips.ethereum.org/EIPS/eip-8365), Hegotá: a deposit that would create a new `0x00` validator is skipped and **the ETH is not recoverable**. This also hits deposits made before the fork that are still queued. Top-ups still work.
-  - [EIP-8433](https://eips.ethereum.org/EIPS/eip-8433), Izar: from a published date, remaining `0x00` validators are exited at a capped rate. Balances are not touched; converting to `0x01` still pays out in full.
+  - [EIP-8433](https://eips.ethereum.org/EIPS/eip-8433), written for Izar, not accepted for any fork yet: from a published date, remaining `0x00` validators are exited at a capped rate. Balances are not touched; converting to `0x01` still pays out in full.
   - Later EIPs (not written yet, per these two): reduce the leftover balances to zero, then remove the `0x00` code.
   - About 9,200 `0x00` validators were left in August 2026, roughly 300,000 ETH. Several hundred have not attested in six months, likely lost keys.
 - Aggregate signatures become STARK proofs. One proof per block.
@@ -241,7 +241,7 @@ One gap: a public key is visible in the mempool between broadcast and inclusion.
 | 8483 | Validator and builder PQ key registration. Read. | Scheduled for Hegotá (ACDC #193) |
 | 8450 | PQ consensus key registry | Draft |
 | 8365 | Reject deposits that create new `0x00` validators. Read. | Scheduled for Hegotá (ACDC #193) |
-| 8433 | Exit remaining `0x00` validators after a grace period. Read. | Moved to Izar (ACDC #193) |
+| 8433 | Exit remaining `0x00` validators after a grace period. Read. | Not taken further at ACDC #193 ("we will not PFI this"). Its own text targets Izar. |
 | 8015 | Remove old deposit and eth1data fields. Cleanup, no PQ content. Read. | Scheduled for Hegotá |
 | 8148 | Custom sweep threshold for `0x02` validators. Not PQ, but makes converting to `0x02` easier. Read in part. | Considered (ACDC #193) |
 | 7819 | SETDELEGATE (`0xf6`): a contract creates delegation accounts, for cheap clones. **Not** a way to retire an EOA key; do not confuse with EIP-7851. Read. | Draft |

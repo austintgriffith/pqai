@@ -2,7 +2,7 @@
 
 *As of 2026-12-10. Hegotá's final scope is due Dec 17 (ACDE #251). Everything after Hegotá is a rough estimate.*
 
-Main source: [pq.ethereum.org/plan](https://pq.ethereum.org/plan/) (updated Dec 9), which follows strawmap.org (Nov 27 revision) and the EF's PQAI #2 post (Dec 8).
+Main source: [pq.ethereum.org/plan](https://pq.ethereum.org/plan/) (updated Dec 10), which follows strawmap.org (Nov 27 revision) and the EF's PQAI #2 post (Dec 8).
 
 ## Summary
 
@@ -21,29 +21,30 @@ Austin's guess going in: three forks in 2027 — Glamsterdam for scaling, Hegot�
 Scaling, already in motion. No PQ content.
 
 - Headliners: ePBS (EIP-7732) and block-level access lists (EIP-7928).
-- Running on Sepolia at a 200M gas limit since Oct 6, 2026.
-- Hoodi testnet fork: Dec 15, 2026. An earlier October Hoodi date was pulled.
+- On Sepolia since Oct 6, 2026. The gas limit was raised to 200M after the fork (Forkcast summary of ACDE #247).
+- Hoodi testnet fork: Dec 15, 2026. An earlier October Hoodi date was pulled (Forkcast summary of ACDE #248).
 - Mainnet: Jan 26, 2027 (epoch 505600) if Hoodi goes well (ACDE #250). Lido asked for Feb 2; ACDC #193 declined on Dec 10 and kept Jan 26.
-- Glamsterdam's gas change (EIP-8037) breaks about 10–15K contracts with hardcoded gas. Core devs chose to ship it unchanged. It has to ship first: dropping it would delay PQ accounts by about 4 months. See [calls](calls.md).
+- Glamsterdam's gas change (EIP-8037) breaks up to about 10–15K contracts with hardcoded gas (the highest estimate, ACDT #103). Core devs chose to ship it unchanged. Changing or postponing Glamsterdam would put PQ accounts about 4 months later (Ansgar Dietrichs, ACDT #103 chat). See [calls](calls.md).
 - Ethlabs' position: ship it as planned. Its scaling is the capacity "pqai-ready" runs on.
 
 ## Hegotá — post-quantum execution
 
-The fork got rescoped in about four weeks, from a normal feature fork to a PQAI-only fork. Josh Rudolf (Ethlabs), Dec 7: "Hegota will be PQAI-only, and targeting March/April release at the latest."
+The fork got rescoped in about four weeks, from a normal feature fork to a PQAI-only fork. Josh Rudolf (Ethlabs), Dec 7: "Ethereum's upcoming upgrade (Hegota) will be PQAI-only, and targeting March/April release at the latest."
 
-Status letters below are from [Forkcast](https://forkcast.org/pqai/) (Dec 9): SFI = scheduled, CFI = considered, DFI = declined (7851's September decline has to be reverted).
+Status letters below are from [Forkcast](https://forkcast.org/pqai/) (Dec 10): SFI = scheduled, CFI = considered, DFI = declined (7851's September decline has to be reverted).
 
 **In:**
 
 - **Frame transactions (EIP-8141).** The headliner. Accounts define their own signature check. See [tech](tech.md).
-- **leanSPHINCS in a PROOF frame.** The signature rides in its own frame and is verified outside the EVM. Picked from four designs at ACDT #105. Each transaction carries the full 5.6 KB signature. Opt-in.
+- **leanSPHINCS in a PROOF frame.** The signature rides in its own frame and is verified outside the EVM. Picked from four designs at ACDT #105. Each transaction carries the full signature: 7,740 bytes in the EIP text, 5,646 in the newer lean-sphincs set ([tech](tech.md)). Opt-in.
 - **A way to retire the old ECDSA key.** Candidate is SETSELFDELEGATE (EIP-7851), picked over SETCODEFROM (EIP-8298) on Dec 8. Plus restricted `ecRecover` (EIP-8151), which is contested.
-- **Validator PQ key registration (EIP-8483).** Validators register a leanXMSS key next to their BLS key. "Registering is additive and activates nothing on its own." Still only *proposed*. Toni Wahrstätter says it "doesn't even need to wait for the fork and will likely happen before."
+- **Validator PQ key registration (EIP-8483).** Validators register a leanXMSS key next to their BLS key. "Registering is additive and activates nothing on its own." Scheduled at ACDC #193 (Dec 10), straight from proposed. Toni Wahrstätter says it "doesn't even need to wait for the fork and will likely happen before."
 - **No new BLS withdrawal credentials (EIP-8365).** Scheduled (ACDC #193). Existing validators untouched. A deposit that would create a new `0x00` validator is skipped and the ETH is lost.
 
 **Out:**
 
 - **FOCIL (EIP-7805).** Was the consensus headliner. Its own champions withdrew it Dec 3. All six execution clients back removal. ACDC #193 declined it formally on Dec 10.
+- **EIP-8334, EIP-8383, EIP-8411.** Declined at ACDC #193.
 - **Quick Slots (EIP-8198).** Ethlabs withdrew it Nov 11 to free up engineers. Declined.
 - **ML-DSA precompiles (EIP-8355).** Declined. The bet is on hash-based, not lattice. Adding a NIST scheme was raised again at ACDT #106 and met pushback.
 - **Signature aggregation (EIP-8288).** Not expected for Hegotá (ACDT #105).
@@ -55,19 +56,19 @@ Status letters below are from [Forkcast](https://forkcast.org/pqai/) (Dec 9): SF
 
 **Consensus side of Hegotá** (ACDT #106): key pre-registration (8483), no new 0x00 withdrawal credentials, and removing eth1 data (8015). Small on purpose.
 
-**Devnets:** hegota-devnet-0 (first joint devnet, target Dec 11). Daisugi (PQ user transactions with aggregation) is being shut down. bogota-devnet-3 was skipped.
+**Devnets:** hegota-devnet-0 (first joint devnet, target Dec 11). Daisugi (PQ user transactions with aggregation): shutting it down was suggested at ACDT #105; the EF site still listed it as live on Dec 10. bogota-devnet-3 was skipped.
 
 **Timing:** EF favors Q1 2027 mainnet. Ethlabs says March/April at the latest. At ACDT #106 the range debated was end of Q1 to May or June, with no agreement.
 
-**Before the fork:** Ethlabs says users will be able to upgrade to full PQAI accounts "on the order of weeks (no hard fork necessary)" through smart accounts.
+**Before the fork:** Josh Rudolf (Ethlabs) says users will be able to upgrade to full PQAI accounts "on the order of weeks (no hard fork necessary)" through smart accounts.
 
 ## The consensus question — who gets there first
 
-Replacing BLS is the hard part. BLS squeezes thousands of votes into 96 bytes. Hash-based signatures are about 2.2–3 KB each and can't be combined natively. Three paths:
+Replacing BLS is the hard part. BLS squeezes thousands of votes into 96 bytes. Hash-based signatures are about 1.9 KB each (1,894 bytes, ACDC #193; about 2.2 KB before) and can't be combined natively. Three paths:
 
 | Path | What | Needs | When |
 |---|---|---|---|
-| **pq-orbit** | Today's Gasper, swap BLS for leanXMSS, no aggregation. Cap attesters at ~8k–16k per epoch and rotate. | Nothing new | ~Q1 2027 |
+| **pq-orbit** | Today's Gasper, swap BLS for leanXMSS, no aggregation. Cap attesters at ~8k–16k per epoch and rotate (4K–16K as said at ACDC #193). | Nothing new | ~Q1 2027 |
 | **pq-gasper** | Gasper with leanVM aggregation. All validators attest. | leanVM (one implementation, the bottleneck) | ~H1 2027, "very uncertain" |
 | **pq-dc** | Decoupled consensus. Full Gasper replacement. | leanVM + new protocol | H2 2027 |
 
@@ -98,37 +99,37 @@ First replies on the [forum thread](https://ethereum-magicians.org/t/the-fastest
 
 **What the calls add** (details in [calls](calls.md)):
 
-- "FastPath" and pq-orbit are the same family of idea. FastPath was first shown at PQ-CL #8 on Dec 8 as "top ~16,000 validators by stake attest." pq-orbit (Dec 10) is the written-up version, with rotating seats for small validators.
-- The choice between PQ Gasper and decoupled consensus was due end of January. FastPath may force a decision on Dec 15 or a special call on Dec 22.
+- "FastPath" and pq-orbit are the same family of idea. FastPath was first shown at PQ-CL #8 on Dec 8 as: take the top 16,000 or so validators by stake. pq-orbit (Dec 10) is the written-up version, with rotating seats for small validators.
+- The choice between PQ Gasper and decoupled consensus was due end of January. At ACDC #193 (Dec 10) no choice was made. The Izar headliner is decided in January, and likely not on Dec 22. Decoupled consensus was called "out of the picture at this point" for the first step (Francesco D'Amato).
 - Potuz doubts more than ~5,000 attesters works without deep networking changes, because healing a fork needs several attestations per validator in one block.
 - Validators that don't register a PQ key are exited at the PQ fork, with a withdrawal delay of about 73 days.
-- Fight in progress: should only 0x02 (compounding) validators be allowed to register? It pushes consolidation. It also risks losing Rocket Pool and Lido CSM home operators, who run 0x01 validators.
+- Fight in progress: should only 0x02 (compounding) validators be allowed to register? It pushes consolidation. It also risks losing Lido CSM home operators, who run 0x01 validators (PQ-CL #8). Rocket Pool "possibly" too, per one chat line at PQ-CL #3.
 - Proposals to disable or cap attester slashing during the transition, so forged signatures can't mass-slash.
 
 **Other signals (Dec 9–10):**
 
-- "After today's ACDC, Ethereum is planning to be PQ on the EL and CL in H1 2027. Please help correct anybody that's still using 'by end of 2027'." (quoted by [lex_node](https://x.com/lex_node/status/2130687680245600745); I don't know the original author)
+- "After today's ACDC, Ethereum is planning to be PQ on the EL and CL in H1 2027. Please help correct anybody that's still using 'by end of 2027'." (quoted by [lex_node](https://x.com/lex_node/status/2130687680245600745); the original is by @hanni_abu, Dec 9)
 - Lido's gusakov: "Some say April-May is real" for the consensus layer.
 - Big stakers consolidating makes the no-aggregation path much easier. There is a public push for Coinbase to consolidate its validators.
-- Rocket Pool and Lido say they are working with the EF and Ethlabs.
+- Rocket Pool says it is in touch with the EF and Ethlabs. I have no saved statement from Lido.
 
-The EF plan page still lists decoupled consensus as the I\* headliner. A related idea, "FastPath" (ship the first PQ fork without leanVM aggregation), was heard at PQ-CL #8 on Dec 8. Which fork a no-aggregation consensus switch lands in is undecided.
+The EF plan page (Dec 10) names decoupled consensus the leading candidate for I\*, but expects it to follow the first PQ consensus (PQ Gasper or PQ Orbit), not be the first step. A related idea, "FastPath" (ship the first PQ fork without leanVM aggregation), was heard at PQ-CL #8 on Dec 8. Which fork a no-aggregation consensus switch lands in is undecided.
 
 ## I\* (Izar) — full PQAI
 
 ACDC #193 named the consensus upgrade Izar on Dec 10. The execution half has no name yet. Its headliner gets decided in January.
 
-Target H1 2027. All of it depends on leanVM.
+Target H1 2027. Aggregation depends on leanVM. Under pq-orbit, validator signatures would ship without it.
 
 - **leanXMSS attestations.** Validators sign with hash-based signatures, aggregated by leanVM proofs. Replaces BLS. Validators without a registered PQ key are exited at the fork (PQ-CL #2, Nov 18).
 - **leanDA sampling.** Hash-based commitments replace KZG for blobs (EIP-8479).
 - **leanSPHINCS aggregation.** Many transaction signatures proven in one leanVM proof (EIP-8288). This is what makes PQ transactions cheap and gets capacity back.
-- **Decoupled consensus.** The redesigned consensus the above runs on.
+- **Decoupled consensus.** A redesigned consensus. Now expected after the first PQ consensus step, about H2 2027.
 - Possibly FOCIL comes back here.
 
 This is Ethlabs' "pqai-scaled".
 
-**Vitalik wants a small, fast I\*.** "We should sprint an I\* containing just EIP-8288 with leanPCS and maybe one or two other tiny things and get that on mainnet by June." His reason is privacy protocols, which just lost BN254. leanPCS makes post-quantum ZK proofs cheap to verify onchain. Also lined up for privacy apps: keyed nonces (EIP-8250) and recent roots (EIP-8272).
+**Vitalik wants a small, fast I\*.** "We should sprint an I\* containing just EIP-8288 with leanPCS and maybe one or two other tiny things and get that on mainnet by June." His reason is privacy protocols, which just lost BN254. leanPCS makes post-quantum ZK proofs cheap to verify onchain. Toni Wahrstätter (Dec 8) called keyed nonces (EIP-8250) and recent roots (EIP-8272) "lined up" for privacy apps. Both are out of hegota-devnet-0 and may be dropped on Dec 17 ([Hegotá scope](hegota-scope.md)).
 
 ## J\* — post-quantum by default
 

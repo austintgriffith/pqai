@@ -7,16 +7,16 @@ Notes on Ethereum's **PQAI** transition: what it is, what Ethereum is shipping, 
 ## The short version
 
 - **PQAI = post-quantum + post-AI.** Ethereum's signatures (ECDSA for accounts, BLS for validators, KZG for blobs) all rest on elliptic curves. A quantum computer breaks them. As of this month, AI-found math may also weaken them, with no quantum computer needed. PQAI means moving everything to hash-based cryptography and hardening client code against AI bug-hunting.
-- **The deadline jumped two years in one month.** Dec 2029 (EF, Sept) → Dec 2028 (Justin Drake, Devcon, Nov) → 2027 (Ethlabs "pqai27", Nov 11) → **H1 2027, with Hegotá on mainnet in Q1 2027** (EF, Dec 8). The EF says it is in "war mode" until mainnet is post-quantum.
+- **The deadline moved up more than two years in three months.** Dec 2029 (EF, Sept) → Dec 2028 (Justin Drake, Devcon, Nov) → 2027 (Ethlabs "pqai27", Nov 11) → **H1 2027** (EF plan site), with the EF "in favor of targeting" Hegotá on mainnet in Q1 2027 (Dec 8). The EF says it is in "war mode" until mainnet is post-quantum.
 - **Why the rush:** in early December, Anthropic and OpenAI said their models found weaknesses in widely used cryptography. Details are not public. Reporting says elliptic curves. US agencies told everyone to speed up their post-quantum moves. Nobody has shown a working attack.
 - **Three forks, roughly:**
   - **Glamsterdam** (Jan 26, 2027, confirmed again Dec 10) — scaling. No PQ content.
-  - **Hegotá** (Q1 2027, March/April at the latest) — Frame transactions (EIP-8141) plus a hash-based signature (leanSPHINCS) so accounts can go post-quantum. Validators pre-register post-quantum keys. Everything else, including FOCIL, is being cut.
+  - **Hegotá** (no date; views run from end of Q1 2027 to June) — Frame transactions (EIP-8141) plus a hash-based signature (leanSPHINCS) so accounts can go post-quantum. Validators pre-register post-quantum keys. FOCIL is out. The rest of the scope is decided Dec 17 ([Hegotá scope](docs/hegota-scope.md)).
   - **I\***, consensus half now named **Izar** (H1 2027 target) — validators switch from BLS to hash-based signatures (leanXMSS), post-quantum blobs, signature aggregation.
   - **J\*** (no date) — ECDSA retired. Fully hash-based L1.
-- **Most people do nothing today.** The EF says: under ~$10M, no action. Your wallet will ship the upgrade. Anyone asking you to "migrate" or "register" keys right now is a scammer.
+- **Most people do nothing today.** Justin Drake: under ~$10M, no action. The EF: "For most individual holders, there is nothing you need to do today." Your wallet will ship the upgrade. Anyone asking you to "migrate" or "register" keys right now is a scammer.
 - **Big custodians act now.** Drake's advice: get funds off addresses with exposed public keys within 8–12 weeks.
-- **Tornado Cash users: withdraw.** The EF says to treat the BN254 curve as insecure (Dec 6). No break has been shown. See [apps on BN254](docs/bn254.md). Ethereum L1 is not affected by that.
+- **Tornado Cash users: withdraw.** The EF says to treat the BN254 curve as insecure (Dec 6). No break has been made public. See [apps on BN254](docs/bn254.md). Ethereum L1 is not affected by that.
 
 ## Docs
 
