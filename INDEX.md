@@ -1,0 +1,76 @@
+# Index
+
+Read this first, every session. It says what is known and where it lives. Last updated 2026-12-10.
+
+Keep it short. When a fact here changes, change it here and in the doc it points to.
+
+## Session start
+
+1. `python3 tools/sync_calls.py` — pull new core dev calls. Read the new entries in `sources/calls/INDEX.md`.
+2. Check the private index (`private/INDEX.md`) and Austin's recorded calls for new PQ meetings.
+3. Fold anything new into `docs/`, update this file, commit.
+
+## The state of things (2026-12-10)
+
+| Topic | Now | Source | Detail |
+|---|---|---|---|
+| Glamsterdam | Mainnet Jan 26, 2027. Hoodi Dec 15. No PQ content. | ACDC #193 | `docs/forks.md` |
+| Hegotá | PQ only. EF wants Q1 2027; core devs say March to June. Scope final Dec 17 (ACDE #251). | PQAI #2, ACDE #250 | `docs/forks.md` |
+| Hegotá: in | Frames EIP-8141 with leanSPHINCS, EIP-8151 ecRecover, EIP-8483 validator key registration, EIP-8365, EIP-8015 | ACDC #193, ACDT #106 | `docs/forks.md`, `docs/tech.md` |
+| Hegotá: out | FOCIL EIP-7805, EIP-8334, EIP-8383, EIP-8411 | ACDC #193 | `docs/calls.md` |
+| Killing the old key | EIP-7851 SETSELFDELEGATE picked over EIP-8298 SETCODEFROM at PQ-EL #1. Not ratified. | PQ-EL #1 | `docs/tech.md` |
+| Izar (was I\*) | Consensus fork. Validators move to leanXMSS. Path not chosen: pq-gasper or pq-orbit. Headliner decided in January. | ACDC #193 | `docs/forks.md` |
+| leanSPHINCS | 5,646-byte signature, 36-byte key in the repo. EIP-8141 still says 7,740 and 32. Under audit. | `ethereum/lean-sphincs`, EIP-8141 | `docs/implementations.md` |
+| leanXMSS | 1.8 KiB signatures. Without aggregation, 4K–16K attesters. | ACDC #193 | `docs/tech.md` |
+| Accounts today | Two no-fork options: a leanSPHINCS smart account, or the Bunker Mode Account. Neither audited. | public repos | `docs/implementations.md` |
+| Threat | AI labs say models found weaknesses; no method public. BN254 treated as broken. | Drake, EF | `docs/threat.md` |
+| Advice to users | Under ~$10M: do nothing. Custodians: move off exposed keys in 8–12 weeks. | Drake Dec 3 | `docs/who-does-what.md` |
+
+## Next dates
+
+| Date | What |
+|---|---|
+| Dec 11 | PQ-CL #9. hegota-devnet-0. leanSPHINCS parameter freeze. |
+| Dec 14 | ACDT #107 |
+| Dec 15 | Glamsterdam on Hoodi. PQ-EL #2. |
+| Dec 17 | ACDE #251: final Hegotá scope, EIP-7851 |
+| Dec 22 | ACDC #194, 14:00 UTC |
+| Jan 26, 2027 | Glamsterdam mainnet |
+
+## Where things live
+
+| File | What |
+|---|---|
+| `README.md` | Short version for a reader |
+| `docs/what-is-pqai.md` | The term, the goal, the moving deadline |
+| `docs/threat.md` | What is at risk and why now |
+| `docs/forks.md` | Glamsterdam, Hegotá, Izar, J\* |
+| `docs/tech.md` | Schemes, EIP table, seed phrase to PQ key, glossary |
+| `docs/implementations.md` | leanSPHINCS repo, Bunker Mode Account, Austin's builds |
+| `docs/who-does-what.md` | Users, wallets, exchanges, whales, stakers, core devs, app devs |
+| `docs/calls.md` | Core dev calls digest: decided / agreed / open |
+| `docs/research.md` | ethresear.ch posts digest |
+| `docs/timeline.md` | Dated log, newest first |
+| `docs/open-questions.md` | What is open, what I have not verified |
+| `RESOURCES.md` | Every good source and what it is good for |
+| `sources/calls/INDEX.md` | All 29 calls since Nov 10 with decisions. Transcripts next to it. |
+| `sources/tweets/` | 22 full tweets and an index of 83 from the X search |
+| `tools/sync_calls.py` | Pulls new call files, rebuilds the call index |
+| `private/INDEX.md` | Index of private material. Gitignored. Never copied to public docs. |
+
+## Where to get the latest
+
+| What | How |
+|---|---|
+| Core dev calls | `python3 tools/sync_calls.py` |
+| Call agendas | `gh issue list --repo ethereum/pm` |
+| Forkcast, everything else | `https://forkcast.org/llms.txt` |
+| Research | `https://ethresear.ch/latest.json`, `https://ethereum-magicians.org/latest.json` |
+| EIP text | `https://raw.githubusercontent.com/ethereum/EIPs/master/EIPS/eip-<n>.md` |
+| Code | `ethereum/lean-sphincs`, `yoavw/bunker_mode_account`, `clawdbotatg/wedgie-pq` |
+| X | Austin's browser, when he shares a tab |
+
+## Not done
+
+- Read primary EIP texts (7851, 8151, 8288, 8483). EIP-8141 partly read.
+- Leo Glisic's 16-part EOA migration thread. Forkcast per-audience views.

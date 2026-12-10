@@ -2,6 +2,11 @@
 
 Austin's public notes on Ethereum's PQAI (post-quantum + post-AI) transition.
 
+**Start every session with the two indexes below. They are loaded automatically.**
+
+@INDEX.md
+@private/INDEX.md
+
 ## Rules
 
 - **`private/` never goes to GitHub.** It is gitignored. Private chats and files Austin drops go there. Do not quote or paraphrase them in public docs unless he says so. Check `git status` before every commit.
@@ -18,6 +23,8 @@ Austin's public notes on Ethereum's PQAI (post-quantum + post-AI) transition.
 
 ## Layout
 
+- `INDEX.md` — read first: current state, next dates, where everything is. Keep it current.
+- `private/INDEX.md` — index of private material (gitignored)
 - `README.md` — the short version and current status
 - `docs/` — the understanding, by topic
 - `RESOURCES.md` — running list of good sources
