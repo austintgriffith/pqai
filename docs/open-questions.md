@@ -28,7 +28,7 @@
 
 20. **0x02-only registration.** Push consolidation, or keep home stakers?
 21. **How many attesters can the fast path really carry?** 16,000 (Francesco), 8,000 with slack (Ben), maybe 5,000 (Potuz).
-22. **Glamsterdam date.** Jan 26 or Feb 2.
+22. ~~Glamsterdam date.~~ Settled: Jan 26, 2027 (ACDC #193, Dec 10). Lido's Feb 2 request was declined.
 
 23. **No seed-phrase standard for PQ accounts.** Validators have ERC-8517. Wallets have nothing yet. See [tech](tech.md).
 
@@ -51,7 +51,6 @@ This first pass came from web search and page summaries on Dec 10, 2026. Weak sp
 - **Call summaries.** `docs/calls.md` is built from AI-written summaries. I spot-checked three claims against transcripts. Four more checked for ACDC #193.
 - **EIP texts.** Still only from summaries. The key tweets (Drake, Vitalik, EF, Ethlabs) I have now read in full; they are in `sources/tweets/`. PQAI #2 I have as a close paraphrase.
 - **The AI attack.** Nothing technical is public. Everything about its strength is someone's guess.
-- **Glamsterdam's Jan 26 date.** Only pq.ethereum.org/plan says it. Other sources say no date.
 - **Who Ethlabs is.** Described as a nonprofit R&D group. I don't know its people beyond the post authors (Caspar Schwarz-Schilling, Francesco, Barnabé, Mislav Javor) or how it relates to the EF.
 - **Forkcast audience views.** I read the main page. I have not clicked through the five per-audience views.
 - **leanSPHINCS signature limit.** The `ethereum/lean-sphincs` README says 340,000 / 32,610,000 (Dec 10). The EF site said 2^30. The repo is newer.
