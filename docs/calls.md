@@ -181,6 +181,11 @@ Not PQ, but it sets the Hegotá clock.
 - Decision: no spec change. Any change restarts months of audits.
 - "Glam is a precondition" (danceratopz). Changing or postponing it "would mean 4 months later for [post] quantum accounts with Hegota" (Ansgar, chat).
 
+### Side calls (from the AI summaries only, not checked against transcripts)
+
+- **FOCIL #48 (Dec 1), two days before FOCIL was withdrawn:** FOCIL works with either consensus path. After aggregation the worst case is one recursive proof per inclusion list. Writing FOCIL for decoupled consensus was put off.
+- **Encrypt The Mempool #13 (Dec 9):** low attendance, "most regular participants focused on PQ work". The encrypted-mempool design (Lucid) is called broadly PQ-safe; its ticket signatures need to switch to Ethereum's PQ scheme once that is final.
+
 ## What to watch next
 
 | Date | Call | What |
