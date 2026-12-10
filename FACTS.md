@@ -24,6 +24,8 @@ Last checked 2026-12-10.
 | Signature size, in EIP-8141 text | 7,740 bytes | Older set, not yet updated | EIP-8141, devnet spec | |
 | Public key, current | 36 bytes | Set Dec 9, under audit | `ethereum/lean-sphincs` | |
 | Public key, in EIP-8141 text | 32 bytes | Older | EIP-8141 | |
+| Solidity verifier, gas to run | at most 82,952 | Repo commit `28e21de`, Dec 10 | `ethereum/lean-sphincs` README | `82,988` |
+| Send from a smart account today | about 0.40M gas | Measured on a Base fork | instant-wallet `docs/PQ.md` | `367,119`, `370K` |
 | Signatures per key | 340,000 (people), 32,610,000 (automated) | Decided at PQTS #18 per Forkcast, under audit | Forkcast, repo README | |
 | Signatures per key, in EIP-8141 text | 2^30 | Older | EIP-8141, EF site | |
 | Security level | 143-bit | | repo README | |

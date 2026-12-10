@@ -20,6 +20,7 @@ Newest first. Add a line whenever something changes.
 
 | Date | What |
 |---|---|
+| Dec 10 | Checked [implementations](implementations.md) and [research](research.md) against their sources. Fixed: verifier gas is 82,952 (the repo moved on); the Base gas numbers were replaced upstream by fork measurements (about 1.26M upgrade, 0.40M send); the SLH-DSA verifier post says 812,127 gas; the CPerezz post is not on record as the reason the breakout dropped SETCODEFROM. |
 | Dec 10 | Wrote [Hegotá scope](hegota-scope.md): the state going into ACDE #251. Execution side has 4 scheduled, 19 considered, 3 proposed; EIP-7851 is still formally declined. |
 | Dec 10 | Re-checked the five research docs against original pages and rewrote [who does what](who-does-what.md). Main corrections: Tornado Cash is down to about $399M; Coinbase's 2027 goal is "as close to 100% as possible"; Ledger does have experimental ML-DSA signing; XRPL has not picked a scheme; Avalanche named ML-DSA and SLH-DSA; Solana has a draft key-registry spec; ZKsync's year-end target is "built and proposed"; EIP-8479 and ERC-8291 are unmerged pull requests; BIP-361 has two phases, not three. |
 | Dec 10 | Read the rest of the saved EIPs: 8288 in full, 8365, 8433, 8015, 8310, 7819. New in the docs: aggregation section, the staged `0x00` wind-down, keystore rules for stateful keys. EIP-7819 is a clone opcode, not a key-retirement EIP. |

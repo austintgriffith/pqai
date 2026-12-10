@@ -6,28 +6,28 @@ ethresear.ch is where researchers post findings before they reach a call. I read
 
 ## Accounts: getting off the old key
 
-- ★ **[A faster path to PQ-EL key rotation](https://ethresear.ch/t/a-plausible-much-faster-path-towards-pq-el-key-rotation-exists-and-heres-what-itll-cost-us/26356)** — CPerezz, Dec 6. He co-wrote SETCODEFROM and now doubts it belongs in Hegotá. Toni's smaller idea, "set-key", lets an account swap its key for a post-quantum one inside a frame transaction with no wallet contract. This post is why the Dec 8 breakout moved away from SETCODEFROM.
+- ★ **[A faster path to PQ-EL key rotation](https://ethresear.ch/t/a-plausible-much-faster-path-towards-pq-el-key-rotation-exists-and-heres-what-itll-cost-us/26356)** — CPerezz, Dec 6. He co-wrote SETCODEFROM and now doubts it belongs in Hegotá. Toni's smaller idea, "set-key", lets an account swap its key for a post-quantum one inside a frame transaction with no wallet contract. Two days later the Dec 8 breakout picked EIP-7851 over SETCODEFROM. The call record does not cite this post, and set-key was not picked either.
 - ★ **[A state-backed validation of SETCODEFROM](https://ethresear.ch/t/a-state-backed-validation-of-setcodefrom/26300)** — CPerezz, Nov 27. Tested the draft against mainnet bytecode. Two things broke. It needs two new rules.
 - **[In-place migration leaves ECDSA authority alive](https://ethresear.ch/t/in-place-account-migration-leaves-ecdsa-authority-alive-in-tokens-seaport-and-safe-a-behavioral-census/26358)** — Vansh Sahay, Dec 6. The best numbers on the `ecrecover` problem. Of 406 permit-capable tokens among the 3,000 most active, **359 still accept the old key's signature from a migrated account.** That is $96.2B of $103.5B in market cap once USDC is set aside. Seaport 1.5/1.6 and Safe 1.3.0/1.4.1 accept it too. Permit2 and USDC refuse.
 - ★ **[Paths to post-quantum execution in Hegotá](https://ethresear.ch/t/paths-to-post-quantum-execution-in-hegota-an-experimental-comparison/26304)** — Ivan Litteri (ethrex), Nov 27. Built all four ways of carrying a leanSPHINCS signature in a frame transaction. The PROOF frame had the smallest footprint. This fed the Nov 30 decision.
-- **[Standalone SLH-DSA verifier and a dormant PQ reserve](https://ethresear.ch/t/a-standalone-slh-dsa-verifier-and-a-dormant-post-quantum-reserve-for-ethereum-accounts/26347)** — Dec 5. A Solidity verifier for the NIST hash-based scheme. 7,856-byte signatures, about 0.8–0.9M gas. Unaudited.
+- **[Standalone SLH-DSA verifier and a dormant PQ reserve](https://ethresear.ch/t/a-standalone-slh-dsa-verifier-and-a-dormant-post-quantum-reserve-for-ethereum-accounts/26347)** — Dec 5. A Solidity verifier for the NIST hash-based scheme. 7,856-byte signatures, at least 812,127 gas per check. Unaudited.
 - **[Separating identity from algorithm (ACE-GF)](https://ethresear.ch/t/separating-identity-from-algorithm-ace-gf-and-cryptographic-agility-for-the-post-quantum-era/26330)** — Dec 3. One secret root, keys for any algorithm derived from it. An IETF draft. Related to the [seed phrase question](tech.md).
 
 ## Signatures and aggregation
 
-- **[Post-quantum soundness of leanVM](https://ethresear.ch/t/post-quantum-soundness-of-leanvm-a-58-bit-bound-in-a-two-oracle-qrom-and-what-is-still-open/26382)** — Dec 9. leanVM claims 125-bit classical and 62-bit quantum soundness. The 125 is proven. The author finds no proof for the 62, and proves about 58 bits in an idealized model. Draft, asking for review. Worth watching: everything in I\* leans on leanVM.
+- **[Post-quantum soundness of leanVM](https://ethresear.ch/t/post-quantum-soundness-of-leanvm-a-58-bit-bound-in-a-two-oracle-qrom-and-what-is-still-open/26382)** — Dec 9. leanVM claims 125-bit classical and 62-bit quantum soundness. The 125 is proven. The author finds no proof for the 62, and proves about 58 bits in an idealized model. Draft, asking for review. Worth watching: Izar's aggregation is planned on leanVM (my note).
 - **[Exploring PQ signature aggregation for EIP-8288](https://ethresear.ch/t/exploring-post-quantum-signature-aggregation-for-eip-8288/26261)** — Manuel Santos, Nov 16. Ran five schemes (Falcon, ML-DSA, FORS, two Raccoon variants) under a STARK. The point: with Frames plus aggregation, wallets could pick schemes that support threshold signing or watch-only derivation, which hash-based ones don't.
 - **[Hash combiners](https://ethresear.ch/t/sequential-unwrapped-permutation-combiners-vs-salted-xor-for-post-quantum-hash-signatures-lean-4-proofs-and-armv8-hardware-benchmarks/26389)** — Dec 10. What if one hash family gets broken or backdoored? Compares two ways to combine several hashes so the signature survives if any one holds. Vitalik suggested one of them.
 
 ## Validators
 
-- ★ **[Distributed validators and post-quantum signatures](https://ethresear.ch/t/distributed-validator-middlewares-and-post-quantum-signatures/26391)** — Oisín Kyne (Obol), Dec 10. Four operators can jointly produce a normal leanXMSS signature. Working in a 3-of-4 test. Nothing changes in consensus. The cost is key generation: about **347 GB of traffic per operator** for a 3-year key.
+- ★ **[Distributed validators and post-quantum signatures](https://ethresear.ch/t/distributed-validator-middlewares-and-post-quantum-signatures/26391)** — Oisín Kyne, Dec 10. Four operators can jointly produce a normal leanXMSS signature. Working in a 3-of-4 test. Nothing changes in consensus. The cost is key generation: about **347 GB of traffic per operator** for a 3-year key.
 - ★ **[FOCIL and Ethereum's PQ transition](https://ethresear.ch/t/focil-and-ethereums-pq-transition/26292)** — Jihoon Song, Nov 25. How inclusion lists would work with big signatures. One PQ transaction fits per list.
-- **[Identifying nodes with post-quantum keys](https://ethresear.ch/t/identifying-nodes-with-post-quantum-keys/26386)** — Dec 9. Node identity also uses secp256k1. Proposes an ML-DSA host key.
+- **[Identifying nodes with post-quantum keys](https://ethresear.ch/t/identifying-nodes-with-post-quantum-keys/26386)** — Dec 9. Proposes an ML-DSA host key.
 
 ## Data
 
-- ★ **[Post-quantum DAS with improved provable security](https://ethresear.ch/t/post-quantum-das-with-improved-provable-security/26285)** — Benedikt Wagner (EF), Nov 24. A variant of the blob replacement with a tighter security proof in Lean. Slower.
+- ★ **[Post-quantum DAS with improved provable security](https://ethresear.ch/t/post-quantum-das-with-improved-provable-security/26285)** — Benedikt Wagner, Nov 24. A variant of the blob replacement with a tighter security proof in Lean. Slower.
 
 ## Privacy
 

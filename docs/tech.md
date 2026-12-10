@@ -163,7 +163,7 @@ A frame transaction pays the larger of (a) normal gas or (b) a floor of 12,000 +
 - Cross-check: the [Ethlabs PQAI-Accounts README](https://github.com/ethlabs-org/PQAI-Accounts) gives 518,881 gas for the same transfer.
 - Checking a leanSPHINCS signature natively is 13,200 gas. That is 3% of the bill.
 - EIP-8288 charges 3,000 gas per signature plus 30,000 for its share of the block proof: 33,000 per signature. See [Aggregation](#aggregation-eip-8288) below.
-- Before the fork, in a smart account: the Solidity verifier is ≤82,988 gas to run plus a 390,040-gas data floor (lean-sphincs README). Measured on Base: 367,119 gas a send ([implementations](implementations.md)).
+- Before the fork, in a smart account: the Solidity verifier is ≤82,952 gas to run plus a 390,040-gas data floor after Glamsterdam (lean-sphincs README). Measured on a Base fork: about 0.40M gas a send ([implementations](implementations.md)).
 - A block is also limited by bytes. 5.6 KB per transaction is the network cost until aggregation ships.
 
 Other numbers: Falcon-512 in plain EVM is over 1M gas. pq-orbit at 8k attesters is about 0.55 MB of signatures per slot ([eip8141.io](https://eip8141.io/pq-roadmap), [pq-orbit](https://ethlabs.org/writings/pq-orbit.html)).
@@ -223,6 +223,7 @@ No fork needed. An address hides its public key until it first sends.
 - Simple version: after every spend, move everything to a fresh address.
 - Practical version: a Safe with an executor key (pays gas) and a signer key. Rotate the signer to a fresh EOA after every transaction.
 - Coming: a PQ ERC-4337 smart account using leanSPHINCS, aimed for before Hegotá.
+- A different design with the same name: Yoav Weiss's [Bunker Mode Account](implementations.md), an ERC-4337 account that retires its key on every send.
 
 "Unless you belong to a small subset of technical users, you should not migrate today." The risk of locking yourself out is bigger than the cryptographic risk. ([Ethlabs](https://ethlabs.org/writings/pqai-accounts-today.html))
 
@@ -245,7 +246,7 @@ One gap: a public key is visible in the mempool between broadcast and inclusion.
 | 8148 | Custom sweep threshold for `0x02` validators. Not PQ, but makes converting to `0x02` easier. Read in part. | Considered (ACDC #193) |
 | 7819 | SETDELEGATE (`0xf6`): a contract creates delegation accounts, for cheap clones. **Not** a way to retire an EOA key; do not confuse with EIP-7851. Read. | Draft |
 | 8310 | Keystore format for stateful keys (XMSS). Read. | Draft. Referenced by EF guidance |
-| 8479 | PQ data availability (hash-based blob commitments) | Open pull request (EIPs #12604), not merged. Listed for I\* in [forks](forks.md). |
+| 8479 | PQ data availability (hash-based blob commitments) | Open pull request (EIPs #12604), not merged. Listed for Izar in [forks](forks.md). |
 | 8292 | PQ attestation aggregator | Not in any fork |
 | 8425 | Quantum Freeze (emergency) | Merged |
 | 8397 | AUTHENTICATOR scheme | Merged |

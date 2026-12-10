@@ -6,7 +6,7 @@ Neither is audited. Neither is for real funds.
 
 ## leanSPHINCS — `ethereum/lean-sphincs`
 
-https://github.com/ethereum/lean-sphincs (public since Dec 7, Apache-2.0 or MIT)
+https://github.com/ethereum/lean-sphincs (repo created Dec 7, Apache-2.0 or MIT)
 
 The signature scheme for user accounts. README says: "Under audit. Do not use in production."
 
@@ -16,7 +16,7 @@ The signature scheme for user accounts. README says: "Under audit. Do not use in
 - A Python reference signer: `evm/sphincs.py`.
 - A Solidity reference verifier: `evm/src/LeanSphincs.sol`.
 
-**Numbers (README and `evm/gas.json`, commit `1758c48`, Dec 10)**
+**Numbers (README and `evm/gas.json`, commit `28e21de`, Dec 10)**
 
 | | |
 |---|---|
@@ -25,7 +25,7 @@ The signature scheme for user accounts. README says: "Under audit. Do not use in
 | Secret seed | 32 bytes |
 | Security | 143-bit |
 | Signatures per key | 340,000 (standard users) / 32,610,000 (automated users) |
-| Verify on chain, execution | at most 82,988 gas (812 Keccak calls) |
+| Verify on chain, execution | at most 82,952 gas (812 Keccak calls). |
 | Verify on chain, calldata | 390,040 gas floor after Glamsterdam |
 | Construction | FORS k=16 a=10, hypertree 18+5+5, WOTS+C v=36 w=16 T=340 |
 
@@ -35,7 +35,7 @@ The calldata is the real cost before Hegotá: about 390K gas per signature, agai
 
 ## Bunker Mode Account — `yoavw/bunker_mode_account`
 
-https://github.com/yoavw/bunker_mode_account (public since Dec 9, MIT, by Yoav Weiss)
+https://github.com/yoavw/bunker_mode_account (repo created Dec 9, MIT, by Yoav Weiss)
 
 A smart account that keeps ECDSA but uses each key once. README: "Experimental. Not audited. Not formally verified. Not production-ready." It makes "no claim of quantum-proof security".
 
@@ -95,7 +95,7 @@ Prototypes. Not audited by a person. Not for real funds. Facts below are from th
 
 **The idea: a Safe owner that needs two keys.** `BothSigner` is a small contract that owns a Safe. A signature is good only if a P-256 key and a leanSPHINCS key both sign. A copied post-quantum key, or a bug in the new scheme's check, moves nothing without the other key.
 
-**Scheme.** The exact `ethereum/lean-sphincs` scheme and its verifier bytes: 5,646-byte signatures, 36-byte key, 340,000 signatures per key. Not the 7,740-byte set in EIP-8141.
+**Scheme.** The `ethereum/lean-sphincs` scheme and its verifier bytes at commit `1758c48`: 5,646-byte signatures, 340,000 signatures per key. Upstream changed the verifier again later on Dec 10 (`28e21de`); these builds have not moved to it. Not the 7,740-byte set in EIP-8141.
 
 **Contracts (Ethereum and Base)**
 
@@ -111,7 +111,7 @@ Prototypes. Not audited by a person. Not for real funds. Facts below are from th
 
 | On the wedgie | Time | Measured on |
 |---|---|---|
-| leanSPHINCS: make the key | about 2 minutes | virtual RP2040 |
+| leanSPHINCS: make the key | 2 to 3 minutes (the repos disagree) | virtual RP2040 |
 | leanSPHINCS: one signature | about 19 seconds | virtual RP2040 |
 | leanSPHINCS: sign in the app (signs twice and compares) | about 40 seconds | virtual RP2040 |
 | SLH-DSA-128f: make the key / sign | 0.35 s / 8.2 s | real wedgie |
@@ -126,10 +126,10 @@ The leanSPHINCS numbers are from an emulated chip, not a real device.
 - Same contracts. The post-quantum secret is derived from the passkey, remade for each signature and never stored.
 - An existing wallet upgrades in place: same address, one transaction that swaps the Safe's owner.
 - Signing takes about 3 seconds on a laptop. No phone timing yet.
-- Real sends on Base, Dec 9: 1,655,600 gas for the upgrade, then 367,119 gas for a send.
+- Gas, measured on a Base fork: about 1.26M for the upgrade, about 0.40M for a send after it. The upgrade is offered on Ethereum only.
 
 **What this shows about the migration**
 
 - A post-quantum signer on small hardware works, but it is slow: minutes for a key, tens of seconds to sign.
-- The scheme moved three times in two weeks. Each change meant a new key and a new Safe.
-- Before Hegotá, a post-quantum send costs roughly 370K gas.
+- The scheme changed twice in a week (SLH-DSA, then leanSphincs-f on Dec 8, then leanSPHINCS on Dec 10). On the wedgie each change meant a new key and new Safes. The verifier was also rebuilt once; that only needs an owner swap, same address and keys.
+- Before Hegotá, a post-quantum send costs roughly 400K gas.
