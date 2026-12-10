@@ -6,3 +6,6 @@ private/*
 .env.*
 .DS_Store
 HANDOFF-*.md
+
+# Local copy of the EF plan page for diffing. Its prose trips the mnemonic scanner.
+sources/watch/ef-plan.txt

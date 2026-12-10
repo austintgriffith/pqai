@@ -6,7 +6,7 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 
 ## Session start
 
-1. `python3 tools/sync_calls.py` — pull new core dev calls. Read the new entries in `sources/calls/INDEX.md`.
+1. `python3 tools/whats_new.py` — syncs calls and reports everything that changed since the last look. Read the new entries in `sources/calls/INDEX.md`. Run with `--save` once the changes are in the docs.
 2. Check the private index (`private/INDEX.md`) and Austin's recorded calls for new PQ meetings.
 3. Fold anything new into `docs/`, update this file and `FACTS.md`, run `python3 tools/check_docs.py`, commit.
 
@@ -72,6 +72,7 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | `sources/eips/` | Primary EIP texts, fetched Dec 10 |
 | `sources/tweets/` | 22 full tweets and an index of 83 from the X search |
 | `tools/sync_calls.py` | Pulls new call files, rebuilds the call index |
+| `tools/whats_new.py` | One command: what changed since the last look. State in `sources/watch/`. |
 | `private/INDEX.md` | Index of private material. Gitignored. Never copied to public docs. |
 
 ## Where to get the latest
