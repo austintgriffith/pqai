@@ -95,7 +95,7 @@ Smaller trackers, not checked closely: [cryptoquantum.info](https://cryptoquantu
 ## Primary — the people making the decisions
 
 - [EF blog: PQAI #2, Cryptographic War Mode](https://blog.ethereum.org/2026/12/08/pqai-2) — Dec 8, 2026
-- EF blog: BN254 security warning — Dec 6, 2026. `blog.ethereum.org/2026/12/06/bn254-security-warning`. Not read directly.
+- [EF blog: BN254 security warning](https://blog.ethereum.org/en/2026/12/06/bn254-security-warning) — Dec 6, 2026. The only official statement on the curve. "Treat as insecure"; names no attack.
 - [Justin Drake: war mode](sources/tweets/2026-12-03-drakefjustin-dear-blockchain-industry-we.md) · [Justin Drake: BN254](sources/tweets/2026-12-06-drakefjustin-dear-ethereum-communitythis-is.md) — full text saved
 - [Ben Edgington: The view from the chair #0](https://hackmd.io/@benjaminion/view-from-the-chair-0) — Dec 9, 2026. The three consensus options and five worries.
 - [Safe: PQ AI Safe](https://x.com/safe/status/2129947381273612686) — Dec 7, 2026. How a Safe migrates without changing address.
@@ -111,6 +111,49 @@ Smaller trackers, not checked closely: [cryptoquantum.info](https://cryptoquantu
 - [Lean Consensus: 2026 Plan](https://hackmd.io/@tcoratger/ryS1ElrWbx) — Thomas Coratger. Not read directly.
 - [Vitalik on leanSPHINCS, leanSTARK, leanPCS](https://x.com/VitalikButerin/status/2122233780371083553) — Nov 16, 2026. Not read directly.
 - [Vitalik: hard fork to save funds in a quantum emergency](https://ethresear.ch/t/how-to-hard-fork-to-save-most-users-funds-in-a-quantum-emergency/18901) — March 2024. Not read directly.
+
+## By audience — added Dec 10, 2026
+
+Custody and issuers:
+- [Ethereum Institutional: the post-PQAI shift](https://ethereuminstitutional.org/insights/the-post-pqai-shift) — Dec 8. Checklist and vendor questions for custodians. Independent, not the EF.
+- [Circle PQ whitepaper](https://6778953.fs1.hubspotusercontent-na1.net/hubfs/6778953/PDFs/quantum_paper.pdf) — the only issuer design: dual mode, freeze at the switch, multisig cold storage.
+- [Fireblocks roadmap](https://www.fireblocks.com/blog/post-quantum-readiness-roadmap) — Dec 9. Clearest custodian plan; shows PQ MPC has no date.
+- [Binance announcement](https://www.binance.com/en/support/announcement/detail/b22b2ee7892c40daa7033f7c9298955a) — Dec 5. Primary text for an exchange cold-wallet move.
+- [NIST MPTS talk](https://csrc.nist.gov/Presentations/2026/mpts2026-4b4) — why threshold signing of hash-based signatures is hard.
+- [Permit census](https://ethresear.ch/t/in-place-account-migration-leaves-ecdsa-authority-alive-in-tokens-seaport-and-safe-a-behavioral-census/26358) — Dec 6. Which tokens still accept the old key after migration.
+- [Guardian tracker](https://guardian.security/blog/quantum-resistant-crypto-list/) — Dec 6. Status of 56 wallets, custodians and bridges with links. Third party.
+- Kate M Grey: [Circle](https://katemgrey.substack.com/p/how-is-circle-preparing-for-q-day) · [Tether](https://katemgrey.substack.com/p/how-is-tether-preparing-for-q-day) — on-chain reads of admin keys. One author.
+
+Wallets:
+- [ERC-8499](https://github.com/ethereum/ERCs/blob/master/ERCS/erc-8499.md) and its [thread](https://ethereum-magicians.org/t/erc-8499-hash-based-key-derivation-from-bip-39/30375) — seed phrase to hash-based user key. The place to ask about a leanSPHINCS key type.
+- [SLIP-0027](https://github.com/satoshilabs/slips/blob/master/slip-0027.md) — SatoshiLabs' competing approach. Shows what Trezor will build.
+- [lean-sphincs-HW-PoC](https://github.com/nconsigny/lean-sphincs-HW-PoC) — the only leanSPHINCS hardware numbers; labels modelled vs measured.
+- [Blockstream hardware benchmarks](https://blog.blockstream.com/hardware-wallets-post-quantum-signatures) — hash-signature times across devices.
+- [Ledger roadmap](https://www.ledger.com/blog-preparing-post-quantum-cryptography) · [Trezor Safe 7 FAQ](https://trezor.io/guides/trezor-devices/trezor-safe-7/trezor-safe-7-faqs) — what each vendor actually covers.
+- [ethlabs-org/PQAI-Accounts](https://github.com/ethlabs-org/PQAI-Accounts) — Ethlabs' leanSPHINCS account and a gas table.
+- [eip8141.io developer tooling](https://eip8141.io/developer-tooling) — which wallet ERCs map onto frames.
+- [Safe transaction service issue 3152](https://github.com/safe-global/safe-transaction-service/issues/3152) — big signatures breaking real infrastructure.
+
+L2s and bridges:
+- [Forkcast L2 view](https://forkcast.org/pqai/?view=layer2s) — what each EIP changes for a rollup.
+- L2 posts: [Base](https://www.base.org/blog/post-quantum-roadmap) · [ZKsync](https://www.zksync.io/blog/beyond-bn254-airbender-prime) · [Polygon](https://polygon.technology/blog/polygon-post-quantum-readiness) · [Optimism](https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain) · [Starknet](https://www.starknet.io/blog/quantum-resistance/)
+- [EIP-8288 on OP Stack](https://ethresear.ch/t/its-time-to-scale-the-trust-eip-8288-on-op-stack/26208) — the only numbers on PQ signatures in blobs.
+- [EIP-8390](https://eips.ethereum.org/EIPS/eip-8390) and the [EIP-8530 thread](https://ethereum-magicians.org/t/eip-8530-post-quantum-consensus-signatures/30592) — removing sync committees and the light-client objection.
+- [LambdaClass: ready for PQAI day](https://blog.lambdaclass.com/making-ethereum-ready-for-pqai-day/) — Nov 18. The calldata fallback for rollups.
+
+BN254:
+- [PQ Tracker BN254](https://pqtracker.xyz/bn254/) — 64 projects: exposure, controls, statements. Has markdown and JSON exports.
+- [ETHBEAT BN254 flows](https://ethbeat.org/privacy/bn254-flows) — money moving in and out of nine privacy protocols.
+- [Botrel, ePrint 2026/2831](https://eprint.iacr.org/2026/2831) — the one costed attack estimate.
+- [leanPCS draft](https://github.com/leanEthereum/leanPCS/blob/main/eip-draft_leanPCS.md) — the replacement design and its gaps.
+
+Other chains:
+- [Delving Bitcoin: cryptography upgrade design](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338) — Dec 7. Bitcoin's current direction, with replies.
+- [BIP-360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki) · [BIP-361](https://bips.dev/361/) — primary texts.
+- [Lattice or hash-based](https://ethresear.ch/t/post-quantum-lattice-or-hash-based-one-question-two-right-answers/26003) — Sep 15. Best size and cost comparison.
+- [IOSCO report](https://www.iosco.org/library/pubdocs/pdf/IOSCOPD833.pdf) — Nov 19. The only regulator paper on blockchains and quantum.
+
+Primary EIP texts are saved in `sources/eips/`.
 
 ## Trackers — status of EIPs and calls
 

@@ -43,7 +43,7 @@ From [pqtracker](https://pqtracker.xyz/updates/), checked by hand there:
 - Own repo: [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs). One parameter set, a Lean 4 security proof, a reference EVM verifier.
 - Signature 5,646 bytes. An ECDSA signature is 65.
 - The 143-bit security holds if one key signs at most 340,000 times (normal users) or 32.61 million times (automated signers). The EF site says 2^30. These don't match and I don't know which is current.
-- Signing takes about 14 seconds on a Ledger Nano S+ (project page). ACDT #106 heard ~50 seconds to generate a key and ~20 to sign on a Ledger Nano S.
+- On a Ledger Nano S+: modelled at about 50 seconds to make a key and 18–29 to sign ([proof-of-concept repo](https://github.com/nconsigny/lean-sphincs-HW-PoC); ACDT #106 heard the same). An earlier "14 seconds" figure I could not confirm. See [wallets](wallets.md).
 - A Solidity verifier costs about 400K gas if used before the fork.
 - First audit started Dec 9. The README says don't use in production.
 - EIP-8141 still specifies the older 7,740-byte version. That is where the "7.5 KB, 118x bigger" complaint on X comes from. The chosen set is 5,646 bytes, about 87x.
@@ -65,13 +65,15 @@ Proposals that exist:
 
 | What | Covers | Status |
 |---|---|---|
-| [ERC-8517](https://eips.ethereum.org/EIPS/eip-8517) | Validator leanXMSS keys. Hardened HMAC-SHA512 tree at `m/5326/3600/<chain_id>/<role>/<account>`. | Merged Nov 27, 2026 |
+| [ERC-8517](https://eips.ethereum.org/EIPS/eip-8517) | Validator leanXMSS keys. Hardened HMAC-SHA512 tree at `m/5326/3600/<chain_id>/<role>/<account>`. | Draft, merged Nov 27, 2026 |
+| [ERC-8499](https://github.com/ethereum/ERCs/blob/master/ERCS/erc-8499.md) | User keys, hash-based schemes. No tree; forbids BIP-32. Defines SLH-DSA only, not leanSPHINCS. | Draft, merged Nov 27, 2026 |
+| [SLIP-0027](https://github.com/satoshilabs/slips/blob/master/slip-0027.md) | SatoshiLabs' own scheme for ML-DSA, SLH-DSA, XMSS. Gives different keys than ERC-8499. | Draft, merged Dec 1, 2026 |
 | [Project Eleven recipe](https://www.projecteleven.com/blog/generating-post-quantum-keypairs-from-a-single-24word-seed-phrase) | ML-DSA and SLH-DSA from one 24-word phrase, using BIP-32 + BIP-85 | Blog post, not a standard |
 | [Lattice HD Wallets](https://eprint.iacr.org/2026/380) | Research on getting public derivation back with lattices. Needs a different scheme (Raccoon-G), not ML-DSA. | Paper |
 | SLIP-0010 | The existing hardened-only pattern everyone copies | In use for ed25519 |
 | Chain-specific specs (e.g. Animica) | ML-DSA-65 at their own path | One chain each |
 
-**The gap:** there is no standard yet for Ethereum *user accounts*. ERC-8517 is validators only. And Ethereum's account scheme is leanSPHINCS, not SLH-DSA or ML-DSA, so the NIST-scheme recipes don't apply directly. A wallet-side derivation ERC for leanSPHINCS is the missing piece. Without one, a seed phrase restored in a different wallet gives a different key.
+**The gap:** two drafts for user keys exist (ERC-8499, SLIP-0027) and they disagree. Neither defines a leanSPHINCS key type. Until one does, a seed phrase restored in a different wallet gives a different key. More in [wallets](wallets.md).
 
 ## Frame transactions (EIP-8141)
 
@@ -152,6 +154,7 @@ A frame transaction pays the larger of (a) normal gas or (b) a floor of 12,000 +
 | PQ account, leanSPHINCS as in the repo | 5,646 bytes | 382,000 | 0.0004 ETH |
 | PQ account, after aggregation (EIP-8288) | not in the block | roughly 50,000 | 0.00005 ETH |
 
+- Cross-check: the [Ethlabs PQAI-Accounts README](https://github.com/ethlabs-org/PQAI-Accounts) gives 518,881 gas for the same transfer.
 - Checking a leanSPHINCS signature natively is 13,200 gas. That is 3% of the bill.
 - EIP-8288 charges 3,000 gas per signature plus 30,000 per dependency for the block proof. Its draft still uses its own frame mode (5) and has not been lined up with EIP-8141's proof frames.
 - Before the fork, in a smart account: the Solidity verifier is ≤82,988 gas to run plus a 390,040-gas data floor (lean-sphincs README). Measured on Base: 367,119 gas a send ([implementations](implementations.md)).

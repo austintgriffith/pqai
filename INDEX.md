@@ -1,6 +1,6 @@
 # Index
 
-Read this first, every session. It says what is known and where it lives. Last updated 2026-12-10.
+Read this first, every session. It says what is known and where it lives. Last updated 2026-12-10 (evening: EIPs read, five research docs added).
 
 Keep it short. When a fact here changes, change it here and in the doc it points to.
 
@@ -24,8 +24,17 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | Cost per send | About 380K–520K gas for a PQ send in Hegotá. The signature's bytes are the cost, not the check (13,200 gas). | EIP-8141, my arithmetic | `docs/tech.md` |
 | leanXMSS | 1.8 KiB signatures. Without aggregation, 4K–16K attesters. | ACDC #193 | `docs/tech.md` |
 | Accounts today | Two no-fork options: a leanSPHINCS smart account, or the Bunker Mode Account. Neither audited. | public repos | `docs/implementations.md` |
-| Threat | AI labs say models found weaknesses; no method public. BN254 treated as broken. | Drake, EF | `docs/threat.md` |
-| Advice to users | Under ~$10M: do nothing. Custodians: move off exposed keys in 8–12 weeks. | Drake Dec 3 | `docs/who-does-what.md` |
+| Threat | AI labs say models found weaknesses; no method public. EF says treat BN254 as insecure; no break shown. | Drake, EF | `docs/threat.md` |
+| Wallets | No leanSPHINCS seed-phrase standard, no wallet RPC, no hardware vendor shipping it. Safe's backend rejects signatures over 5,000 bytes. | ERC-8499, SLIP-0027, Safe issue | `docs/wallets.md` |
+| Custody | Nobody has announced PQ signing on Ethereum. MPC can't easily do hash-based signatures. Circle plans to freeze unmigrated USDC accounts at its switch. | company posts | `docs/custody.md` |
+| L2s | Each picked a different scheme. Sync-committee bridges have no plan. | L2 posts, EIP-8530 | `docs/l2s-bridges.md` |
+| Other chains | Ethereum and Bitcoin hash-only; most others lattice. | pqtracker | `docs/other-chains.md` |
+| Advice to users | Under ~$10M: do nothing. Custodians: move off exposed keys in 8–12 weeks. | Drake Dec 3 | `docs/bn254.md` | Curve status, exposed apps, what replaces it |
+| `docs/wallets.md` | Seed-phrase standards, wallet RPC gaps, hardware and software wallet status |
+| `docs/l2s-bridges.md` | Each L2's plan, rollup size problem, light clients and bridges, blobs |
+| `docs/other-chains.md` | Bitcoin, Solana and the rest; hash vs lattice; NIST and regulators |
+| `docs/custody.md` | Exchanges, custodians, stablecoin issuers: what each has said, and the MPC problem |
+| `docs/who-does-what.md` |
 
 ## Next dates
 
@@ -48,6 +57,8 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | `docs/forks.md` | Glamsterdam, Hegotá, Izar, J\* |
 | `docs/tech.md` | Schemes, EIP table, seed phrase to PQ key, glossary |
 | `docs/implementations.md` | leanSPHINCS repo, Bunker Mode Account, Austin's builds |
+| `docs/bn254.md` | Curve status, exposed apps, what replaces it |
+| `docs/custody.md` | Exchanges, custodians, stablecoin issuers: what each has said, and the MPC problem |
 | `docs/who-does-what.md` | Users, wallets, exchanges, whales, stakers, core devs, app devs |
 | `docs/calls.md` | Core dev calls digest: decided / agreed / open |
 | `docs/research.md` | ethresear.ch posts digest |

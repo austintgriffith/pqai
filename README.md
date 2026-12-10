@@ -16,7 +16,7 @@ Notes on Ethereum's **PQAI** transition: what it is, what Ethereum is shipping, 
   - **J\*** (no date) — ECDSA retired. Fully hash-based L1.
 - **Most people do nothing today.** The EF says: under ~$10M, no action. Your wallet will ship the upgrade. Anyone asking you to "migrate" or "register" keys right now is a scammer.
 - **Big custodians act now.** Drake's advice: get funds off addresses with exposed public keys within 8–12 weeks.
-- **Tornado Cash users: withdraw.** The BN254 curve is considered broken (Dec 6). Ethereum L1 is not affected by that.
+- **Tornado Cash users: withdraw.** The EF says to treat the BN254 curve as insecure (Dec 6). No break has been shown. See [apps on BN254](docs/bn254.md). Ethereum L1 is not affected by that.
 
 ## Docs
 
@@ -26,6 +26,11 @@ Notes on Ethereum's **PQAI** transition: what it is, what Ethereum is shipping, 
 | [The threat](docs/threat.md) | Quantum, AI math, AI bug-finding, and the December 2026 scare |
 | [The forks](docs/forks.md) | Glamsterdam, Hegotá, I\*, J\* and what is in each |
 | [The tech](docs/tech.md) | Frames, leanSPHINCS, leanXMSS, leanVM, the EIP list, glossary |
+| [docs/bn254.md](docs/bn254.md) | Apps on the BN254 curve: who is exposed and what replaces it |
+| [docs/custody.md](docs/custody.md) | Exchanges, custodians and stablecoin issuers |
+| [docs/wallets.md](docs/wallets.md) | Wallet standards and which wallets are ready |
+| [docs/l2s-bridges.md](docs/l2s-bridges.md) | L2s, bridges, light clients, blobs |
+| [docs/other-chains.md](docs/other-chains.md) | How Bitcoin, Solana and others compare |
 | [docs/implementations.md](docs/implementations.md) | Code you can read today: leanSPHINCS and the Bunker Mode Account |
 | [Who has to do what](docs/who-does-what.md) | Users, whales, wallets, exchanges, validators, app devs, L2s, core devs |
 | [The core dev calls](docs/calls.md) | What the last month of calls decided, and what's still open |

@@ -32,6 +32,8 @@ Note the split in tone. The EF site says plan around H1 2027. Drake says big cus
 
 ## Exchanges and custodians
 
+*Full detail: [custody](custody.md).*
+
 **Now: preparing (EF). Now: move (Drake).**
 
 - Map which keys are exposed and long-lived.
@@ -43,6 +45,8 @@ Note the split in tone. The EF site says plan around H1 2027. Drake says big cus
 - Don't assume a depositing account is controlled by one ECDSA key.
 
 ## Wallet teams
+
+*Full detail: [wallets](wallets.md).*
 
 **Now: building.** Vitalik says most of the transition happens here.
 
@@ -97,6 +101,8 @@ Note the split in tone. The EF site says plan around H1 2027. Drake says big cus
 
 ## L2s and bridges
 
+*Full detail: [L2s and bridges](l2s-bridges.md) and [apps on BN254](bn254.md).*
+
 **Now: preparing.**
 
 - Map every place a few keys control large value: sequencer keys, admin keys, security councils, bridge signers.
@@ -118,6 +124,8 @@ Note the split in tone. The EF site says plan around H1 2027. Drake says big cus
 - Long-term: move SSZ merkleization from SHA-256 to Keccak-256.
 
 ## Other chains, for comparison (Dec 3)
+
+*Full detail: [other chains](other-chains.md).*
 
 | Chain | Plan |
 |---|---|

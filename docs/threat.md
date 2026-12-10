@@ -67,6 +67,8 @@ The small number is "what can't be saved." The big ones are "what has to move."
 
 ## BN254 is the first real casualty
 
+*Per-app detail: [apps on BN254](bn254.md).*
+
 On Dec 6 Justin Drake posted a call to action, and the EF published a BN254 security warning the same day. BN254 is the curve behind most SNARK apps on Ethereum since the pairing precompile shipped in 2017. ([Drake's full post](../sources/tweets/2026-12-06-drakefjustin-dear-ethereum-communitythis-is.md))
 
 - "The BN254 curve can no longer be trusted. It should be considered cryptographically insecure even against a classical (non-quantum) attacker."

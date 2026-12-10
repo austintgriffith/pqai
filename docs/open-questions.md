@@ -39,6 +39,12 @@
 27. **Which leanSPHINCS.** EIP-8141 says 7,740 bytes, 32-byte key, 2^30 signatures. The repo says 5,646, 36 and 340,000.
 28. **Old ECDSA claims after migration.** `HASCLAIM` ignores account code, so contracts testing a secp256k1 claim keep accepting a retired key.
 
+29. **Who defines the leanSPHINCS seed-phrase key type?** ERC-8499 and SLIP-0027 both leave it out and disagree with each other.
+30. **What replaces sync-committee light clients?** The proposed answer covers execution, not consensus.
+31. **Will L2s use the same account scheme as L1?** Base and Polygon start with NIST schemes.
+32. **How do MPC custodians sign hash-based signatures?** Interim answer: multisig contracts or HSMs.
+33. **What happens to the BN254 precompiles?** No proposal.
+
 ## The disagreement
 
 "Everyone agrees on the goal. The debate is about order and risk."
