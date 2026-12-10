@@ -11,11 +11,12 @@ Notes on Ethereum's **PQAI** transition: what it is, what Ethereum is shipping, 
 - **Why the rush:** in early December, Anthropic and OpenAI said their models found weaknesses in widely used cryptography. Details are not public. Reporting says elliptic curves. US agencies told everyone to speed up their post-quantum moves. Nobody has shown a working attack.
 - **Three forks, roughly:**
   - **Glamsterdam** (penciled in for Jan 26, 2027) — scaling. No PQ content.
-  - **Hegotá** (Q1 2027) — Frame transactions (EIP-8141) plus a hash-based signature (leanSPHINCS) so accounts can go post-quantum. Validators pre-register post-quantum keys. Everything else, including FOCIL, is being cut.
+  - **Hegotá** (Q1 2027, March/April at the latest) — Frame transactions (EIP-8141) plus a hash-based signature (leanSPHINCS) so accounts can go post-quantum. Validators pre-register post-quantum keys. Everything else, including FOCIL, is being cut.
   - **I\*** (H1 2027 target) — validators switch from BLS to hash-based signatures (leanXMSS), post-quantum blobs, signature aggregation.
   - **J\*** (no date) — ECDSA retired. Fully hash-based L1.
 - **Most people do nothing today.** The EF says: under ~$10M, no action. Your wallet will ship the upgrade. Anyone asking you to "migrate" or "register" keys right now is a scammer.
 - **Big custodians act now.** Drake's advice: get funds off addresses with exposed public keys within 8–12 weeks.
+- **Tornado Cash users: withdraw.** The BN254 curve is considered broken (Dec 6). Ethereum L1 is not affected by that.
 
 ## Docs
 

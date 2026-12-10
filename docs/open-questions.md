@@ -4,7 +4,7 @@
 
 ## Undecided in the protocol
 
-1. **Did FOCIL formally leave Hegotá?** ACDC #193 was Dec 10. Not yet checked.
+1. **Did FOCIL formally leave Hegotá, and was EIP-7851 ratified?** ACDC #193 was Dec 10. Outcome not yet seen.
 2. **Final Hegotá scope.** Due Dec 17 at ACDE #251.
 3. **Which consensus path.** pq-orbit (no aggregation, Q1), pq-gasper (leanVM, H1), or decoupled consensus (H2). And which fork it rides in.
 4. **Is pq-orbit's security cut acceptable?** 60–80% of today's economic security until stake consolidates. The post's own finality numbers don't agree with each other (8.8M ETH in the text, ~4M in the table).
@@ -21,6 +21,11 @@
 14. **Apps on BN254.** Some have no upgrade path.
 15. **Hardware wallets.** 14 seconds to sign on a Ledger Nano S+.
 
+16. **What is the threat model for consensus?** Ben Edgington: nobody has weighed how bad a BLS break actually is. It may be much less urgent than accounts.
+17. **Will big stakers consolidate?** The fast consensus path depends on it.
+18. **Does EIP-8151 break old contracts?** Contracts that forward exactly 3,000 gas to `ecrecover` would fail. A gas fix (PR 12854) is undecided.
+19. **Network cost.** 5.6 KB on every transaction until aggregation ships.
+
 ## The disagreement
 
 "Everyone agrees on the goal. The debate is about order and risk."
@@ -35,16 +40,15 @@
 
 This first pass came from web search and page summaries on Dec 10, 2026. Weak spots:
 
-- **I did not read primary sources directly.** Tweets (Drake, Vitalik, EF), the EF blog posts PQAI #0–#2, and the EIP texts all came through summaries or news coverage.
+- **EIP texts.** Still only from summaries. The key tweets (Drake, Vitalik, EF, Ethlabs) I have now read in full; they are in `sources/tweets/`. PQAI #2 I have as a close paraphrase.
 - **The AI attack.** Nothing technical is public. Everything about its strength is someone's guess.
 - **Glamsterdam's Jan 26 date.** Only pq.ethereum.org/plan says it. Other sources say no date.
 - **Who Ethlabs is.** Described as a nonprofit R&D group. I don't know its people beyond the post authors (Caspar Schwarz-Schilling, Francesco, Barnabé, Mislav Javor) or how it relates to the EF.
-- **Forkcast.** It is JavaScript-only and I couldn't read it. It likely has the Dec 10 call outcome.
+- **Forkcast audience views.** I read the main page. I have not clicked through the five per-audience views.
 - **leanSPHINCS signature limit.** 2^30 (EF site) vs 340,000 / 32.61M (pqtracker).
 - **EIP statuses** change call to call. The Hegotá meta-EIP itself is out of date.
 
 ## Things I'd like from Austin
 
-- The actual tweets, so I can quote them directly.
 - What he hears about how real the H1 2027 date is.
 - Anything on what the AI labs actually found.

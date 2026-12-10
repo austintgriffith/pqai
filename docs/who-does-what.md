@@ -13,7 +13,10 @@ Note the split in tone. The EF site says plan around H1 2027. Drake says big cus
 - **Scams are the real risk.** "Ignore anyone asking you to 'migrate' or 'register' your wallet keys."
 - Be wary of products claiming to make you quantum-safe today. EIP-7702 delegation alone does not.
 
-**Later:** the upgrade "will come through the wallets you already use." After Hegotá, your wallet offers a switch to a post-quantum account. With Frames you keep your address. With an ERC-4337 smart account (may come earlier) you get a new address and have to move funds.
+- Vitalik: "For most users, you basically just need to wait for the leanSPHINCS wallet to come out, and then switch to it."
+- **If you have money in Tornado Cash: withdraw.** See [threat](threat.md).
+
+**Later:** the upgrade "will come through the wallets you already use." Ethlabs says PQAI accounts are weeks away, before any fork. After Hegotá, your wallet offers a switch to a post-quantum account. With Frames you keep your address. With an ERC-4337 smart account (may come earlier) you get a new address and have to move funds.
 
 **Good to know:** if your account has ever sent a transaction, its public key is exposed. If it only received, it isn't. Past transactions stay valid either way.
 
@@ -48,7 +51,9 @@ Note the split in tone. The EF site says plan around H1 2027. Drake says big cus
 - Retiring the old key must close both the transaction path and the contract path.
 - leanSPHINCS keys cap at 2^30 signatures. High-volume signers must count and rotate.
 - If you support stateful schemes, design recovery and backup first (EIP-8310).
-- Multisigs: every signer gets replaced with a PQ signer.
+- Multisigs: every signer gets replaced with a PQ signer. Vitalik plans this for his own multisig.
+- **Safe** says a Safe can keep its address and setup and add a mandatory PQ key, because owners can be verifier contracts (EIP-1271). A plain EOA today can only migrate by moving everything.
+- Hardware wallets: about 14 seconds per signature on a Ledger Nano S+.
 - Join the transaction-signature breakout calls ([forkcast](https://forkcast.org/calls/pqts/)).
 - Integration starts in earnest once leanSPHINCS parameters are frozen.
 
@@ -67,7 +72,9 @@ Note the split in tone. The EF site says plan around H1 2027. Drake says big cus
 - Key generation, registration and rotation at scale.
 - Failover changes. Two machines with a copy of one key can burn it.
 - pq-orbit raises MaxEB to 8,192 ETH and rewards consolidation. Validators that pre-register the same PQ key get merged at the fork and skip the churn queue.
-- LSTs and custodians have open questions on pre-registration logistics.
+- LSTs and custodians have open questions on pre-registration logistics. The operator often doesn't control the withdrawal address that has to register the key.
+- Consolidating now helps the whole network get there faster.
+- Key registration may open before the fork.
 
 ## App and contract devs
 
@@ -87,7 +94,7 @@ Note the split in tone. The EF site says plan around H1 2027. Drake says big cus
 - Map every place a few keys control large value: sequencer keys, admin keys, security councils, bridge signers.
 - Drake: security councils and bridge operators "have a similar duty of care" to custodians. Per-signature key rotation as a stopgap.
 - Blobs use KZG, which is exposed. EIP-8479 is the replacement. Until then, calldata is the fallback at higher cost.
-- zk-rollups: your proof system itself may depend on the same curves (KZG, Groth16, BN254).
+- zk-rollups and privacy apps on BN254: treat the curve as broken. Review your defence in depth now. Move to hash-based SNARKs "in due course" and "do not rush" (Drake).
 - Coordinate standards with the chains you bridge to.
 
 ## Core devs and client teams

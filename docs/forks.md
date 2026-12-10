@@ -23,26 +23,30 @@ Scaling, already in motion. No PQ content.
 - Headliners: ePBS (EIP-7732) and block-level access lists (EIP-7928).
 - Running on Sepolia at a 200M gas limit since Oct 6, 2026.
 - Hoodi testnet fork: Dec 15, 2026. An earlier October Hoodi date was pulled.
-- Mainnet: pq.ethereum.org says "penciled in for 26 Jan 2027". Other sources say no date until Hoodi goes cleanly. Treat Jan 26 as soft.
+- Mainnet: Jan 26, 2027 if Hoodi goes well ([Terence, Dec 5](https://x.com/terencechain/status/2129121182033314258)).
 - Ethlabs' position: ship it as planned. Its scaling is the capacity "pqai-ready" runs on.
 
 ## Hegotá — post-quantum execution
 
-The fork got rescoped in about four weeks, from a normal feature fork to a minimal PQ fork.
+The fork got rescoped in about four weeks, from a normal feature fork to a PQAI-only fork. Josh Rudolf (Ethlabs), Dec 7: "Hegota will be PQAI-only, and targeting March/April release at the latest."
+
+Status letters below are from [Forkcast](https://forkcast.org/pqai/) (Dec 9): SFI = scheduled, CFI = considered, DFI = declined (7851's September decline has to be reverted).
 
 **In:**
 
 - **Frame transactions (EIP-8141).** The headliner. Accounts define their own signature check. See [tech](tech.md).
-- **leanSPHINCS frame.** A hash-based signature accounts can use inside a frame transaction. Opt-in.
+- **leanSPHINCS in a PROOF frame.** The signature rides in its own frame and is verified outside the EVM. Picked from four designs at ACDT #105. Each transaction carries the full 5.6 KB signature. Opt-in.
 - **A way to retire the old ECDSA key.** Candidate is SETSELFDELEGATE (EIP-7851), picked over SETCODEFROM (EIP-8298) on Dec 8. Plus restricted `ecRecover` (EIP-8151), which is contested.
-- **Validator PQ key registration (EIP-8483).** Validators register a leanXMSS key next to their BLS key. "Registering is additive and activates nothing on its own." Still only *proposed*.
+- **Validator PQ key registration (EIP-8483).** Validators register a leanXMSS key next to their BLS key. "Registering is additive and activates nothing on its own." Still only *proposed*. Toni Wahrstätter says it "doesn't even need to wait for the fork and will likely happen before."
 - **No new BLS withdrawal credentials (EIP-8365).** Considered. Existing validators untouched.
 
 **Out:**
 
 - **FOCIL (EIP-7805).** Was the consensus headliner. Its own champions withdrew it Dec 3. All six execution clients back removal. Formal decision was due at ACDC #193 on Dec 10 — outcome not yet checked.
 - **Quick Slots (EIP-8198).** Ethlabs withdrew it Nov 11 to free up engineers. Declined.
-- **ML-DSA precompiles (EIP-8355).** Declined. The bet is on hash-based, not lattice.
+- **ML-DSA precompiles (EIP-8355).** Declined. The bet is on hash-based, not lattice. Adding a NIST scheme was raised again at ACDT #106 and met pushback.
+- **Signature aggregation (EIP-8288).** Not expected for Hegotá (ACDT #105).
+- **A single built-in PQ transaction type** instead of Frames. Dropped at ACDE #249 for lack of support.
 
 **What it gives you:** the EF says Hegotá "effectively provides full in-protocol PQAI security on the Execution Layer." But only for accounts that opt in. Nobody is migrated automatically.
 
@@ -50,7 +54,9 @@ The fork got rescoped in about four weeks, from a normal feature fork to a minim
 
 **Devnets:** Daisugi (PQ user transactions, EIP-8288 on Frames), hegota-devnet-0 (first joint devnet, target Dec 11).
 
-**Timing:** EF favors Q1 2027 mainnet. Other proposals run to May or June.
+**Timing:** EF favors Q1 2027 mainnet. Ethlabs says March/April at the latest. At ACDT #106 the range debated was end of Q1 to May or June, with no agreement.
+
+**Before the fork:** Ethlabs says users will be able to upgrade to full PQAI accounts "on the order of weeks (no hard fork necessary)" through smart accounts.
 
 ## The consensus question — who gets there first
 
@@ -71,6 +77,22 @@ Replacing BLS is the hard part. BLS squeezes thousands of votes into 96 bytes. H
 - Small stakers attest rarely, with rewards and penalties scaled up. More variance.
 - It is a stepping stone. Full participation comes back with leanVM.
 
+**How the consensus-call chair sees it.** Ben Edgington chairs ACDC. His [personal post](https://hackmd.io/@benjaminion/view-from-the-chair-0) (Dec 9) is the most sober read:
+
+- No consensus approach is chosen yet. "In under a month we have completely reworked the roadmap," from about three years to maybe three or four months.
+- Decoupled consensus is "undoubtedly the right long-term solution," maybe late 2027.
+- PQ Gasper is "more complex than it first appears." Around mid-2027.
+- The no-aggregation path is "the DEFCON 1 scenario." About 500 signatures fit in a block, so about 16,000 validators can vote on finality. There are over 730,000 today. "Above all, this would be strictly temporary."
+- He wants a real threat model for consensus. A few broken validator keys do little damage, unlike broken account keys. Forged mass slashing could be averted by turning slashing down for a while. Right now "there is just a sense of maximum doom."
+- "I worry about moving fast and breaking things." "I worry about moving too slowly and getting broken."
+
+**Other signals (Dec 9–10):**
+
+- "After today's ACDC, Ethereum is planning to be PQ on the EL and CL in H1 2027. Please help correct anybody that's still using 'by end of 2027'." (quoted by [lex_node](https://x.com/lex_node/status/2130687680245600745); I don't know the original author)
+- Lido's gusakov: "Some say April-May is real" for the consensus layer.
+- Big stakers consolidating makes the no-aggregation path much easier. There is a public push for Coinbase to consolidate its validators.
+- Rocket Pool and Lido say they are working with the EF and Ethlabs.
+
 The EF plan page still lists decoupled consensus as the I\* headliner. A related idea, "FastPath" (ship the first PQ fork without leanVM aggregation), was heard at PQ-CL #8 on Dec 8. Which fork a no-aggregation consensus switch lands in is undecided.
 
 ## I\* — full PQAI
@@ -84,6 +106,8 @@ Target H1 2027. All of it depends on leanVM.
 - Possibly FOCIL comes back here.
 
 This is Ethlabs' "pqai-scaled".
+
+**Vitalik wants a small, fast I\*.** "We should sprint an I\* containing just EIP-8288 with leanPCS and maybe one or two other tiny things and get that on mainnet by June." His reason is privacy protocols, which just lost BN254. leanPCS makes post-quantum ZK proofs cheap to verify onchain. Also lined up for privacy apps: keyed nonces (EIP-8250) and recent roots (EIP-8272).
 
 ## J\* — post-quantum by default
 

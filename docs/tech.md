@@ -17,6 +17,7 @@ The cost: hash-based signatures are big, and they can't be combined the way BLS 
 | **leanSPHINCS** | Hash-based signature for user accounts. SPHINCS family. Parameters chosen Dec 9 ("chosen, not final"): 5,646-byte signature, 36-byte public key, 143-bit security. | Execution |
 | **leanXMSS** | Hash-based signature for validators. 2,404 bytes on pq-devnet-2, specs moving to 1,556. BLS is 96 bytes. **Stateful**: each signature uses up a one-time slot. | Consensus |
 | **leanVM** | A minimal zkVM. Proves "these N signatures are valid" in one SNARK. Replaces BLS aggregation. One implementation so far. | All |
+| **leanPCS** | Enshrined support for cheap post-quantum ZK proof verification. The replacement for what BN254 pairings did for privacy apps and rollups. | Execution |
 | **leanDA** | Hash-based commitments and STARK proofs for blobs. Replaces KZG. | Data |
 | **leanSig** | Rust implementation of leanXMSS | Consensus |
 | **leanMultisig** | The aggregation zkVM code | Consensus |
@@ -43,7 +44,8 @@ From [pqtracker](https://pqtracker.xyz/updates/), checked by hand there:
 - The 143-bit security holds if one key signs at most 340,000 times (normal users) or 32.61 million times (automated signers). The EF site says 2^30. These don't match and I don't know which is current.
 - Signing takes about 14 seconds on a Ledger Nano S+.
 - First audit started Dec 9. The README says don't use in production.
-- EIP-8141 still specifies the older 7,740-byte version.
+- EIP-8141 still specifies the older 7,740-byte version. That is where the "7.5 KB, 118x bigger" complaint on X comes from. The chosen set is 5,646 bytes, about 87x.
+- Scheme page: [sphincs.art](http://sphincs.art). Proof: [formal/README](https://github.com/ethereum/lean-sphincs/blob/main/formal/README.md).
 
 pq-devnet-2 (Dec 8): 65,536 validators signing leanXMSS on all eight consensus clients, and finalizing.
 
@@ -114,6 +116,8 @@ One gap: a public key is visible in the mempool between broadcast and inclusion.
 | 8397 | AUTHENTICATOR scheme | Merged |
 | 8512 | eth/74 messages to fetch proofs | Merged |
 | 8215 | Hash-committed accounts | Open |
+| 8250 / 8272 | Keyed nonces / recent roots for frames. Help privacy apps. | Lined up |
+| 8530 | Breaks sync-committee light clients and bridges | Research |
 | 8355 / 8051 / 8052 | ML-DSA / Dilithium / Falcon | Declined or research |
 | 7805 | FOCIL | Being removed from Hegotá |
 | 8198 | Quick Slots | Declined |

@@ -9,7 +9,7 @@ Newest first. Add a line whenever something changes.
 | Jan 2027 | EF timeline review |
 | Jan 26, 2027 | Glamsterdam mainnet, penciled in |
 | Q1 2027 | Hegotá mainnet (EF preference). pq-orbit targets PQ consensus this quarter too. |
-| H1 2027 | I\* target. EF's overall PQ target. |
+| H1 2027 | I\* target. EF's overall PQ target. Vitalik wants a small I\* (aggregation + leanPCS) by June. |
 | ~Dec 19, 2026 | Core devs pick the fork path for PQ accounts (Q1, Q2 or Q3) |
 | Dec 17, 2026 | ACDE #251 — final Hegotá scope |
 | Dec 15, 2026 | Glamsterdam on Hoodi testnet |
@@ -19,14 +19,16 @@ Newest first. Add a line whenever something changes.
 
 | Date | What |
 |---|---|
-| Dec 10 | ACDC #193 — formal FOCIL decision due. **Outcome not yet checked.** |
+| Dec 10 | ACDC #193 — formal FOCIL decision and EIP-7851 ratification due. **Outcome not yet seen** (call was still running when I checked). |
 | Dec 10 | Ethlabs publishes pq-orbit: PQ consensus by Q1 2027 with no aggregation |
+| Dec 9 | Ben Edgington, "The view from the chair #0": no consensus path chosen yet |
 | Dec 9 | leanSPHINCS parameters chosen (5,646-byte signatures). First audit starts. EIP-8151 gets a permit-compatibility exception. |
 | Dec 8 | pq-devnet-2: 65,536 validators signing leanXMSS on all eight consensus clients |
+| Dec 7 | ACDT #106 — broad support for a PQ-only Hegotá. Forkcast launches its PQAI page. Safe publishes its migration article. |
 | Dec 8 | EF "PQAI #2: Cryptographic War Mode". Hegotá on mainnet Q1 2027. "Until Ethereum is post-quantum on Mainnet, the EF is in war mode." |
 | Dec 8 | First PQ-EL breakout picks SETSELFDELEGATE over SETCODEFROM. PQ-CL #8 launches pq-devnet-2 and hears FastPath. |
 | Dec 7 | NYT: the AI labs' finding involves elliptic curves |
-| Dec 6 | EF: treat BN254 as insecure. Tornado Cash users told to withdraw. |
+| Dec 6 | Justin Drake and the EF: BN254 can no longer be trusted. Tornado Cash users told to withdraw. |
 | Dec 6 | Ethlabs: "Ethereum Accounts Can Be PQAI Today" (bunker mode) |
 | Dec 5 | Anthropic + OpenAI joint statement on cryptographic weaknesses. No methods published. |
 | Dec 3 | ACDE #250 — FOCIL's champions withdraw it. All six EL clients back removal. |
@@ -35,7 +37,10 @@ Newest first. Add a line whenever something changes.
 | Dec 3 | Cloudflare CEO: "This is no longer a drill." BTC under $51k. |
 | Dec 2 | ONCD, NSA and CISA urge faster post-quantum migration |
 | Dec 2 | EF moves its goal to 2027 |
-| Dec 1 | Anthropic lattice cryptography research reported |
+| Dec 1 | EF: "ready to meet the PQAI challenge." 17 of the 21 cryptographers on the Cryptography Incident Review Group have contributed to Ethereum R&D. |
+| Nov 30 | Anthropic publishes lattice research (a quantum algorithm against lattice problems) |
+| Nov 27 | pq-devnet-1: 10,000 validators, 20 nodes |
+| Nov 23 | First PQ devnet |
 
 ## November 2026
 
