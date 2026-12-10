@@ -97,6 +97,13 @@ Source: [Forkcast](https://forkcast.org/artifacts/acdc/2026-12-10_193/tldr.json)
 ### Dec 8 — PQ-EL #1: how accounts retire their old key
 
 - **SETSELFDELEGATE chosen over SETCODEFROM** because of SETCODEFROM's "unknown unknowns." No veto.
+  - Why, from the transcript (27:00 to 58:00):
+    - Toni Wahrstaetter: with SETCODEFROM, frames "would have to scan contracts" for the opcode "because they could cause mass invalidation" in the mempool. That was "just one" unknown. SETSELFDELEGATE is "the less risky option" on a fast timeline. Without those side effects he "would have also been for SETCODEFROM".
+    - lightclient: "in general, preferred" SETCODEFROM but switched, given "the unknown unknowns, and the timeline". A self-delegation can be converted to a code hash in a later fork.
+    - Vitalik: neither is "fatal". Each adds a different debt; SETCODEFROM "will require something else to handle BALs".
+    - CPerezz: fine with whichever is easier, so the fork is not delayed. His warning: without SETCODEFROM "it will be much harder to reason about the protocol in future upgrades".
+    - Ben Adams was the main holdout for SETCODEFROM: if it comes later, SETSELFDELEGATE becomes a dead opcode.
+    - Set-key was already off the table: flagged the day before as something that "might not be natively offered" (Toni). A chat question asking why got no recorded answer I found.
 - leanSPHINCS parameters: final freeze Friday Dec 11. "Core devs can assume no further changes."
 - **EIP-8151 is riskier than it looked.** About 1,000 multisigs could lock funds if a signer migrates and `ecRecover` stops working for them. Also hits Optimism fault proofs and contracts with hardcoded gas. Findings: [ethereum/pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis).
 - Toni's fix (PR 12862): a migrated account can vouch for one signature. Accepted into hegota-devnet-0.
