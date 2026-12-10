@@ -63,8 +63,7 @@ This first pass came from web search and page summaries on Dec 10, 2026. Weak sp
 - **EIP texts.** Read on Dec 10: 8141, 7851, 8151, 8298, 8483, 8530, 8288, 8365, 8433, 8015, 8310, 7819 and part of 8148 (copies in `sources/eips/`). Others still from summaries. The key tweets (Drake, Vitalik, EF, Ethlabs) I have now read in full; they are in `sources/tweets/`. PQAI #2 I have as a close paraphrase.
 - **The AI attack.** Nothing technical is public. Everything about its strength is someone's guess.
 - **Who Ethlabs is.** Described as a nonprofit R&D group. I don't know its people beyond the post authors (Caspar Schwarz-Schilling, Francesco, Barnabé, Mislav Javor) or how it relates to the EF.
-- **Forkcast audience views.** I read the main page. I have not clicked through the five per-audience views.
-- **leanSPHINCS signature limit.** The `ethereum/lean-sphincs` README says 340,000 / 32,610,000 (Dec 10). The EF site said 2^30. The repo is newer.
+- **leanSPHINCS signature limit.** The `ethereum/lean-sphincs` README says 340,000 / 32,610,000 (Dec 10). The EF site and EIP-8141 say 2^30. Forkcast (Dec 9) lists the repo's numbers as decided at PQTS #18, under audit.
 - **EIP statuses** change call to call. The Hegotá meta-EIP itself is out of date.
 
 ## Things I'd like from Austin

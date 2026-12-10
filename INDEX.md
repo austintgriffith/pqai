@@ -76,6 +76,7 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | Core dev calls | `python3 tools/sync_calls.py` |
 | Call agendas | `gh issue list --repo ethereum/pm` |
 | Forkcast, everything else | `https://forkcast.org/llms.txt` |
+| Forkcast PQAI plan, per audience | `https://forkcast.org/api/pqai.json` (copy of Dec 9 in `sources/forkcast/`) |
 | Research | `https://ethresear.ch/latest.json`, `https://ethereum-magicians.org/latest.json` |
 | EIP text | `https://raw.githubusercontent.com/ethereum/EIPs/master/EIPS/eip-<n>.md` |
 | Code | `ethereum/lean-sphincs`, `yoavw/bunker_mode_account`, `clawdbotatg/wedgie-pq` |
@@ -83,4 +84,4 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 
 ## Not done
 
-- Leo Glisic's 16-part EOA migration thread. Forkcast per-audience views.
+- Nothing queued. Next work comes from the dates above.

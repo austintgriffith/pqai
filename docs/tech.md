@@ -48,7 +48,7 @@ From [pqtracker](https://pqtracker.xyz/updates/), checked by hand there:
 
 - Own repo: [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs). One parameter set, a Lean 4 security proof, a reference EVM verifier.
 - Signature 5,646 bytes. An ECDSA signature is 65.
-- The 143-bit security holds if one key signs at most 340,000 times (normal users) or 32.61 million times (automated signers). The EF site says 2^30. These don't match and I don't know which is current.
+- The 143-bit security holds if one key signs at most 340,000 times (normal users) or 32.61 million times (automated signers). Forkcast lists this as decided (PQTS #18, parameters set Dec 9, still under audit). EIP-8141's text and the EF site still say 2^30; they are older.
 - On a Ledger Nano S+: modelled at about 50 seconds to make a key and 18–29 to sign ([proof-of-concept repo](https://github.com/nconsigny/lean-sphincs-HW-PoC); ACDT #106 heard the same). An earlier "14 seconds" figure I could not confirm. See [wallets](wallets.md).
 - A Solidity verifier costs about 400K gas if used before the fork.
 - First audit started Dec 9. The README says don't use in production.

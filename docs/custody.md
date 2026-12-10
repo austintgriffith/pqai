@@ -51,7 +51,7 @@ Gaps others have pointed at (third-party reads of the chain, not Circle statemen
 - **EF** ([pq.ethereum.org/for-you](https://pq.ethereum.org/for-you/), Dec 10): map which keys are exposed and long-lived. List the keys that can upgrade, pause or move funds. Ask your multisig and wallet providers for their plans. Plan around H1 2027. Nothing on MPC, stablecoins or deposit addresses.
 - **Justin Drake** (Dec 3, opinion): put cold storage in bunker mode and migrate "within weeks, e.g. 8-12 weeks."
 - **Ethereum Institutional** (Dec 8, independent, the most useful guide): "Ask your MPC vendor for a leanSPHINCS plan or a smart-contract multisig alternative." Don't plan around ML-DSA. Sweep deposit addresses into fresh omnibus addresses and never reuse one after it sends. ([post](https://ethereuminstitutional.org/insights/the-post-pqai-shift))
-- **Forkcast** has no view for this group.
+- **Forkcast** ([pqai.json](https://forkcast.org/api/pqai.json), Dec 9) puts custodians, HSM vendors and MPC providers under "Tooling & Infrastructure". Its one goal for them: "Sign, carry and display transactions whose signatures are post-quantum." It notes that a larger key lifetime "costs performance on constrained hardware and in MPC signing", and that PQTS #19 heard of a transaction service whose signature limit is under 5 KB. First thing to test on: hegota-devnet-0.
 - **Core dev calls:** no exchange, custodian or issuer has stated a position on any stored call.
 
 ## The real problems
