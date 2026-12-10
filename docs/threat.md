@@ -46,6 +46,28 @@ Sources: [The Block, Dec 3](https://www.theblock.co/news/ecosystems/2026-12-03-s
 - The answer is formal verification (EthLib in Lean 4, the EF's $20M three-year zkEVM verification project) and client diversity.
 - This cuts against rushing: every new line of code shipped in a hurry is new attack surface.
 
+## How much ETH is exposed
+
+Three numbers, three definitions:
+
+| Number | Who | What it counts |
+|---|---|---|
+| ~0.1% of supply | EF | Long-dormant, likely abandoned ETH with exposed keys. The coins nobody will ever migrate. |
+| 41.98M ETH (54.4% of execution-layer ETH) | Castle Labs, Dec 8, via [pqtracker](https://pqtracker.xyz/chains/ethereum/) | ETH in accounts whose public key is exposed. Excludes staked ETH. |
+| 88.2M ETH (72% of supply) | [Project Eleven](https://eth.risqlist.org) | Everything: signed EOAs, staked ETH, and contracts controlled by exposed keys (Lido's vault, WETH, bridges). |
+
+The small number is "what can't be saved." The big ones are "what has to move."
+
+## BN254 is the first real casualty
+
+On Dec 6 the EF said BN254 should be treated as insecure even against classical attacks, and told Tornado Cash users to withdraw. BN254 is the curve behind many Groth16 apps.
+
+- No upgrade path: Tornado Cash, Privacy Pools v1.
+- Assessing: RAILGUN, Privacy Pools v2.
+- The L1 itself is not at risk from this.
+
+Source: [pqtracker](https://pqtracker.xyz/chains/ethereum/). I have not seen the EF statement itself.
+
 ## Why this matters more for Ethereum than a normal chain
 
 ETH is pitched as a store of value. That needs the strictest security posture, and it needs it before the attack, not after.

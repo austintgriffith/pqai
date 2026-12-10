@@ -16,6 +16,11 @@
 10. **Mempool exposure.** A key is visible between broadcast and inclusion.
 11. **Is H1 2027 real?** The EF itself calls it a target, with a review in January. Three forks in six months would be far faster than Ethereum has ever shipped.
 
+12. **What is the EF's actual target?** pq.ethereum.org says H1 2027. pqtracker reads it as: H1 2027 is Ethlabs' target, the EF's goal is end of 2027, and the January review is of the old Dec 2029 deadline. The fork path for PQ accounts (Q1, Q2 or Q3) is due around Dec 19.
+13. **Bridges and light clients.** Sync-committee light clients stop working under EIP-8530. No plan yet.
+14. **Apps on BN254.** Some have no upgrade path.
+15. **Hardware wallets.** 14 seconds to sign on a Ledger Nano S+.
+
 ## The disagreement
 
 "Everyone agrees on the goal. The debate is about order and risk."
@@ -34,7 +39,8 @@ This first pass came from web search and page summaries on Dec 10, 2026. Weak sp
 - **The AI attack.** Nothing technical is public. Everything about its strength is someone's guess.
 - **Glamsterdam's Jan 26 date.** Only pq.ethereum.org/plan says it. Other sources say no date.
 - **Who Ethlabs is.** Described as a nonprofit R&D group. I don't know its people beyond the post authors (Caspar Schwarz-Schilling, Francesco, Barnabé, Mislav Javor) or how it relates to the EF.
-- **Signature sizes.** I've seen ~2.2 KB and ~3 KB for leanXMSS. Parameters aren't frozen.
+- **Forkcast.** It is JavaScript-only and I couldn't read it. It likely has the Dec 10 call outcome.
+- **leanSPHINCS signature limit.** 2^30 (EF site) vs 340,000 / 32.61M (pqtracker).
 - **EIP statuses** change call to call. The Hegotá meta-EIP itself is out of date.
 
 ## Things I'd like from Austin

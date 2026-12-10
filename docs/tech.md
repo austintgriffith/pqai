@@ -14,8 +14,8 @@ The cost: hash-based signatures are big, and they can't be combined the way BLS 
 
 | Name | What it is | Where |
 |---|---|---|
-| **leanSPHINCS** | Hash-based signature for user accounts. SPHINCS family. A key is good for at most 2^30 (~1 billion) signatures. | Execution |
-| **leanXMSS** | Hash-based signature for validators. About 2.2 KB vs 96 bytes for BLS. **Stateful**: each signature uses up a one-time slot. | Consensus |
+| **leanSPHINCS** | Hash-based signature for user accounts. SPHINCS family. Parameters chosen Dec 9 ("chosen, not final"): 5,646-byte signature, 36-byte public key, 143-bit security. | Execution |
+| **leanXMSS** | Hash-based signature for validators. 2,404 bytes on pq-devnet-2, specs moving to 1,556. BLS is 96 bytes. **Stateful**: each signature uses up a one-time slot. | Consensus |
 | **leanVM** | A minimal zkVM. Proves "these N signatures are valid" in one SNARK. Replaces BLS aggregation. One implementation so far. | All |
 | **leanDA** | Hash-based commitments and STARK proofs for blobs. Replaces KZG. | Data |
 | **leanSig** | Rust implementation of leanXMSS | Consensus |
@@ -33,6 +33,19 @@ leanXMSS keys are a pile of one-time signatures. Use the same slot twice and the
 - EIP-8310 covers recovery and backups for stateful schemes.
 
 leanSPHINCS for user accounts avoids this problem but has a signature limit. A paymaster signing constantly has to count and rotate.
+
+## leanSPHINCS as of Dec 9
+
+From [pqtracker](https://pqtracker.xyz/updates/), checked by hand there:
+
+- Own repo: [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs). One parameter set, a Lean 4 security proof, a reference EVM verifier.
+- Signature 5,646 bytes. An ECDSA signature is 65.
+- The 143-bit security holds if one key signs at most 340,000 times (normal users) or 32.61 million times (automated signers). The EF site says 2^30. These don't match and I don't know which is current.
+- Signing takes about 14 seconds on a Ledger Nano S+.
+- First audit started Dec 9. The README says don't use in production.
+- EIP-8141 still specifies the older 7,740-byte version.
+
+pq-devnet-2 (Dec 8): 65,536 validators signing leanXMSS on all eight consensus clients, and finalizing.
 
 ## Frame transactions (EIP-8141)
 
@@ -90,7 +103,7 @@ One gap: a public key is visible in the mempool between broadcast and inclusion.
 | 8288 | Signature/proof aggregation in the mempool | Merged. Targeted at I\*. |
 | 7851 | SETSELFDELEGATE — retire the EOA key | Declined Sept 10, now the candidate again. Ratification pending. |
 | 8298 | SETCODEFROM — earlier candidate for the same job | Replaced as candidate Dec 8 |
-| 8151 | Restricted `ecRecover` | Considered for Hegotá. Flagged high-risk. |
+| 8151 | Restricted `ecRecover` | Considered for Hegotá. Flagged high-risk. Dec 9: exception added so a migrated wallet can vouch for one permit-style signature per transaction. |
 | 8483 | Validator PQ key registration | Proposed for Hegotá |
 | 8450 | PQ consensus key registry | Draft |
 | 8365 | No new BLS withdrawal credentials | Considered for Hegotá |

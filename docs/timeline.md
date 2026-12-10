@@ -10,6 +10,7 @@ Newest first. Add a line whenever something changes.
 | Jan 26, 2027 | Glamsterdam mainnet, penciled in |
 | Q1 2027 | Hegotá mainnet (EF preference). pq-orbit targets PQ consensus this quarter too. |
 | H1 2027 | I\* target. EF's overall PQ target. |
+| ~Dec 19, 2026 | Core devs pick the fork path for PQ accounts (Q1, Q2 or Q3) |
 | Dec 17, 2026 | ACDE #251 — final Hegotá scope |
 | Dec 15, 2026 | Glamsterdam on Hoodi testnet |
 | Dec 11, 2026 | hegota-devnet-0. PQ-CL breakout #9. |
@@ -20,9 +21,12 @@ Newest first. Add a line whenever something changes.
 |---|---|
 | Dec 10 | ACDC #193 — formal FOCIL decision due. **Outcome not yet checked.** |
 | Dec 10 | Ethlabs publishes pq-orbit: PQ consensus by Q1 2027 with no aggregation |
+| Dec 9 | leanSPHINCS parameters chosen (5,646-byte signatures). First audit starts. EIP-8151 gets a permit-compatibility exception. |
+| Dec 8 | pq-devnet-2: 65,536 validators signing leanXMSS on all eight consensus clients |
 | Dec 8 | EF "PQAI #2: Cryptographic War Mode". Hegotá on mainnet Q1 2027. "Until Ethereum is post-quantum on Mainnet, the EF is in war mode." |
 | Dec 8 | First PQ-EL breakout picks SETSELFDELEGATE over SETCODEFROM. PQ-CL #8 launches pq-devnet-2 and hears FastPath. |
 | Dec 7 | NYT: the AI labs' finding involves elliptic curves |
+| Dec 6 | EF: treat BN254 as insecure. Tornado Cash users told to withdraw. |
 | Dec 6 | Ethlabs: "Ethereum Accounts Can Be PQAI Today" (bunker mode) |
 | Dec 5 | Anthropic + OpenAI joint statement on cryptographic weaknesses. No methods published. |
 | Dec 3 | ACDE #250 — FOCIL's champions withdraw it. All six EL clients back removal. |
