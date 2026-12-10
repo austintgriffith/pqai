@@ -39,7 +39,7 @@ Status letters below are from [Forkcast](https://forkcast.org/pqai/) (Dec 9): SF
 - **leanSPHINCS in a PROOF frame.** The signature rides in its own frame and is verified outside the EVM. Picked from four designs at ACDT #105. Each transaction carries the full 5.6 KB signature. Opt-in.
 - **A way to retire the old ECDSA key.** Candidate is SETSELFDELEGATE (EIP-7851), picked over SETCODEFROM (EIP-8298) on Dec 8. Plus restricted `ecRecover` (EIP-8151), which is contested.
 - **Validator PQ key registration (EIP-8483).** Validators register a leanXMSS key next to their BLS key. "Registering is additive and activates nothing on its own." Still only *proposed*. Toni Wahrstätter says it "doesn't even need to wait for the fork and will likely happen before."
-- **No new BLS withdrawal credentials (EIP-8365).** Considered. Existing validators untouched.
+- **No new BLS withdrawal credentials (EIP-8365).** Scheduled (ACDC #193). Existing validators untouched. A deposit that would create a new `0x00` validator is skipped and the ETH is lost.
 
 **Out:**
 

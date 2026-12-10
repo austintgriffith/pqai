@@ -35,7 +35,7 @@
 24. **leanVM's quantum security.** 62 bits claimed, no proof found, ~58 bits proven by an outside researcher. Draft, not yet reviewed.
 
 25. **EIP-7851 and EIP-8298 both claim opcode `0xA7`.** Only one can have it.
-26. **EIP-8288 and EIP-8141 don't line up.** 8288 defines its own frame mode 5 for dependencies; 8141 now has proof frames (mode 3) and says a later EIP will strip proofs.
+26. **EIP-8288 and EIP-8141 are not merged.** 8141 says its proof frames carry the same triple 8288 aggregates and that a later EIP will strip proofs. 8288 still defines its own frame mode 5 and never mentions proof frames. 8288 also leaves the STARK scheme disabled, so privacy apps get nothing from this draft yet.
 27. **Which leanSPHINCS.** EIP-8141 says 7,740 bytes, 32-byte key, 2^30 signatures. The repo says 5,646, 36 and 340,000.
 28. **Old ECDSA claims after migration.** `HASCLAIM` ignores account code, so contracts testing a secp256k1 claim keep accepting a retired key.
 
@@ -60,7 +60,7 @@
 This first pass came from web search and page summaries on Dec 10, 2026. Weak spots:
 
 - **Call summaries.** `docs/calls.md` is built from AI-written summaries. I spot-checked three claims against transcripts. Four more checked for ACDC #193.
-- **EIP texts.** Read on Dec 10: 8141, 7851, 8151, 8298, 8483, 8530 and part of 8288 (copies in `sources/eips/`). Others still from summaries. The key tweets (Drake, Vitalik, EF, Ethlabs) I have now read in full; they are in `sources/tweets/`. PQAI #2 I have as a close paraphrase.
+- **EIP texts.** Read on Dec 10: 8141, 7851, 8151, 8298, 8483, 8530, 8288, 8365, 8433, 8015, 8310, 7819 and part of 8148 (copies in `sources/eips/`). Others still from summaries. The key tweets (Drake, Vitalik, EF, Ethlabs) I have now read in full; they are in `sources/tweets/`. PQAI #2 I have as a close paraphrase.
 - **The AI attack.** Nothing technical is public. Everything about its strength is someone's guess.
 - **Who Ethlabs is.** Described as a nonprofit R&D group. I don't know its people beyond the post authors (Caspar Schwarz-Schilling, Francesco, Barnabé, Mislav Javor) or how it relates to the EF.
 - **Forkcast audience views.** I read the main page. I have not clicked through the five per-audience views.

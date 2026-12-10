@@ -83,5 +83,4 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 
 ## Not done
 
-- EIP-8288 read only in part. EIPs 8365, 8433, 8015, 8148, 8310, 7819 saved in `sources/eips/`, headers read only.
 - Leo Glisic's 16-part EOA migration thread. Forkcast per-audience views.

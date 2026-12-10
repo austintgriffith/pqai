@@ -32,7 +32,13 @@ leanXMSS keys are a pile of one-time signatures. Use the same slot twice and the
 
 - Restoring from a seed is not enough. You need to know which slots are used.
 - Two machines running the same key (normal validator failover today) can reuse a slot and burn the key.
-- EIP-8310 covers recovery and backups for stateful schemes.
+- [EIP-8310](https://eips.ethereum.org/EIPS/eip-8310) (Draft, read Dec 10) is the keystore format for these keys. Its rules:
+  - The keystore file holds the encrypted seed only. The count of used slots lives somewhere else: the slashing-protection database for validator duties, a separate store for other signing.
+  - Save the new count to disk before releasing a signature.
+  - Importing a key with no count is a hard error, not a warning.
+  - Restoring an old backup of the count is "the catastrophic case". The signer must detect it and refuse.
+  - Two signers can share one key only by splitting the slots into ranges that don't overlap.
+  - Parameters in its example: 2^32 slots per key.
 
 leanSPHINCS for user accounts avoids this problem but has a signature limit. A paymaster signing constantly has to count and rotate.
 
@@ -156,11 +162,28 @@ A frame transaction pays the larger of (a) normal gas or (b) a floor of 12,000 +
 
 - Cross-check: the [Ethlabs PQAI-Accounts README](https://github.com/ethlabs-org/PQAI-Accounts) gives 518,881 gas for the same transfer.
 - Checking a leanSPHINCS signature natively is 13,200 gas. That is 3% of the bill.
-- EIP-8288 charges 3,000 gas per signature plus 30,000 per dependency for the block proof. Its draft still uses its own frame mode (5) and has not been lined up with EIP-8141's proof frames.
+- EIP-8288 charges 3,000 gas per signature plus 30,000 for its share of the block proof: 33,000 per signature. See [Aggregation](#aggregation-eip-8288) below.
 - Before the fork, in a smart account: the Solidity verifier is ≤82,988 gas to run plus a 390,040-gas data floor (lean-sphincs README). Measured on Base: 367,119 gas a send ([implementations](implementations.md)).
 - A block is also limited by bytes. 5.6 KB per transaction is the network cost until aggregation ships.
 
 Other numbers: Falcon-512 in plain EVM is over 1M gas. pq-orbit at 8k attesters is about 0.55 MB of signatures per slot ([eip8141.io](https://eip8141.io/pq-roadmap), [pq-orbit](https://ethlabs.org/writings/pq-orbit.html)).
+
+## Aggregation (EIP-8288)
+
+*Read in full from [EIP-8288](https://eips.ethereum.org/EIPS/eip-8288) on 2026-12-10. Draft, by Vitalik Buterin and Thomas Coratger. Not in Hegotá.*
+
+The transaction stops carrying its signature. It carries a 96-byte note instead: scheme, message hash, public key. The block carries one proof that every note in it has a valid signature.
+
+- **New frame mode 5**, a "dependency" frame. Up to 256 notes per frame. It runs no code.
+- **One proof per block.** A recursive STARK, up to 1 MiB, sent next to the block, not in the header or body. The header gets two new 32-byte fields that commit to it. The EIP says measured proofs are about a third of the limit.
+- **The mempool does the work.** A wallet sends the transaction with the raw signature. Mempool nodes fold everything they hold into one proof every second and pass that on. Builders do the same thing once more for the block.
+- **Limits per transaction:** 16 leanSPHINCS signatures and 1 STARK.
+- **Gas:** 33,000 per signature (3,000 plus 30,000 for the proof share). Charged even if the transaction reverts.
+- **Only leanSPHINCS works in this draft.** The STARK scheme (`0x11`), the one privacy apps need, is "reserved" and invalid until a hash rule is defined for it.
+- Other signature schemes get no help: use them unaggregated and pay full cost, or wrap them in a STARK yourself.
+- Not done: the proof's verification key and the hash function are "TBD". No reference implementation.
+- How it meets EIP-8141: 8141 says a proof frame's (verifier, message, key) is the same triple 8288 aggregates, and "a later EIP" can let the protocol strip the proof. 8288 itself still describes its own mode-5 frame and does not mention proof frames. The two texts have not been merged.
+- It is written to work with FOCIL (EIP-7805), which is out of Hegotá.
 
 ## Validators: registering and switching
 
@@ -173,6 +196,7 @@ Other numbers: Falcon-512 in plain EVM is over 1M gas. pq-orbit at 8k attesters 
 - Needs a 1,894-byte proof that you hold the key. Fee 0.0005 ETH until the fork (provisional), then a moving fee.
 - **Only `0x02` (compounding) validators can register.** `0x00` and `0x01` must convert first.
 - You can register again to replace it. What counts is what is registered when the switch fork activates.
+- Why `0x02` conversion is slow today: rewards only sweep out above 2,048 ETH. [EIP-8148](https://eips.ethereum.org/EIPS/eip-8148) (Draft, "considered" for Hegotá) lets a `0x02` validator set its own sweep level.
 - The contract can be deployed and used before the fork.
 - Trap: the proof always uses the key's first one-time slot. Signing two different proofs with one key (two validators, testnet and mainnet, or a re-signed replacement) weakens it. One key per validator per network.
 
@@ -180,6 +204,11 @@ Other numbers: Falcon-512 in plain EVM is over 1M gas. pq-orbit at 8k attesters 
 
 - At the fork, registered validators switch keys. **Unregistered validators are exited**, and can withdraw only after a long delay.
 - **Validators still on `0x00` credentials have no withdrawal address, so their funds are locked.** BLS-signed credential changes stop being accepted.
+- The `0x00` wind-down is staged across forks (read Dec 10):
+  - [EIP-8365](https://eips.ethereum.org/EIPS/eip-8365), Hegotá: a deposit that would create a new `0x00` validator is skipped and **the ETH is not recoverable**. This also hits deposits made before the fork that are still queued. Top-ups still work.
+  - [EIP-8433](https://eips.ethereum.org/EIPS/eip-8433), Izar: from a published date, remaining `0x00` validators are exited at a capped rate. Balances are not touched; converting to `0x01` still pays out in full.
+  - Later EIPs (not written yet, per these two): reduce the leftover balances to zero, then remove the `0x00` code.
+  - About 9,200 `0x00` validators were left in August 2026, roughly 300,000 ETH. Several hundred have not attested in six months, likely lost keys.
 - Aggregate signatures become STARK proofs. One proof per block.
 - Committees per slot drop from 64 to 16. Four assigned aggregators each. Attestations are included two slots later, not one.
 - Deposits are no longer signed.
@@ -204,16 +233,18 @@ One gap: a public key is visible in the mempool between broadcast and inclusion.
 | EIP | What | Status (Dec 10) |
 |---|---|---|
 | 8141 | Frame transactions. Read. | Scheduled for Hegotá, headliner. Draft. |
-| 8288 | One recursive STARK per block stands in for signatures and proofs. Read in part. | Draft. Targeted at Izar. |
+| 8288 | One recursive STARK per block stands in for signatures and proofs. Read. | Draft. Targeted at Izar. |
 | 7851 | SETSELFDELEGATE — retire the EOA key. Read. | Declined Sept 10, now the candidate again. EIP-8141 requires it. Ratification pending. |
 | 8298 | SETCODEFROM — copy real code onto the account. Read. | Replaced as candidate Dec 8 |
 | 8151 | Restricted `ecRecover`. Read. | Considered for Hegotá. Flagged high-risk. Dec 9: exception added so a migrated wallet can vouch for one permit-style signature per transaction. |
 | 8483 | Validator and builder PQ key registration. Read. | Scheduled for Hegotá (ACDC #193) |
 | 8450 | PQ consensus key registry | Draft |
-| 8365 | Reject deposits that create new `0x00` validators | Scheduled for Hegotá (ACDC #193) |
-| 8433 | Exit remaining `0x00` validators after a grace period | Moved to Izar (ACDC #193) |
-| 8015 | Remove old deposit and eth1data fields | Scheduled for Hegotá |
-| 8310 | Keystore format for stateful keys (XMSS) | Draft. Referenced by EF guidance |
+| 8365 | Reject deposits that create new `0x00` validators. Read. | Scheduled for Hegotá (ACDC #193) |
+| 8433 | Exit remaining `0x00` validators after a grace period. Read. | Moved to Izar (ACDC #193) |
+| 8015 | Remove old deposit and eth1data fields. Cleanup, no PQ content. Read. | Scheduled for Hegotá |
+| 8148 | Custom sweep threshold for `0x02` validators. Not PQ, but makes converting to `0x02` easier. Read in part. | Considered (ACDC #193) |
+| 7819 | SETDELEGATE (`0xf6`): a contract creates delegation accounts, for cheap clones. **Not** a way to retire an EOA key; do not confuse with EIP-7851. Read. | Draft |
+| 8310 | Keystore format for stateful keys (XMSS). Read. | Draft. Referenced by EF guidance |
 | 8479 | PQ data availability (hash-based blob commitments) | Draft. I\*. |
 | 8292 | PQ attestation aggregator | Not in any fork |
 | 8425 | Quantum Freeze (emergency) | Merged |

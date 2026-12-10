@@ -20,6 +20,7 @@ Newest first. Add a line whenever something changes.
 
 | Date | What |
 |---|---|
+| Dec 10 | Read the rest of the saved EIPs: 8288 in full, 8365, 8433, 8015, 8310, 7819. New in the docs: aggregation section, the staged `0x00` wind-down, keystore rules for stateful keys. EIP-7819 is a clone opcode, not a key-retirement EIP. |
 | Dec 10 | Added research docs: [custody](custody.md), [wallets](wallets.md), [L2s and bridges](l2s-bridges.md), [BN254 apps](bn254.md), [other chains](other-chains.md). Correction: BN254 is "treat as insecure", not shown broken. Correction: a draft seed-phrase standard for user keys exists (ERC-8499) but has no leanSPHINCS type. |
 | Dec 10 | Read the primary EIP texts. Corrections: frames carry signatures in PROOF frames checked by built-in verifiers; EIP-8141 requires EIP-7851; a PQ send costs about 380K–520K gas because of signature bytes; 0x00 validators' funds lock at the switch fork (EIP-8530 draft). See [tech](tech.md). |
 | Dec 10 | ACDC #193 — FOCIL formally out of Hegotá. EIP-8483 and EIP-8365 scheduled. Glamsterdam stays Jan 26 (Lido's Feb 2 request declined). I\* named Izar. Consensus path not chosen. |
