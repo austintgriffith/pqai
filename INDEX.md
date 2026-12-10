@@ -38,7 +38,7 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | Dec 11 | PQ-CL #9. hegota-devnet-0. leanSPHINCS parameter freeze. |
 | Dec 14 | ACDT #107 |
 | Dec 15 | Glamsterdam on Hoodi. [PQAI Community Call: App and Wallet Impact](https://github.com/ethereum/pm/issues/2343), 14:00 UTC, 90 min. Agenda: the migration EIPs, EIP-8151 breaking changes, frames' impact on apps. No PQ-EL #2 agenda is posted. |
-| Dec 17 | ACDE #251: final Hegotá scope, EIP-7851 |
+| Dec 17 | ACDE #251: final Hegotá scope. 19 EIPs still "considered", default is drop. EIP-7851 must be un-declined. EIP-8151 contested. See `docs/hegota-scope.md`. |
 | Dec 22 | ACDC #194, 14:00 UTC |
 | Jan 26, 2027 | Glamsterdam mainnet |
 
@@ -50,6 +50,7 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | `docs/what-is-pqai.md` | The term, the goal, the moving deadline |
 | `docs/threat.md` | What is at risk and why now |
 | `docs/forks.md` | Glamsterdam, Hegotá, Izar, J\* |
+| `docs/hegota-scope.md` | Every EIP still on the table for Hegotá and what Dec 17 has to decide. Rewrite after ACDE #251. |
 | `docs/tech.md` | Schemes, EIP table, seed phrase to PQ key, glossary |
 | `docs/implementations.md` | leanSPHINCS repo, Bunker Mode Account, Austin's builds |
 | `docs/bn254.md` | Curve status, exposed apps, what replaces it |
@@ -84,4 +85,4 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 
 ## Not done
 
-- Nothing queued. Next work comes from the dates above.
+- After Dec 17: sync calls, read ACDE #251, rewrite `docs/hegota-scope.md` using its "After the call" checklist.

@@ -20,6 +20,7 @@ Newest first. Add a line whenever something changes.
 
 | Date | What |
 |---|---|
+| Dec 10 | Wrote [Hegotá scope](hegota-scope.md): the state going into ACDE #251. Execution side has 4 scheduled, 19 considered, 3 proposed; EIP-7851 is still formally declined. |
 | Dec 10 | Re-checked the five research docs against original pages and rewrote [who does what](who-does-what.md). Main corrections: Tornado Cash is down to about $399M; Coinbase's 2027 goal is "as close to 100% as possible"; Ledger does have experimental ML-DSA signing; XRPL has not picked a scheme; Avalanche named ML-DSA and SLH-DSA; Solana has a draft key-registry spec; ZKsync's year-end target is "built and proposed"; EIP-8479 and ERC-8291 are unmerged pull requests; BIP-361 has two phases, not three. |
 | Dec 10 | Read the rest of the saved EIPs: 8288 in full, 8365, 8433, 8015, 8310, 7819. New in the docs: aggregation section, the staged `0x00` wind-down, keystore rules for stateful keys. EIP-7819 is a clone opcode, not a key-retirement EIP. |
 | Dec 10 | Added research docs: [custody](custody.md), [wallets](wallets.md), [L2s and bridges](l2s-bridges.md), [BN254 apps](bn254.md), [other chains](other-chains.md). Correction: BN254 is "treat as insecure", not shown broken. Correction: a draft seed-phrase standard for user keys exists (ERC-8499) but has no leanSPHINCS type. |
