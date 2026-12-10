@@ -1,0 +1,110 @@
+# The tech
+
+*As of 2026-12-10. Parameters for leanSPHINCS and leanXMSS were due to be frozen "in the coming days" as of Dec 8.*
+
+## The one idea
+
+Replace elliptic curves with hashes everywhere.
+
+Hash-based signatures only need the hash function to be secure. That is the smallest assumption you can make, and Ethereum already trusts Keccak-256 for everything. The EF recommends Keccak-256 as the single hash for all of it (PQAI #1, Nov 24). Poseidon, BLAKE3 and SHA-2 were considered and not chosen.
+
+The cost: hash-based signatures are big, and they can't be combined the way BLS can. So you need a proof system to squash many signatures into one small proof. That is leanVM.
+
+## The pieces
+
+| Name | What it is | Where |
+|---|---|---|
+| **leanSPHINCS** | Hash-based signature for user accounts. SPHINCS family. A key is good for at most 2^30 (~1 billion) signatures. | Execution |
+| **leanXMSS** | Hash-based signature for validators. About 2.2 KB vs 96 bytes for BLS. **Stateful**: each signature uses up a one-time slot. | Consensus |
+| **leanVM** | A minimal zkVM. Proves "these N signatures are valid" in one SNARK. Replaces BLS aggregation. One implementation so far. | All |
+| **leanDA** | Hash-based commitments and STARK proofs for blobs. Replaces KZG. | Data |
+| **leanSig** | Rust implementation of leanXMSS | Consensus |
+| **leanMultisig** | The aggregation zkVM code | Consensus |
+| **EthLib** | Lean 4 library that formally specifies consensus, execution and the crypto | All |
+
+"lean" here is the Lean Ethereum effort. Lean 4 is the proof language. Different things, same word.
+
+## Why stateful keys matter
+
+leanXMSS keys are a pile of one-time signatures. Use the same slot twice and the key can be forged.
+
+- Restoring from a seed is not enough. You need to know which slots are used.
+- Two machines running the same key (normal validator failover today) can reuse a slot and burn the key.
+- EIP-8310 covers recovery and backups for stateful schemes.
+
+leanSPHINCS for user accounts avoids this problem but has a signature limit. A paymaster signing constantly has to count and rotate.
+
+## Frame transactions (EIP-8141)
+
+The execution-layer piece. A new transaction type made of frames:
+
+- **VERIFY frame** — the account's own code checks the signature. This is what breaks the hard link to secp256k1. Any scheme the code can verify works.
+- **SENDER frame** — does the actual action. Can also rotate the signer.
+- Existing EOAs get default code so they can use frames with their current key.
+
+What Frames does and does not do:
+
+- It lets an account pick a new signature scheme. "They do not choose one or migrate anyone automatically."
+- An account can keep its address, history and tokens when it moves to PQ.
+- It also gives key rotation, separate recovery keys, scoped access.
+- By itself it is not post-quantum. The tracking site says: "EIP-8141 is necessary but not sufficient."
+
+**Vitalik's take (Dec 3):** the protocol side is simple and well understood. Most of the work is in wallets. The hard part is one standard leanSPHINCS smart-contract wallet, formally verified, with normal everyday features. That work is underway. SPHINCS can be verified in plain EVM today, so a dedicated leanSPHINCS frame is "not strictly necessary," but it makes accounts created now get cheaper automatically once aggregation (EIP-8288) lands. ([Crypto Briefing](https://cryptobriefing.com/ethereum-pqai-eip-8141-leansphincs-wallet/))
+
+## Retiring the old key
+
+Adding a PQ key is half the job. The old ECDSA key still works until you kill it. Two paths have to be closed:
+
+1. **Transaction level.** The old key must not be able to send transactions. Candidate: SETSELFDELEGATE (EIP-7851). Earlier candidate: SETCODEFROM (EIP-8298).
+2. **Contract level.** Contracts that call `ecrecover` (permits, for example) still accept the old key. EIP-8151 makes `ecRecover` return nothing for migrated accounts. Custom verifiers need their own handling.
+
+**EIP-7702 delegation alone does not make you quantum-safe.** The ECDSA key keeps authority.
+
+## Cost
+
+- One leanSPHINCS check measured at about 60k gas of VERIFY work.
+- With the EIP-8288 scheme, 3,000 gas.
+- Falcon-512 in plain EVM: over 1M gas.
+- Ephemeral-key approach: about 136k gas per ERC-20 transfer.
+- pq-orbit at 8k attesters: about 0.55 MB of signatures per slot. Block cap 1,024 signatures, about 2.2 MB.
+
+These are from [eip8141.io](https://eip8141.io/pq-roadmap) and [pq-orbit](https://ethlabs.org/writings/pq-orbit.html). Parameters are not frozen, so expect them to move.
+
+## Bunker mode — what works today
+
+No fork needed. An address hides its public key until it first sends.
+
+- Simple version: after every spend, move everything to a fresh address.
+- Practical version: a Safe with an executor key (pays gas) and a signer key. Rotate the signer to a fresh EOA after every transaction.
+- Coming: a PQ ERC-4337 smart account using leanSPHINCS, aimed for before Hegotá.
+
+"Unless you belong to a small subset of technical users, you should not migrate today." The risk of locking yourself out is bigger than the cryptographic risk. ([Ethlabs](https://ethlabs.org/writings/pqai-accounts-today.html))
+
+One gap: a public key is visible in the mempool between broadcast and inclusion. Ephemeral keys and encrypted mempools are the proposed answers.
+
+## EIP list
+
+| EIP | What | Status (Dec 10) |
+|---|---|---|
+| 8141 | Frame transactions | Scheduled for Hegotá, headliner |
+| 8288 | Signature/proof aggregation in the mempool | Merged. Targeted at I\*. |
+| 7851 | SETSELFDELEGATE — retire the EOA key | Declined Sept 10, now the candidate again. Ratification pending. |
+| 8298 | SETCODEFROM — earlier candidate for the same job | Replaced as candidate Dec 8 |
+| 8151 | Restricted `ecRecover` | Considered for Hegotá. Flagged high-risk. |
+| 8483 | Validator PQ key registration | Proposed for Hegotá |
+| 8450 | PQ consensus key registry | Draft |
+| 8365 | No new BLS withdrawal credentials | Considered for Hegotá |
+| 8310 | Recovery and backup for stateful keys | Referenced by EF guidance |
+| 8479 | PQ data availability (hash-based blob commitments) | Draft. I\*. |
+| 8292 | PQ attestation aggregator | Not in any fork |
+| 8425 | Quantum Freeze (emergency) | Merged |
+| 8397 | AUTHENTICATOR scheme | Merged |
+| 8512 | eth/74 messages to fetch proofs | Merged |
+| 8215 | Hash-committed accounts | Open |
+| 8355 / 8051 / 8052 | ML-DSA / Dilithium / Falcon | Declined or research |
+| 7805 | FOCIL | Being removed from Hegotá |
+| 8198 | Quick Slots | Declined |
+| 7732 / 7928 | ePBS / block-level access lists | Glamsterdam |
+| 7702 | EOA delegation | Live. Not PQ by itself. |
+
+I have these from summaries, not from reading each EIP. See [open questions](open-questions.md).

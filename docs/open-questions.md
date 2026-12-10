@@ -1,0 +1,44 @@
+# Open questions
+
+*As of 2026-12-10.*
+
+## Undecided in the protocol
+
+1. **Did FOCIL formally leave Hegotá?** ACDC #193 was Dec 10. Not yet checked.
+2. **Final Hegotá scope.** Due Dec 17 at ACDE #251.
+3. **Which consensus path.** pq-orbit (no aggregation, Q1), pq-gasper (leanVM, H1), or decoupled consensus (H2). And which fork it rides in.
+4. **Is pq-orbit's security cut acceptable?** 60–80% of today's economic security until stake consolidates. The post's own finality numbers don't agree with each other (8.8M ETH in the text, ~4M in the table).
+5. **How old accounts lose their ECDSA key.** SETSELFDELEGATE is the candidate. EIP-8151 (ecRecover) is contested and may fall out.
+6. **Parameters.** leanSPHINCS and leanXMSS freeze was promised "in the coming days" on Dec 8.
+7. **leanVM.** One implementation. Everything in I\* depends on it.
+8. **Lost PQ keys.** No recovery path yet.
+9. **Dormant coins.** Freeze them or leave them? A governance question. ~0.1% of supply.
+10. **Mempool exposure.** A key is visible between broadcast and inclusion.
+11. **Is H1 2027 real?** The EF itself calls it a target, with a review in January. Three forks in six months would be far faster than Ethereum has ever shipped.
+
+## The disagreement
+
+"Everyone agrees on the goal. The debate is about order and risk."
+
+- **Go fast** (Ethlabs, Drake, EF as of Dec 8): commit now, cut everything else.
+- **Minimal fork** (Potuz): start from specs, real performance limits and operator prep, not a feature list.
+- **Harden first** (Mike Neuder): post-quantum and post-AI can conflict. Rushed new code is what AI attacks. Don't lock in a scheme early.
+- **Keep forks slim** (Toni Wahrstätter): every extra feature adds hardening work.
+- **Don't drop everything** (Thomas Thiery, until Dec 3): bounded Frames and FOCIL can run in parallel. He then withdrew FOCIL himself, citing the reported elliptic-curve attack.
+
+## What I have not verified
+
+This first pass came from web search and page summaries on Dec 10, 2026. Weak spots:
+
+- **I did not read primary sources directly.** Tweets (Drake, Vitalik, EF), the EF blog posts PQAI #0–#2, and the EIP texts all came through summaries or news coverage.
+- **The AI attack.** Nothing technical is public. Everything about its strength is someone's guess.
+- **Glamsterdam's Jan 26 date.** Only pq.ethereum.org/plan says it. Other sources say no date.
+- **Who Ethlabs is.** Described as a nonprofit R&D group. I don't know its people beyond the post authors (Caspar Schwarz-Schilling, Francesco, Barnabé, Mislav Javor) or how it relates to the EF.
+- **Signature sizes.** I've seen ~2.2 KB and ~3 KB for leanXMSS. Parameters aren't frozen.
+- **EIP statuses** change call to call. The Hegotá meta-EIP itself is out of date.
+
+## Things I'd like from Austin
+
+- The actual tweets, so I can quote them directly.
+- What he hears about how real the H1 2027 date is.
+- Anything on what the AI labs actually found.

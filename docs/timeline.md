@@ -1,0 +1,65 @@
+# Timeline
+
+Newest first. Add a line whenever something changes.
+
+## Coming up
+
+| Date | What |
+|---|---|
+| Jan 2027 | EF timeline review |
+| Jan 26, 2027 | Glamsterdam mainnet, penciled in |
+| Q1 2027 | Hegotá mainnet (EF preference). pq-orbit targets PQ consensus this quarter too. |
+| H1 2027 | I\* target. EF's overall PQ target. |
+| Dec 17, 2026 | ACDE #251 — final Hegotá scope |
+| Dec 15, 2026 | Glamsterdam on Hoodi testnet |
+| Dec 11, 2026 | hegota-devnet-0. PQ-CL breakout #9. |
+
+## December 2026
+
+| Date | What |
+|---|---|
+| Dec 10 | ACDC #193 — formal FOCIL decision due. **Outcome not yet checked.** |
+| Dec 10 | Ethlabs publishes pq-orbit: PQ consensus by Q1 2027 with no aggregation |
+| Dec 8 | EF "PQAI #2: Cryptographic War Mode". Hegotá on mainnet Q1 2027. "Until Ethereum is post-quantum on Mainnet, the EF is in war mode." |
+| Dec 8 | First PQ-EL breakout picks SETSELFDELEGATE over SETCODEFROM. PQ-CL #8 launches pq-devnet-2 and hears FastPath. |
+| Dec 7 | NYT: the AI labs' finding involves elliptic curves |
+| Dec 6 | Ethlabs: "Ethereum Accounts Can Be PQAI Today" (bunker mode) |
+| Dec 5 | Anthropic + OpenAI joint statement on cryptographic weaknesses. No methods published. |
+| Dec 3 | ACDE #250 — FOCIL's champions withdraw it. All six EL clients back removal. |
+| Dec 3 | Justin Drake: "cryptographic war mode". Claims an improved classical attack on elliptic curve discrete log. Custodians should migrate in 8–12 weeks. |
+| Dec 3 | Vitalik: the transition is mostly a wallet job |
+| Dec 3 | Cloudflare CEO: "This is no longer a drill." BTC under $51k. |
+| Dec 2 | ONCD, NSA and CISA urge faster post-quantum migration |
+| Dec 2 | EF moves its goal to 2027 |
+| Dec 1 | Anthropic lattice cryptography research reported |
+
+## November 2026
+
+| Date | What |
+|---|---|
+| Nov 27 | Strawmap revision adds leanSPHINCS frame to Hegotá |
+| Nov 26 | ACDC #192 — FOCIL decision put off two weeks |
+| Nov 25 | PQTS #19 — leanSPHINCS goes into the next EL devnet without aggregation |
+| Nov 24 | EF "PQAI #1": Keccak-256 as the one hash |
+| Nov 23 | EF "PQAI #0": a target |
+| Nov 19 | ACDE #249 — five Hegotá scope options, from normal fork to minimal PQ fork |
+| Nov 18 | PQ-CL #2 — validators without a PQ key are exited at the fork |
+| Nov 15 | Mike Neuder: harden first, keep options open |
+| Nov 12 | ACDC #191 — EIP-8483 proposed for Hegotá. Quick Slots declined. |
+| Nov 11 | **Ethlabs publishes pqai27.** The term starts here. |
+| Nov 9 | Potuz asks for a minimal viable PQ fork |
+| Nov 3 | Devcon 8, Mumbai. Justin Drake keynote. December 2028 target. |
+
+## Earlier in 2026
+
+| Date | What |
+|---|---|
+| Oct 10 | Second Post-Quantum Research Workshop, Cambridge. AI cryptanalysis raised next to quantum. |
+| Oct 8 | SETCODEFROM and restricted ecRecover considered for Hegotá. ML-DSA precompile declined. |
+| Oct 6 | Glamsterdam live on Sepolia |
+| Sep 7 | EF Protocol sets December 2029 target |
+| ~Sep | ACDE #245 — Frames becomes Hegotá's EL headliner |
+| Aug 27 | EIP-8141 scheduled for Hegotá |
+| Spring | ACDE #233 — Frames first rejected as headliner |
+| Jan 29 | EIP-8141 enters the EIPs repo |
+| Jan | EF Post-Quantum Security team set up, led by Thomas Coratger |
