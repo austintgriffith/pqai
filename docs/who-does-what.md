@@ -74,6 +74,7 @@ Note the split in tone. The EF site says plan around H1 2027. Drake says big cus
 
 - Key generation, registration and rotation at scale.
 - Failover changes. Two machines with a copy of one key can burn it.
+- Distributed validators (DVT) still work: Obol has a 3-of-4 leanXMSS test running. Key generation is the cost, about 347 GB of traffic per operator for a 3-year key.
 - pq-orbit raises MaxEB to 8,192 ETH and rewards consolidation. Validators that pre-register the same PQ key get merged at the fork and skip the churn queue.
 - LSTs and custodians have open questions on pre-registration logistics. The operator often doesn't control the withdrawal address that has to register the key.
 - Consolidating now helps the whole network get there faster.
@@ -87,7 +88,7 @@ Note the split in tone. The EF site says plan around H1 2027. Drake says big cus
 - "Don't assume an account is controlled by a single ECDSA key." `tx.origin` and EOA assumptions get weaker again.
 - **Check for hardcoded gas on `ecrecover` calls and for non-upgradeable multisigs.** About 1,000 multisigs could lock funds if a signer migrates (PQ-EL #1). Analysis: [ethereum/pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis).
 - **Glamsterdam comes first and also breaks things.** EIP-8037 breaks contracts with hardcoded gas amounts. Fix by mid-January.
-- A contract that still accepts a migrated account's old ECDSA signature is a hole. EIP-8151 covers `ecRecover` if it ships. Custom verifiers are on you.
+- A contract that still accepts a migrated account's old ECDSA signature is a hole. A [Dec 6 census](https://ethresear.ch/t/in-place-account-migration-leaves-ecdsa-authority-alive-in-tokens-seaport-and-safe-a-behavioral-census/26358) found 359 of 406 permit tokens do, plus Seaport and Safe 1.3/1.4. Permit2 and USDC don't. EIP-8151 covers `ecRecover` if it ships. Custom verifiers are on you.
 - Support contract-signature checks (ERC-1271 style) wherever you take signatures.
 - Admin keys and upgrade multisigs rank high in the EF's priority list. Plan their rotation.
 - Bigger signatures may cost more gas.

@@ -32,6 +32,8 @@
 
 23. **No seed-phrase standard for PQ accounts.** Validators have ERC-8517. Wallets have nothing yet. See [tech](tech.md).
 
+24. **leanVM's quantum security.** 62 bits claimed, no proof found, ~58 bits proven by an outside researcher. Draft, not yet reviewed.
+
 ## The disagreement
 
 "Everyone agrees on the goal. The debate is about order and risk."

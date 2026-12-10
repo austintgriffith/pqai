@@ -30,6 +30,7 @@ Summary of the last month: [docs/calls.md](docs/calls.md).
 | `forkcast.org/api/calls.json` | Machine-readable list of calls |
 | `forkcast.org/artifacts/{type}/{date}_{number}/tldr.json` | One call's summary. Also `key_decisions.json`, `transcript_corrected.vtt`, `chat.txt` |
 | `forkcast.org/api/upgrades.json` · `forkcast.org/api/eips/{n}.json` | Fork status and one EIP's stage |
+| [forkcast.org/llms.txt](https://forkcast.org/llms.txt) | Forkcast's own guide for AI agents. Read this first. Also `/search-light.json` (every call summary in one file) and `/eips/{n}.md` (EIP text). |
 | [forkcast pqai.ts](https://raw.githubusercontent.com/ethereum/forkcast/main/src/data/pqai.ts) | The curated PQ plan behind forkcast.org/pqai |
 | [ethereum/pm issues](https://github.com/ethereum/pm/issues) | Agendas for upcoming calls. Comments show what people want decided. |
 | [ethereum/pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis) | Which mainnet contracts break under EIP-8151 |
@@ -103,6 +104,7 @@ Smaller trackers, not checked closely: [cryptoquantum.info](https://cryptoquantu
 - [Ethlabs: pqai27](https://ethlabs.org/writings/pqai27.html) — Nov 11, 2026. Where the term comes from.
 - [pq-orbit on Ethereum Magicians](https://ethereum-magicians.org/t/the-fastest-path-to-pqai-consensus-pq-orbit/30718) — Dec 10, 2026. PQ consensus without aggregation. The original post, with replies. [Ethlabs mirror](https://ethlabs.org/writings/pq-orbit.html).
 - [ethereum-magicians.org](https://ethereum-magicians.org/) — where proposals get posted and argued. Add `.json` to a thread URL to read it as data.
+- [ethresear.ch](https://ethresear.ch/) — where research gets posted first. Same `.json` trick. Digest of the last month: [docs/research.md](docs/research.md).
 - [Ethlabs: Ethereum Accounts Can Be PQAI Today](https://ethlabs.org/writings/pqai-accounts-today.html) — Dec 6, 2026. Bunker mode.
 - [Vitalik on the wallet-level transition](https://x.com/VitalikButerin/status/2128671226604495203) — Dec 3, 2026. [Full text saved](sources/tweets/2026-12-04-vitalikbuterin-on-the-execution-layer.md).
 - [Vitalik's quantum resistance roadmap](https://x.com/VitalikButerin/status/2027075026378543132) — early 2026. Not read directly.

@@ -28,6 +28,7 @@ Notes on Ethereum's **PQAI** transition: what it is, what Ethereum is shipping, 
 | [The tech](docs/tech.md) | Frames, leanSPHINCS, leanXMSS, leanVM, the EIP list, glossary |
 | [Who has to do what](docs/who-does-what.md) | Users, whales, wallets, exchanges, validators, app devs, L2s, core devs |
 | [The core dev calls](docs/calls.md) | What the last month of calls decided, and what's still open |
+| [Research posts](docs/research.md) | What researchers posted on ethresear.ch in the last month |
 | [Timeline](docs/timeline.md) | What happened when |
 | [Open questions](docs/open-questions.md) | What is undecided, and what I have not verified |
 | [Resources](RESOURCES.md) | The running list of good sources |
