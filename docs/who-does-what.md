@@ -1,138 +1,184 @@
 # Who has to do what
 
-*As of 2026-12-10. Main source: [pq.ethereum.org/for-you](https://pq.ethereum.org/for-you/) (updated Dec 9), plus Justin Drake's Dec 3 post as reported by [The Block](https://www.theblock.co/news/ecosystems/2026-12-03-solana-ethereum-major-blockchains-advance-post-quantum-roadmaps-fresh-cryptography-scares-449707).*
+*As of 2026-12-10. Rewritten from the topic docs after they were checked against original sources. Each section links to the doc that holds the sources. Hegotá scope is not final until Dec 17, so "after Hegotá" items assume the scope in [forks](forks.md) holds.*
 
-Note the split in tone. The EF site says plan around H1 2027. Drake says big custodians should move in 8–12 weeks. Drake is one researcher and says part of his post is guesswork. Both are below, labeled.
+Two voices disagree on urgency. The EF site says plan around H1 2027 ([for-you](https://pq.ethereum.org/for-you/)). Justin Drake says big custodians should move in 8–12 weeks ([Dec 3](https://x.com/drakefjustin/status/2128545577956782355)); he is one researcher and says part of it is a guess. Both are labeled below.
+
+## At a glance
+
+| Who | Now | After Hegotá | At the consensus fork (Izar) |
+|---|---|---|---|
+| Regular users | Nothing. Watch for scams. | Switch to a PQ account in your wallet. Same address. | — |
+| Whales | Know which addresses are exposed. Consider bunker mode. | Migrate, test with a small account first. | — |
+| Exchanges, custodians | Move funds off exposed keys. Ask your MPC vendor for a plan. | Accept and send frame transactions. Rotate hot keys. | — |
+| Stablecoin issuers | Plan admin-key rotation. Say what happens to unmigrated holders. | Stop accepting old-key permits from migrated accounts. | — |
+| Wallet teams | Build on hegota-devnet-0. Agree a seed-phrase standard. | Ship migration. | — |
+| Solo stakers | Convert to `0x02`. Get off `0x00`. | Register a leanXMSS key from your withdrawal address. | Unregistered validators are exited. |
+| Pools, operators | Work out who controls each withdrawal address. | Register at scale. | Change failover: one key, one machine. |
+| App devs | Find every `ecrecover` and permit. Fix hardcoded gas. | Accept contract signatures. | — |
+| L2s | Pick a scheme. Plan for bigger signatures. | Decide on frames and EIP-8151. | Blobs and light clients change. |
+| Bridges | If you use sync committees or BN254, start replacing them. | — | Sync-committee light clients stop. |
+| Privacy apps | Tell users what to do. Tornado Cash users: withdraw. | — | Cheap hash-based proofs (if EIP-8288 and leanPCS ship). |
+| Core devs | Devnets. Final scope Dec 17. | — | Choose pq-gasper or pq-orbit. |
 
 ## Regular users
 
 **Now: nothing.**
 
 - EF: "For most individual holders, no migration action is needed today."
-- Drake: "If you hold less than $10M in assets, no action is currently required." "Small wallets are safu."
+- Drake: "If you hold less than $10M in assets, no action is currently required."
 - **Scams are the real risk.** "Ignore anyone asking you to 'migrate' or 'register' your wallet keys."
-- Be wary of products claiming to make you quantum-safe today. EIP-7702 delegation alone does not.
+- EIP-7702 delegation alone does not make you safe. The old key still works.
+- **If you have money in Tornado Cash: withdraw.** One transaction per deposit, to fresh addresses ([bn254](bn254.md)).
 
-- Vitalik: "For most users, you basically just need to wait for the leanSPHINCS wallet to come out, and then switch to it."
-- **If you have money in Tornado Cash: withdraw.** See [threat](threat.md).
+**After Hegotá:** your wallet offers a switch.
 
-**Later:** the upgrade "will come through the wallets you already use." Ethlabs says PQAI accounts are weeks away, before any fork. After Hegotá, your wallet offers a switch to a post-quantum account. With Frames you keep your address. With an ERC-4337 smart account (may come earlier) you get a new address and have to move funds.
+- You keep your address. One transaction adds a leanSPHINCS key and turns the old key off for good ([tech](tech.md)).
+- It can't be undone. If the new account's code is wrong, the account is stuck.
+- Disabling the old key is opt-in. Nothing forces you at the fork.
+- A send costs more: about 380K–520K gas against 21K today, because the signature is 5.6–7.7 KB ([cost per send](tech.md#cost-per-send)). Aggregation, which fixes this, is not in Hegotá.
+- A key signs at most 340,000 times. A person won't reach that.
+- **Your seed phrase may not move between wallets.** There is no agreed way to turn a phrase into a leanSPHINCS key yet ([wallets](wallets.md)).
+- Old `permit` approvals can still work after you migrate, on most tokens. EIP-8151 closes that for `ecRecover`-based checks if it ships.
 
-**Good to know:** if your account has ever sent a transaction, its public key is exposed. If it only received, it isn't. Past transactions stay valid either way.
+**Good to know:** an address that has sent a transaction has shown its public key. One that only received has not.
 
 ## Whales
 
-**Now: review exposure with a security team.** If you are over Drake's ~$10M line, you are in the "sophisticated actors" group.
+**Now: review exposure with a security team.** Over Drake's ~$10M line you count as a "sophisticated actor".
 
-- Know which of your addresses have exposed public keys.
-- Bunker mode is available: keep funds in addresses that have never signed. Rotate to a fresh address on every spend.
-- Treat public keys as sensitive, like private keys.
-- Specialist setups can lock you out. That risk is real and may be bigger than the cryptographic one.
-- Biggest targets get hit first if an attack is expensive. That is you.
+- List your addresses with exposed keys.
+- Bunker mode: keep funds in addresses that have never signed; move to a fresh one on every spend. Two unaudited tools exist ([implementations](implementations.md)).
+- A key is still visible between broadcast and inclusion.
+- Specialist setups can lock you out. Ethlabs: "Unless you belong to a small subset of technical users, you should not migrate today."
+- If an attack is expensive, the biggest balances go first.
+- Multisig owners: Safe's backend rejects signatures over 5,000 bytes today, so a leanSPHINCS owner can't use the Safe app yet ([wallets](wallets.md)).
 
 ## Exchanges and custodians
 
 *Full detail: [custody](custody.md).*
 
-**Now: preparing (EF). Now: move (Drake).**
+**Now: move funds off exposed keys, and find out if your signing stack can do hash-based signatures.**
 
-- Map which keys are exposed and long-lived.
-- Drake: get funds off addresses with known public keys "within weeks, e.g. 8-12 weeks." He named Binance's two exposed BTC addresses holding "hundreds of billions."
-- Cold storage: rotate to a fresh address with every spend.
-- Check where custody systems encrypt data with quantum-breakable algorithms. "Harvest now, decrypt later" applies to your internal systems even though it doesn't apply to onchain funds.
-- Hot wallets rank just after user accounts in the EF's priority order.
-- Plan to support deposits from and withdrawals to frame-transaction accounts after Hegotá.
-- Don't assume a depositing account is controlled by one ECDSA key.
+- EF: "Map which of your keys are exposed and long-lived." "Plan around the H1 2027 target."
+- Drake: put cold storage in bunker mode and migrate "within weeks, e.g. 8-12 weeks."
+- What peers have said: Coinbase aims for 85% of assets in hidden-key addresses by Feb 28, 2027. Binance is consolidating into never-used addresses. Fireblocks ships sweeps now and a roadmap to end of 2027. Nobody has announced PQ signing on Ethereum.
+- **The hard part is MPC.** Most custody runs on it, and threshold signing of hash-based signatures is slow and hard. Circle and Fireblocks both name a smart-contract multisig or an HSM as the interim answer.
+- **Don't plan around ML-DSA for Ethereum.** L1 picked hash-based only ([Ethereum Institutional](https://ethereuminstitutional.org/insights/the-post-pqai-shift)).
+- Fresh addresses are a stopgap. They do nothing for keys that sign repeatedly: hot wallets, admin roles.
+- After Hegotá: accept deposits from, and withdraw to, accounts that are not one ECDSA key. Parse frame transactions and their receipts.
+- Sweeping many deposit addresses at about 500K gas each is a real cost. Nobody has published numbers.
+- Staked ETH: the withdrawal address must register the validator's new key. Work out who holds it.
+- Test on hegota-devnet-0.
+
+## Stablecoin and token issuers
+
+*Full detail: [custody](custody.md).*
+
+- **Admin keys.** Owner, pauser and blacklist roles that are single keys need a rotation plan. No issuer has published a date.
+- **Old permits.** 359 of 406 permit tokens still accept the old key after an account migrates. USDC refuses.
+- **Unmigrated holders.** Circle's paper says that when it turns classical signatures off, "assets held in accounts that have not migrated will be frozen for user protection." Proposed, no date. Others have said nothing.
+- Tokens that can't be upgraded (USDT on Ethereum, DAI) depend entirely on what the protocol does.
 
 ## Wallet teams
 
 *Full detail: [wallets](wallets.md).*
 
-**Now: building.** Vitalik says most of the transition happens here.
+**Now: build on the devnet. Most of the transition happens here.**
 
-- Prototype account migration on Frames "so users can move without a flag day."
-- The target is one standard leanSPHINCS smart-contract wallet, formally verified, with normal features. Work is underway.
-- Retiring the old key must close both the transaction path and the contract path.
-- leanSPHINCS keys cap at 2^30 signatures. High-volume signers must count and rotate.
-- If you support stateful schemes, design recovery and backup first (EIP-8310).
-- Multisigs: every signer gets replaced with a PQ signer. Vitalik plans this for his own multisig.
-- **Safe** says a Safe can keep its address and setup and add a mandatory PQ key, because owners can be verifier contracts (EIP-1271). A plain EOA today can only migrate by moving everything.
-- Hardware wallets: about 14 seconds per signature on a Ledger Nano S+.
-- Join the transaction-signature breakout calls ([forkcast](https://forkcast.org/calls/pqts/)).
-- Integration starts in earnest once leanSPHINCS parameters are frozen.
+- Build and sign a PROOF-frame transaction on hegota-devnet-0.
+- **Missing standards, in order of pain:** seed phrase to leanSPHINCS key; how a restored wallet finds its PQ accounts; a wallet RPC for PQ signing; tracking a key's signature count across devices.
+- Two draft derivation standards exist (ERC-8499, SLIP-0027). They give different keys from one phrase and neither defines leanSPHINCS.
+- Migration must close both doors: the transaction path (EIP-7851) and the contract path (EIP-8151).
+- Ways to brick an account at migration: delegating to an address with no code, to a precompile, or to another delegated account.
+- Signature limit: 340,000 per key for people, 32.61M for automated signers. High-volume signers must count and rotate.
+- **Hardware:** no vendor has shipped leanSPHINCS. A third-party Ledger Nano S+ app models 18–29 s per signature; nothing is measured on the current parameters.
+- **ERC-4337 accounts** work before the fork but need a second migration to frames after it.
+- **Multisigs:** each owner becomes a PQ verifier contract. Safe says this needs no move of funds; its transaction service needs its size cap raised first.
+- The parameters are set and under audit. They can still change if the audit finds something.
+- Calls to join: transaction signatures (PQTS), PQ-EL, the Dec 15 community call.
 
 ## Validators
 
-**Solo stakers — now: nothing live. Watch.**
+*Full detail: [tech](tech.md#validators-registering-and-switching).*
 
-- Hegotá (if EIP-8483 gets in): register a leanXMSS key next to your BLS key, via your execution withdrawal address.
-- I\*: switch to signing with it. **Validators with no registered PQ key get exited at the fork.**
-- Keys are stateful: "one key must never sign from two machines."
-- You register with your **withdrawal address**, not your validator key (PQ-CL #1).
-- The EIP-8483 text (Dec 10) says only 0x02 (compounding) validators can register. A 0x01 validator converts first; a 0x00 validator sets a withdrawal address first. This was argued on the calls. See [calls](calls.md).
-- Miss registration and you are exited at the fork. Funds come back after about 72 days.
-- **Still on 0x00 credentials at the switch fork: funds are locked** (EIP-8530 draft). BLS-signed credential changes stop working then. Fix it before.
-- Use one leanXMSS key per validator per network. Signing the registration proof twice with one key weakens it (EIP-8483).
-- If pq-orbit ships: small validators attest rarely, with rewards and penalties scaled up. More variance, same expected return.
-- Bandwidth and hardware needs go up. Numbers not final.
+**Solo stakers — now: get your credentials in order.**
+
+- **On `0x00`: convert to `0x01` now.** At the switch fork, `0x00` funds are locked (EIP-8530 draft). After Hegotá, a deposit that would create a new `0x00` validator loses the ETH (EIP-8365).
+- **Only `0x02` validators can register a PQ key** in the current text (EIP-8483). `0x01` converts first. This was questioned on the calls because many pooled validators are `0x01`.
+- After Hegotá: your **withdrawal address** registers a leanXMSS key. Not your validator key.
+- One key per validator per network. Reusing a key across validators or testnets weakens it.
+- Miss registration and you are exited at the switch fork. Funds return after about 72 days.
+- Keys are stateful. Never run one key on two machines. Never restore an old backup and start signing.
+- If pq-orbit is chosen: small validators attest rarely, with rewards and penalties scaled up.
 
 **Pools and operators — now: preparing.**
 
-- Key generation, registration and rotation at scale.
-- Failover changes. Two machines with a copy of one key can burn it.
-- Distributed validators (DVT) still work: Obol has a 3-of-4 leanXMSS test running. Key generation is the cost, about 347 GB of traffic per operator for a 3-year key.
-- pq-orbit raises MaxEB to 8,192 ETH and rewards consolidation. Validators that pre-register the same PQ key get merged at the fork and skip the churn queue.
-- LSTs and custodians have open questions on pre-registration logistics. The operator often doesn't control the withdrawal address that has to register the key.
-- Consolidating now helps the whole network get there faster.
-- Key registration may open before the fork.
+- Find out who controls each withdrawal address. The operator often doesn't.
+- Failover changes. A hot standby with a copy of the key can destroy it. The keystore draft (EIP-8310) makes signing without the usage count a hard error.
+- Distributed validators still work: Obol has a 3-of-4 leanXMSS test running. Key generation is the cost.
+- Consolidating to `0x02` now puts you on the registration path and helps the network.
+- Registration may open before the fork; the contract can be deployed early.
 
 ## App and contract devs
 
 **Now: audit.**
 
-- Find every place you verify a signature: `ecrecover`, permits, custom verifiers.
-- "Don't assume an account is controlled by a single ECDSA key." `tx.origin` and EOA assumptions get weaker again.
-- **Check for hardcoded gas on `ecrecover` calls and for non-upgradeable multisigs.** About 1,000 multisigs could lock funds if a signer migrates (PQ-EL #1). Analysis: [ethereum/pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis).
+- Find every place you check a signature: `ecrecover`, permits, custom verifiers.
+- "Don't assume an account is controlled by a single ECDSA key."
+- **EIP-8151 changes `ecRecover`** (if it ships): it returns nothing for a migrated account, and costs 6,100 gas cold instead of 3,000. Contracts that forward exactly 3,000 gas break. Analysis: [ethereum/pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis).
+- About 1,000 multisigs that can't be upgraded could lock funds if a signer migrates (PQ-EL #1).
+- Accept contract signatures (ERC-1271) wherever you take signatures. A migrated account's wallet code decides how its signature is checked.
+- A migrated account can "vouch" for one old-style signature per transaction, so `permit` flows can keep working (EIP-8151 change, Dec 9).
 - **Glamsterdam comes first and also breaks things.** EIP-8037 breaks contracts with hardcoded gas amounts. Fix by mid-January.
-- A contract that still accepts a migrated account's old ECDSA signature is a hole. A [Dec 6 census](https://ethresear.ch/t/in-place-account-migration-leaves-ecdsa-authority-alive-in-tokens-seaport-and-safe-a-behavioral-census/26358) found 359 of 406 permit tokens do, plus Seaport and Safe 1.3/1.4. Permit2 and USDC don't. EIP-8151 covers `ecRecover` if it ships. Custom verifiers are on you.
-- Support contract-signature checks (ERC-1271 style) wherever you take signatures.
-- Admin keys and upgrade multisigs rank high in the EF's priority list. Plan their rotation.
-- Bigger signatures may cost more gas.
+- Admin keys and upgrade multisigs: plan their rotation.
+- Governance: a forged vote from an unmigrated address is a risk. Apps can read the `0xef0101` code prefix to tell migrated accounts apart (an idea from [one thread](../sources/tweets/2026-12-09-leo_glisic-how-will-eoas-migrate.md), not a standard).
+- Join the [Dec 15 community call](https://github.com/ethereum/pm/issues/2343).
 
-## L2s and bridges
+## Privacy apps and anything on BN254
 
-*Full detail: [L2s and bridges](l2s-bridges.md) and [apps on BN254](bn254.md).*
+*Full detail: [bn254](bn254.md).*
 
-**Now: preparing.**
+- EF, Dec 6: treat BN254 as insecure. No break has been shown and no method is public.
+- **Can't be upgraded** (Tornado Cash, Privacy Pools v1, old Aztec): users must withdraw. Tornado Cash held about $399M on Dec 10, down from $444M on Dec 7.
+- **Upgradeable** (RAILGUN, Privacy Pools v2): say what the plan is. RAILGUN's upgrade takes a vote and a 7-day wait.
+- Stopgaps teams use: a TEE as a second check, BLS12-381 (also doubted), or checking a STARK directly.
+- The real fix (EIP-8288 plus leanPCS) is not in any fork. EIP-8288's draft doesn't yet enable the proof type you need.
+- Past privacy can't be repaired.
 
-- Map every place a few keys control large value: sequencer keys, admin keys, security councils, bridge signers.
-- Drake: security councils and bridge operators "have a similar duty of care" to custodians. Per-signature key rotation as a stopgap.
-- Blobs use KZG, which is exposed. EIP-8479 is the replacement. Until then, calldata is the fallback at higher cost.
-- zk-rollups and privacy apps on BN254: treat the curve as broken. Review your defence in depth now. Move to hash-based SNARKs "in due course" and "do not rush" (Drake).
-- Coordinate standards with the chains you bridge to.
+## L2s
+
+*Full detail: [L2s and bridges](l2s-bridges.md).*
+
+- **Each L2 picked differently.** Base and Polygon: NIST schemes. Starknet: Falcon. Arbitrum: SPHINCS family. Optimism: undecided, with a 2036 date written before December. L1: leanSPHINCS. Whether one account works the same on L1 and L2 is open.
+- No L2 has said it will adopt frames.
+- **Signature size.** One third-party test: a batch holds about 155 transfers instead of 6,600. Zk rollups can fold signatures into their proof. Optimistic rollups have no accepted answer.
+- **EIP-8151** makes `ecRecover` depend on account state. A fault proof replayed on L1 can disagree with L2.
+- **Proofs.** Most zk rollups wrap in BN254. ZKsync is adding a hash-based second proof; Base runs a TEE next to its ZK prover.
+- **Keys.** Sequencer, batcher, admin and security-council keys need a plan. Several teams name them; none gives a date.
+- **Blobs** use KZG, which a quantum computer breaks. The replacement (EIP-8479) is an unmerged proposal. Fallback is calldata, at higher cost.
+
+## Bridges and light clients
+
+*Full detail: [L2s and bridges](l2s-bridges.md).*
+
+- **The switch fork removes sync committees** (EIP-8530 draft). Light clients built on them stop at that fork.
+- The EIP points to optional execution proofs (EIP-8025). An objection on the forum says that covers execution, not consensus. No answer yet.
+- Signer-quorum bridges: Chainlink says hybrid signatures in 2027. LayerZero covers only its own chain. Wormhole, Axelar and Hyperlane have no public plan (tracker).
+- Drake: security councils and bridge operators "have a similar duty of care" to custodians.
 
 ## Core devs and client teams
 
-**Now: this is the only priority.**
+*Full detail: [forks](forks.md), [calls](calls.md).*
 
-- EF: PQ is "the first priority for everyone at the EF." Drake: "exclusive focus on PQAI is now IMO warranted."
-- Anything not on the critical path is being cut: FOCIL, Quick Slots.
-- Implement against EthLib and the spec tests.
-- Bring real bandwidth and latency numbers to calls.
-- Hardening against AI bug-finding is part of the job, not an extra.
-- Two consensus designs run in parallel (PQ Gasper, PQ decoupled) plus pq-orbit.
-- Long-term: move SSZ merkleization from SHA-256 to Keccak-256.
+- EF: PQ is "the first priority for everyone at the EF."
+- Hegotá is PQ only. FOCIL and Quick Slots are out.
+- Dec 11: hegota-devnet-0. Dec 17: final scope at ACDE #251.
+- Open in Hegotá: whether EIP-8151 ships, EIP-7851 ratification, the `0xA7` opcode clash, timing (EF wants Q1 2027; core devs say March to June).
+- Open for Izar: pq-gasper or pq-orbit. Headliner decided in January.
+- Proposals to cap or disable attester slashing during the transition.
+- Hardening against AI bug-finding is part of the job.
 
-## Other chains, for comparison (Dec 3)
+## Other chains
 
-*Full detail: [other chains](other-chains.md).*
-
-| Chain | Plan |
-|---|---|
-| Solana | PQ on mainnet by end of Q1 2027, PQ consensus by end of 2027 |
-| Starknet | Proposed its own quantum-resistant settlement "vault", Q1 2027, pending vote |
-| Avalanche | Says no consensus redesign needed |
-| BNB Chain | BEP-713, four phases, no mainnet date |
-| Zcash | Hash-based signature proposal, possibly before year-end |
-| Polygon | PQ verification on devnet, roadmap early 2027 |
-| Bitcoin | Proposal to allow hash-based (SHRINCS) signatures. ~5% of supply is dormant and exposed. |
+See [other chains](other-chains.md). Short version: Ethereum and Bitcoin chose hash-based signatures only; most others chose lattice schemes, and several already have opt-in PQ accounts live.

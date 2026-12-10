@@ -245,7 +245,7 @@ One gap: a public key is visible in the mempool between broadcast and inclusion.
 | 8148 | Custom sweep threshold for `0x02` validators. Not PQ, but makes converting to `0x02` easier. Read in part. | Considered (ACDC #193) |
 | 7819 | SETDELEGATE (`0xf6`): a contract creates delegation accounts, for cheap clones. **Not** a way to retire an EOA key; do not confuse with EIP-7851. Read. | Draft |
 | 8310 | Keystore format for stateful keys (XMSS). Read. | Draft. Referenced by EF guidance |
-| 8479 | PQ data availability (hash-based blob commitments) | Draft. I\*. |
+| 8479 | PQ data availability (hash-based blob commitments) | Open pull request (EIPs #12604), not merged. Listed for I\* in [forks](forks.md). |
 | 8292 | PQ attestation aggregator | Not in any fork |
 | 8425 | Quantum Freeze (emergency) | Merged |
 | 8397 | AUTHENTICATOR scheme | Merged |
