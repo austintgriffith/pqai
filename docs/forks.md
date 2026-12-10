@@ -23,7 +23,8 @@ Scaling, already in motion. No PQ content.
 - Headliners: ePBS (EIP-7732) and block-level access lists (EIP-7928).
 - Running on Sepolia at a 200M gas limit since Oct 6, 2026.
 - Hoodi testnet fork: Dec 15, 2026. An earlier October Hoodi date was pulled.
-- Mainnet: Jan 26, 2027 if Hoodi goes well ([Terence, Dec 5](https://x.com/terencechain/status/2129121182033314258)).
+- Mainnet: Jan 26, 2027 (epoch 505600) if Hoodi goes well (ACDE #250). Lido says that date is "very challenging" for its own upgrade and asked for Feb 2.
+- Glamsterdam's gas change (EIP-8037) breaks about 10–15K contracts with hardcoded gas. Core devs chose to ship it unchanged. It has to ship first: dropping it would delay PQ accounts by about 4 months. See [calls](calls.md).
 - Ethlabs' position: ship it as planned. Its scaling is the capacity "pqai-ready" runs on.
 
 ## Hegotá — post-quantum execution
@@ -52,7 +53,9 @@ Status letters below are from [Forkcast](https://forkcast.org/pqai/) (Dec 9): SF
 
 **What it does not give you:** post-quantum consensus or post-quantum blobs. If curves broke between Hegotá and I\*, rollups could fall back to calldata at higher cost.
 
-**Devnets:** Daisugi (PQ user transactions, EIP-8288 on Frames), hegota-devnet-0 (first joint devnet, target Dec 11).
+**Consensus side of Hegotá** (ACDT #106): key pre-registration (8483), no new 0x00 withdrawal credentials, and removing eth1 data (8015). Small on purpose.
+
+**Devnets:** hegota-devnet-0 (first joint devnet, target Dec 11). Daisugi (PQ user transactions with aggregation) is being shut down. bogota-devnet-3 was skipped.
 
 **Timing:** EF favors Q1 2027 mainnet. Ethlabs says March/April at the latest. At ACDT #106 the range debated was end of Q1 to May or June, with no agreement.
 
@@ -85,6 +88,15 @@ Replacing BLS is the hard part. BLS squeezes thousands of votes into 96 bytes. H
 - The no-aggregation path is "the DEFCON 1 scenario." About 500 signatures fit in a block, so about 16,000 validators can vote on finality. There are over 730,000 today. "Above all, this would be strictly temporary."
 - He wants a real threat model for consensus. A few broken validator keys do little damage, unlike broken account keys. Forged mass slashing could be averted by turning slashing down for a while. Right now "there is just a sense of maximum doom."
 - "I worry about moving fast and breaking things." "I worry about moving too slowly and getting broken."
+
+**What the calls add** (details in [calls](calls.md)):
+
+- "FastPath" and pq-orbit are the same family of idea. FastPath was first shown at PQ-CL #8 on Dec 8 as "top ~16,000 validators by stake attest." pq-orbit (Dec 10) is the written-up version, with rotating seats for small validators.
+- The choice between PQ Gasper and decoupled consensus was due end of January. FastPath may force a decision on Dec 15 or a special call on Dec 22.
+- Potuz doubts more than ~5,000 attesters works without deep networking changes, because healing a fork needs several attestations per validator in one block.
+- Validators that don't register a PQ key are exited at the PQ fork, with a ~72 day withdrawal delay.
+- Fight in progress: should only 0x02 (compounding) validators be allowed to register? It pushes consolidation. It also risks losing Rocket Pool and Lido CSM home operators, who run 0x01 validators.
+- Proposals to disable or cap attester slashing during the transition, so forged signatures can't mass-slash.
 
 **Other signals (Dec 9–10):**
 

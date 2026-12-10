@@ -10,6 +10,7 @@ Newest first. Add a line whenever something changes.
 | Jan 26, 2027 | Glamsterdam mainnet, penciled in |
 | Q1 2027 | Hegotá mainnet (EF preference). pq-orbit targets PQ consensus this quarter too. |
 | H1 2027 | I\* target. EF's overall PQ target. Vitalik wants a small I\* (aggregation + leanPCS) by June. |
+| Dec 22, 2026 | Possible special ACDC to pick the consensus path |
 | ~Dec 19, 2026 | Core devs pick the fork path for PQ accounts (Q1, Q2 or Q3) |
 | Dec 17, 2026 | ACDE #251 — final Hegotá scope |
 | Dec 15, 2026 | Glamsterdam on Hoodi testnet |
@@ -31,7 +32,8 @@ Newest first. Add a line whenever something changes.
 | Dec 6 | Justin Drake and the EF: BN254 can no longer be trusted. Tornado Cash users told to withdraw. |
 | Dec 6 | Ethlabs: "Ethereum Accounts Can Be PQAI Today" (bunker mode) |
 | Dec 5 | Anthropic + OpenAI joint statement on cryptographic weaknesses. No methods published. |
-| Dec 3 | ACDE #250 — FOCIL's champions withdraw it. All six EL clients back removal. |
+| Dec 3 | ACDE #250 — FOCIL's champions withdraw it. All six EL clients back removal. Glamsterdam mainnet penciled for Jan 26. |
+| Dec 4 | PQ-CL #7 — single-layer leanXMSS adopted |
 | Dec 3 | Justin Drake: "cryptographic war mode". Claims an improved classical attack on elliptic curve discrete log. Custodians should migrate in 8–12 weeks. |
 | Dec 3 | Vitalik: the transition is mostly a wallet job |
 | Dec 3 | Cloudflare CEO: "This is no longer a drill." BTC under $51k. |
@@ -47,7 +49,8 @@ Newest first. Add a line whenever something changes.
 | Date | What |
 |---|---|
 | Nov 27 | Strawmap revision adds leanSPHINCS frame to Hegotá |
-| Nov 26 | ACDC #192 — FOCIL decision put off two weeks |
+| Nov 30 | ACDT #105 — PROOF frame picked to carry the PQ signature |
+| Nov 26 | ACDC #192 — FOCIL decision put off two weeks. Glamsterdam ships unchanged. Hoodi date locked. |
 | Nov 25 | PQTS #19 — leanSPHINCS goes into the next EL devnet without aggregation |
 | Nov 24 | EF "PQAI #1": Keccak-256 as the one hash |
 | Nov 23 | EF "PQAI #0": a target |

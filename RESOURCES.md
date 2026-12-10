@@ -20,6 +20,21 @@ Sites built to follow the transition. Start here.
 | [defillama.com/quantum-readiness](https://defillama.com/quantum-readiness) | DefiLlama | Chain-by-chain comparison | Blocked my fetch (403). Not read. |
 | [LambdaClass blog series](https://blog.lambdaclass.com/making-ethereum-ready-for-pqai-day/) | LambdaClass (client team) | Clearest engineering write-up. Four parts. "Protocol readiness vs participant readiness." | Nov 2026, so pre-dates the December rush |
 
+### Core dev calls
+
+Summary of the last month: [docs/calls.md](docs/calls.md).
+
+| Link | Good for |
+|---|---|
+| [forkcast.org/calls](https://forkcast.org/calls/) | Every call, with summary, decisions, transcript and chat |
+| `forkcast.org/api/calls.json` | Machine-readable list of calls |
+| `forkcast.org/artifacts/{type}/{date}_{number}/tldr.json` | One call's summary. Also `key_decisions.json`, `transcript_corrected.vtt`, `chat.txt` |
+| `forkcast.org/api/upgrades.json` · `forkcast.org/api/eips/{n}.json` | Fork status and one EIP's stage |
+| [forkcast pqai.ts](https://raw.githubusercontent.com/ethereum/forkcast/main/src/data/pqai.ts) | The curated PQ plan behind forkcast.org/pqai |
+| [ethereum/pm issues](https://github.com/ethereum/pm/issues) | Agendas for upcoming calls. Comments show what people want decided. |
+| [ethereum/pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis) | Which mainnet contracts break under EIP-8151 |
+| EthR&D Discord: pq-el, pq-cl, pq-networking, pq-general | Where the async decisions happen. Not read. |
+
 ### Devnets and scheme pages
 
 | Site | Good for |

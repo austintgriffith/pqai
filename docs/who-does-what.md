@@ -64,6 +64,9 @@ Note the split in tone. The EF site says plan around H1 2027. Drake says big cus
 - Hegotá (if EIP-8483 gets in): register a leanXMSS key next to your BLS key, via your execution withdrawal address.
 - I\*: switch to signing with it. **Validators with no registered PQ key get exited at the fork.**
 - Keys are stateful: "one key must never sign from two machines."
+- You register with your **withdrawal address**, not your validator key (PQ-CL #1).
+- Registration may be limited to 0x02 (compounding) validators. If so, a 0x01 validator has to convert first and a 0x00 validator has to set a withdrawal address first. This is being fought over. See [calls](calls.md).
+- Miss registration and you are exited at the fork. Funds come back after about 72 days.
 - If pq-orbit ships: small validators attest rarely, with rewards and penalties scaled up. More variance, same expected return.
 - Bandwidth and hardware needs go up. Numbers not final.
 
@@ -82,6 +85,8 @@ Note the split in tone. The EF site says plan around H1 2027. Drake says big cus
 
 - Find every place you verify a signature: `ecrecover`, permits, custom verifiers.
 - "Don't assume an account is controlled by a single ECDSA key." `tx.origin` and EOA assumptions get weaker again.
+- **Check for hardcoded gas on `ecrecover` calls and for non-upgradeable multisigs.** About 1,000 multisigs could lock funds if a signer migrates (PQ-EL #1). Analysis: [ethereum/pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis).
+- **Glamsterdam comes first and also breaks things.** EIP-8037 breaks contracts with hardcoded gas amounts. Fix by mid-January.
 - A contract that still accepts a migrated account's old ECDSA signature is a hole. EIP-8151 covers `ecRecover` if it ships. Custom verifiers are on you.
 - Support contract-signature checks (ERC-1271 style) wherever you take signatures.
 - Admin keys and upgrade multisigs rank high in the EF's priority list. Plan their rotation.

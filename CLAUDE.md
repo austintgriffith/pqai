@@ -9,6 +9,7 @@ Austin's public notes on Ethereum's PQAI (post-quantum + post-AI) transition.
 - **Keep `RESOURCES.md` current.** Any time a source turns out to be good, add it with a one-line note on what it's good for.
 - Every claim in `docs/` needs a source link and a date. This topic changes weekly. Say "as of <date>".
 - Mark what is decided vs proposed vs someone's guess. Core dev calls decide; blog posts and tweets propose.
+- Core dev calls: fetch fresh from forkcast (recipe at the bottom of `docs/calls.md`). Only the last few weeks matter. Summaries are AI-written; check the transcript before stating something as fact.
 - When new info contradicts a doc, fix the doc and add a line to `docs/timeline.md`.
 - Plain English, short sentences.
 

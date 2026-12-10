@@ -26,6 +26,10 @@
 18. **Does EIP-8151 break old contracts?** Contracts that forward exactly 3,000 gas to `ecrecover` would fail. A gas fix (PR 12854) is undecided.
 19. **Network cost.** 5.6 KB on every transaction until aggregation ships.
 
+20. **0x02-only registration.** Push consolidation, or keep home stakers?
+21. **How many attesters can the fast path really carry?** 16,000 (Francesco), 8,000 with slack (Ben), maybe 5,000 (Potuz).
+22. **Glamsterdam date.** Jan 26 or Feb 2.
+
 ## The disagreement
 
 "Everyone agrees on the goal. The debate is about order and risk."
@@ -40,6 +44,7 @@
 
 This first pass came from web search and page summaries on Dec 10, 2026. Weak spots:
 
+- **Call summaries.** `docs/calls.md` is built from AI-written summaries. I spot-checked three claims against transcripts. Today's ACDC #193 has no files yet.
 - **EIP texts.** Still only from summaries. The key tweets (Drake, Vitalik, EF, Ethlabs) I have now read in full; they are in `sources/tweets/`. PQAI #2 I have as a close paraphrase.
 - **The AI attack.** Nothing technical is public. Everything about its strength is someone's guess.
 - **Glamsterdam's Jan 26 date.** Only pq.ethereum.org/plan says it. Other sources say no date.
