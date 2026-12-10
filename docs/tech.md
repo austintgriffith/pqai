@@ -51,6 +51,28 @@ From [pqtracker](https://pqtracker.xyz/updates/), checked by hand there:
 
 pq-devnet-2 (Dec 8): 65,536 validators signing leanXMSS on all eight consensus clients, and finalizing.
 
+## Seed phrase to post-quantum key
+
+*Asked by [horsefacts, Dec 10](https://x.com/eth_call/status/2131052730009424089): what are the proposals for turning a seed phrase into an SLH-DSA or ML-DSA key?*
+
+It works, and it is simple. Every one of these schemes makes its whole key from a short secret seed: 32 bytes for ML-DSA, 32 for leanSPHINCS, 32 for leanXMSS, 48 for the smallest SLH-DSA. So: seed phrase → normal BIP-39 seed → a hash-based derivation tree → those bytes → the scheme's key generation.
+
+What you lose is **public derivation**. Today a watch-only wallet can make fresh addresses from an xpub because elliptic-curve keys can be added together. Hash-based and lattice keys can't. Only "hardened" derivation works, which needs the secret. The same limit already applies to ed25519 wallets (SLIP-0010).
+
+The trap: **don't derive the new key from the old secp256k1 private key.** One project did exactly that, so breaking the exposed old key gives you the new one ([qbtc issue](https://github.com/btcq-org/qbtc/issues/231)). Use a separate hash-only tree straight from the seed.
+
+Proposals that exist:
+
+| What | Covers | Status |
+|---|---|---|
+| [ERC-8517](https://eips.ethereum.org/EIPS/eip-8517) | Validator leanXMSS keys. Hardened HMAC-SHA512 tree at `m/5326/3600/<chain_id>/<role>/<account>`. | Merged Nov 27, 2026 |
+| [Project Eleven recipe](https://www.projecteleven.com/blog/generating-post-quantum-keypairs-from-a-single-24word-seed-phrase) | ML-DSA and SLH-DSA from one 24-word phrase, using BIP-32 + BIP-85 | Blog post, not a standard |
+| [Lattice HD Wallets](https://eprint.iacr.org/2026/380) | Research on getting public derivation back with lattices. Needs a different scheme (Raccoon-G), not ML-DSA. | Paper |
+| SLIP-0010 | The existing hardened-only pattern everyone copies | In use for ed25519 |
+| Chain-specific specs (e.g. Animica) | ML-DSA-65 at their own path | One chain each |
+
+**The gap:** there is no standard yet for Ethereum *user accounts*. ERC-8517 is validators only. And Ethereum's account scheme is leanSPHINCS, not SLH-DSA or ML-DSA, so the NIST-scheme recipes don't apply directly. A wallet-side derivation ERC for leanSPHINCS is the missing piece. Without one, a seed phrase restored in a different wallet gives a different key.
+
 ## Frame transactions (EIP-8141)
 
 The execution-layer piece. A new transaction type made of frames:

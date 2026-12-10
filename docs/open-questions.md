@@ -30,6 +30,8 @@
 21. **How many attesters can the fast path really carry?** 16,000 (Francesco), 8,000 with slack (Ben), maybe 5,000 (Potuz).
 22. **Glamsterdam date.** Jan 26 or Feb 2.
 
+23. **No seed-phrase standard for PQ accounts.** Validators have ERC-8517. Wallets have nothing yet. See [tech](tech.md).
+
 ## The disagreement
 
 "Everyone agrees on the goal. The debate is about order and risk."
