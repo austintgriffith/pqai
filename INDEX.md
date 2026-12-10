@@ -29,12 +29,7 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | Custody | Nobody has announced PQ signing on Ethereum. MPC can't easily do hash-based signatures. Circle plans to freeze unmigrated USDC accounts at its switch. | company posts | `docs/custody.md` |
 | L2s | Each picked a different scheme. Sync-committee bridges have no plan. | L2 posts, EIP-8530 | `docs/l2s-bridges.md` |
 | Other chains | Ethereum and Bitcoin hash-only; most others lattice. | pqtracker | `docs/other-chains.md` |
-| Advice to users | Under ~$10M: do nothing. Custodians: move off exposed keys in 8–12 weeks. | Drake Dec 3 | `docs/bn254.md` | Curve status, exposed apps, what replaces it |
-| `docs/wallets.md` | Seed-phrase standards, wallet RPC gaps, hardware and software wallet status |
-| `docs/l2s-bridges.md` | Each L2's plan, rollup size problem, light clients and bridges, blobs |
-| `docs/other-chains.md` | Bitcoin, Solana and the rest; hash vs lattice; NIST and regulators |
-| `docs/custody.md` | Exchanges, custodians, stablecoin issuers: what each has said, and the MPC problem |
-| `docs/who-does-what.md` |
+| Advice to users | Under ~$10M: do nothing. Custodians: move off exposed keys in 8–12 weeks. | Drake Dec 3 | `docs/who-does-what.md` |
 
 ## Next dates
 
@@ -58,6 +53,9 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | `docs/tech.md` | Schemes, EIP table, seed phrase to PQ key, glossary |
 | `docs/implementations.md` | leanSPHINCS repo, Bunker Mode Account, Austin's builds |
 | `docs/bn254.md` | Curve status, exposed apps, what replaces it |
+| `docs/wallets.md` | Seed-phrase standards, wallet RPC gaps, hardware and software wallet status |
+| `docs/l2s-bridges.md` | Each L2's plan, rollup size problem, light clients and bridges, blobs |
+| `docs/other-chains.md` | Bitcoin, Solana and the rest; hash vs lattice; NIST and regulators |
 | `docs/custody.md` | Exchanges, custodians, stablecoin issuers: what each has said, and the MPC problem |
 | `docs/who-does-what.md` | Users, wallets, exchanges, whales, stakers, core devs, app devs |
 | `docs/calls.md` | Core dev calls digest: decided / agreed / open |
