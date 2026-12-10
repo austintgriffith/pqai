@@ -114,6 +114,9 @@ Smaller trackers, not checked closely: [cryptoquantum.info](https://cryptoquantu
 
 ## By audience — added Dec 10, 2026
 
+- [ethereum/pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis) — the census of pre-quantum crypto in mainnet contracts and the EIP-8151 impact study, one file per contract. Has a [per-address lookup](https://ethereum.github.io/pq-chain-analysis/). Read Dec 10.
+
+
 Custody and issuers:
 - [Ethereum Institutional: the post-PQAI shift](https://ethereuminstitutional.org/insights/the-post-pqai-shift) — Dec 8. Checklist and vendor questions for custodians. Independent, not the EF.
 - [Circle PQ whitepaper](https://6778953.fs1.hubspotusercontent-na1.net/hubfs/6778953/PDFs/quantum_paper.pdf) — the only issuer design: dual mode, freeze at the switch, multisig cold storage.

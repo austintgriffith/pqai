@@ -96,6 +96,8 @@ Both 8250 and 8272 matter to privacy apps. Dropping them is a cost to that group
 
 ## The EIP-8151 fight
 
+*The numbers behind both sides: [what the `ecRecover` change breaks](ecrecover-impact.md).*
+
 - **Against shipping it now:** it breaks contracts that can't be upgraded. Hardcoded gas on `ecrecover` calls fails. About 1,000 multisigs could lock funds if a signer migrates. Fault proofs can disagree between L1 and L2. "Too last-minute for March" (CPerezz and Maria, ACDE #250). Findings: [pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis).
 - **For:** without it, a migrated account's old key still works everywhere a contract calls `ecrecover`: 359 of 406 permit tokens ([census](https://ethresear.ch/t/in-place-account-migration-leaves-ecdsa-authority-alive-in-tokens-seaport-and-safe-a-behavioral-census/26358)). Nico and Mislav pushed back on dropping it.
 - **Middle paths on the table:** the vouching fix (merged), a lower gas cost (draft), an opt-in variant (raised at ACDE #250).

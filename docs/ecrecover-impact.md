@@ -1,0 +1,63 @@
+# What the `ecRecover` change breaks
+
+*As of 2026-12-10. From [ethereum/pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis): its [census report](https://github.com/ethereum/pq-chain-analysis/blob/main/REPORT.md) (November, by Kevaundray Wedderburn's fork) and its [EIP-8151 study](https://github.com/ethereum/pq-chain-analysis/tree/main/studies/eip-8151-impact) (CPerezz, still running). The counts below are mine, from the repo's 15,901 finding files on Dec 10. Much of the classification was done by agents; the repo says which cards no person or agent read.*
+
+This is the evidence behind the biggest open fight in [Hegotá scope](hegota-scope.md).
+
+## The change
+
+[EIP-8151](tech.md#retiring-the-old-key): `ecrecover` looks at the code of the address it recovers. If that account has real contract code, it returns nothing. It also costs more: 3,200 gas warm, 6,100 cold, against 3,000 today.
+
+An account with only an EIP-7702 delegation still signs as before. Only real code switches the old key off.
+
+## Two problems that pull in opposite directions
+
+**Without EIP-8151, a migrated account's old key keeps working** anywhere a contract calls `ecrecover`.
+
+| What | Size |
+|---|---|
+| Contracts that accept only `ecrecover` for user signatures | 165 of the 346 biggest apps, $569B a year through them |
+| Tokens with ECDSA-only `permit` | about $34B of supply, $22B of it in code that can't change |
+| Biggest single cases | wstETH $8.4B, USDe $4.8B, DAI $4.4B, Morpho $2.2B, sUSDe $1.2B, GHO $0.7B |
+| Checks account code first, so already safe once you have code | Permit2, USDC |
+
+"Protection depends entirely on EIP-8151" for the tokens that can't change (report, section 6).
+
+**With EIP-8151, some things break.**
+
+| Kind | Findings | What it means |
+|---|---|---|
+| Breaks on activation day | 366 (195 critical, 171 low) | Fails for everyone the day the fork goes live. Mostly a gas amount fixed in the code. Value held by the critical ones is small: a few million dollars in total. |
+| Breaks when someone else migrates | 80 | A signature you already rely on stops counting when its signer takes code. |
+| Check before you migrate | 14,257, all "informational" | Works until a key holder migrates. The holder must act first: rotate the signer, or use a direct call instead of a signature. |
+
+Notable ones:
+
+- **OP Stack fault proofs** (rated high, about $680M): the dispute system answers an L2 `ecrecover` with L1's precompile. Once a signer has real code on L1, it "can rule wrongly".
+- **ERC-4337 bundlers** (rated high): one shared signer taking code can void a whole bundle of pending operations.
+- **Fixed 3,000-gas calls:** the exact pattern is rare. The census found it in only 3 unique codes since block 18M. The wider class (any fixed or capped gas on the way to `ecrecover`) has 226 findings.
+- **BitGo-style multisig wallets that can't change:** about 21,900 of them hold 390,000 ETH behind fixed ECDSA signers. EIP-8151 does not help or hurt them; "owners must move funds".
+
+## What this says about the decision
+
+- The breakage on day one is real but small in money. The repo's own rule is that value never lowers a rating, so "critical" here means "certain to break", not "large".
+- The exposure without the change is large: tens of billions in tokens whose code can't be fixed.
+- The biggest group by far is not breakage at all. It is 14,257 notices that say "do this before you migrate".
+- The fix that went in on Dec 9 (a migrated account can "vouch" for one old-style signature per transaction) is aimed at that group and at `permit` flows.
+- The lower-gas proposal ([EIPs #12854](https://github.com/ethereum/EIPs/pull/12854), draft) is aimed at the day-one group.
+
+## Wider census (not only `ecrecover`)
+
+- In one year, 787,000 addresses made 32.2M transactions that used pre-quantum signature or curve checks inside the EVM. About 5% of all mainnet transactions.
+- `ecrecover` is nearly all of it. 75% of its callers are EIP-7702 accounts, 18% contract wallets, 6% apps.
+- Lattice signatures are almost absent on mainnet: six verifier contracts, about 13 calls.
+- 43 big contracts are both unchangeable and have no other path: $15.6B held, mostly in the `permit` tokens above.
+- Operator and committee keys (market-maker quote signers, CCTP attesters, Wormhole guardians, oracle signers) carry about $544B a year and "are independent of user PQ-ness". 117 contracts can rotate the key but not the scheme.
+
+## Limits
+
+- The EIP-8151 study is marked "running". It can't be reproduced yet; its engine is not published.
+- "Code at a signer is simulated: no account can take real code before the fork."
+- 376 code families without source are not settled. 2,094 of the findings are still "candidate", not confirmed.
+- I did not find the "about 1,000 multisigs" figure quoted at PQ-EL #1 in the repo. It stays sourced to the call.
+- Check one contract: <https://ethereum.github.io/pq-chain-analysis/>.

@@ -50,6 +50,7 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | `docs/what-is-pqai.md` | The term, the goal, the moving deadline |
 | `docs/threat.md` | What is at risk and why now |
 | `docs/forks.md` | Glamsterdam, Hegotá, Izar, J\* |
+| `docs/ecrecover-impact.md` | What EIP-8151 breaks and what stays exposed without it, from the EF's chain analysis |
 | `docs/hegota-scope.md` | Every EIP still on the table for Hegotá and what Dec 17 has to decide. Rewrite after ACDE #251. |
 | `FACTS.md` | The key numbers and dates, one row each. Change here first. |
 | `docs/frames.md` | Frames explained simply. Start here for EIP-8141. |
