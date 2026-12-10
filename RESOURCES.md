@@ -101,7 +101,8 @@ Smaller trackers, not checked closely: [cryptoquantum.info](https://cryptoquantu
 
 - pq.ethereum.org pages: [Plan](https://pq.ethereum.org/plan/) · [For you](https://pq.ethereum.org/for-you/) · [FAQ](https://pq.ethereum.org/faq/) · [Transition](https://pq.ethereum.org/transition/) · [Updates](https://pq.ethereum.org/updates/)
 - [Ethlabs: pqai27](https://ethlabs.org/writings/pqai27.html) — Nov 11, 2026. Where the term comes from.
-- [Ethlabs: pq-orbit](https://ethlabs.org/writings/pq-orbit.html) — Dec 10, 2026. PQ consensus without aggregation.
+- [pq-orbit on Ethereum Magicians](https://ethereum-magicians.org/t/the-fastest-path-to-pqai-consensus-pq-orbit/30718) — Dec 10, 2026. PQ consensus without aggregation. The original post, with replies. [Ethlabs mirror](https://ethlabs.org/writings/pq-orbit.html).
+- [ethereum-magicians.org](https://ethereum-magicians.org/) — where proposals get posted and argued. Add `.json` to a thread URL to read it as data.
 - [Ethlabs: Ethereum Accounts Can Be PQAI Today](https://ethlabs.org/writings/pqai-accounts-today.html) — Dec 6, 2026. Bunker mode.
 - [Vitalik on the wallet-level transition](https://x.com/VitalikButerin/status/2128671226604495203) — Dec 3, 2026. [Full text saved](sources/tweets/2026-12-04-vitalikbuterin-on-the-execution-layer.md).
 - [Vitalik's quantum resistance roadmap](https://x.com/VitalikButerin/status/2027075026378543132) — early 2026. Not read directly.

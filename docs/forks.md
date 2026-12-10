@@ -79,6 +79,13 @@ Replacing BLS is the hard part. BLS squeezes thousands of votes into 96 bytes. H
 - Cost: lower economic security until stake consolidates. Ethlabs expects 60–80% of today's.
 - Small stakers attest rarely, with rewards and penalties scaled up. More variance.
 - It is a stepping stone. Full participation comes back with leanVM.
+- With today's 2,048 ETH cap, a 6,000-seat core can hold at most ~12.6M ETH, about 29% of stake. At 8,192 ETH it could hold ~50M, more than all stake today. That is why the cap goes up.
+- First simulations suggest even 32,000 attesters could work if blocks travel in chunks.
+
+First replies on the [forum thread](https://ethereum-magicians.org/t/the-fastest-path-to-pqai-consensus-pq-orbit/30718) (Dec 10):
+
+- **Anders Elowsson:** an operator who stays outside the core earns the same per ETH while exposing less stake to accidental slashing. So why consolidate? He suggests a consolidation incentive.
+- **Dschawid:** the numbers imply the rotating seats add almost no weight to finality. In the low scenario, finality rests on ~7,000 seats holding ~60% of stake. He also asks how the 8.8M and ~4M revert-cost figures fit together. No answer yet.
 
 **How the consensus-call chair sees it.** Ben Edgington chairs ACDC. His [personal post](https://hackmd.io/@benjaminion/view-from-the-chair-0) (Dec 9) is the most sober read:
 
