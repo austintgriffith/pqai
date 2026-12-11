@@ -28,6 +28,7 @@ Newest first. Add a line whenever something changes.
 | Dec 10 | Added research docs: [custody](custody.md), [wallets](wallets.md), [L2s and bridges](l2s-bridges.md), [BN254 apps](bn254.md), [other chains](other-chains.md). Correction: BN254 is "treat as insecure", not shown broken. Correction: a draft seed-phrase standard for user keys exists (ERC-8499) but has no leanSPHINCS type. |
 | Dec 10 | Read the primary EIP texts. Corrections: frames carry signatures in PROOF frames checked by built-in verifiers; EIP-8141 requires EIP-7851; a PQ send costs about 380K–520K gas because of signature bytes; 0x00 validators' funds lock at the switch fork (EIP-8530 draft). See [tech](tech.md). |
 | Dec 10 | ACDC #193 — FOCIL formally out of Hegotá. EIP-8483 and EIP-8365 scheduled. Glamsterdam stays Jan 26 (Lido's Feb 2 request declined). I\* named Izar. Consensus path not chosen. |
+| Dec 10 | Francesco D'Amato's [Day 6 note](https://x.com/fradamt/status/2131170183687401652) makes the case for pq-orbit: small stakers keep proposing and stay a reserve for a minority fork; EL and CL "maybe even in Q1". Forum replies push back on the censorship-resistance claim and ask about stateful-key safety. |
 | Dec 10 | Ethlabs publishes pq-orbit: PQ consensus by Q1 2027 with no aggregation |
 | Dec 9 | Ben Edgington, "The view from the chair #0": no consensus path chosen yet |
 | Dec 9 | leanSPHINCS parameters chosen (5,646-byte signatures). First audit starts. EIP-8151 gets a permit-compatibility exception. |

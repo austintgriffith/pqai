@@ -70,7 +70,7 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | `RESOURCES.md` | Every good source and what it is good for |
 | `sources/calls/INDEX.md` | All 29 calls since Nov 10 with decisions. Transcripts next to it. |
 | `sources/eips/` | Primary EIP texts, fetched Dec 10 |
-| `sources/tweets/` | 22 full tweets and an index of 83 from the X search |
+| `sources/tweets/` | 24 full tweets and an index of 83 from the X search |
 | `tools/sync_calls.py` | Pulls new call files, rebuilds the call index |
 | `tools/whats_new.py` | One command: what changed since the last look. State in `sources/watch/`. |
 | `private/INDEX.md` | Index of private material. Gitignored. Never copied to public docs. |

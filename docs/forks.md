@@ -77,7 +77,8 @@ Replacing BLS is the hard part. BLS squeezes thousands of votes into 96 bytes. H
 - 8,192 attester seats per epoch. 7/8 go to the top validators by stake ("core", attest every epoch). 1/8 are sampled from everyone else ("orbit").
 - Proposers are still picked from the whole validator set. Entry stays at 32 ETH.
 - MaxEB goes from 2,048 to 8,192 ETH to push consolidation.
-- Cost: lower economic security until stake consolidates. Ethlabs expects 60–80% of today's.
+- Cost: lower economic security until stake consolidates. Ethlabs expects 60–80% of today's (the post's text; its comparison table and the [slides](https://x.com/ethlabs_org/status/2131100134620434789) say 60–90%).
+- Ethlabs' own schedule: a devnet in 1–2 weeks, a testnet in 2 months. It puts leanVM at "ready Mar–Jul 2027, then audits + testnets".
 - Small stakers attest rarely, with rewards and penalties scaled up. More variance.
 - It is a stepping stone. Full participation comes back with leanVM.
 - With today's 2,048 ETH cap, a 6,000-seat core can hold at most ~12.6M ETH, about 29% of stake. At 8,192 ETH it could hold ~50M, more than all stake today. That is why the cap goes up.
@@ -87,6 +88,15 @@ First replies on the [forum thread](https://ethereum-magicians.org/t/the-fastest
 
 - **Anders Elowsson:** an operator who stays outside the core earns the same per ETH while exposing less stake to accidental slashing. So why consolidate? He suggests a consolidation incentive.
 - **Dschawid:** the numbers imply the rotating seats add almost no weight to finality. In the low scenario, finality rests on ~7,000 seats holding ~60% of stake. He also asks how the 8.8M and ~4M revert-cost figures fit together. No answer yet.
+- **Jerome de Tychey:** "censorship resistance stays as high as today" is a stretch. More exact: proposer-level censorship resistance is unchanged; fork-choice resistance is weaker while the core is concentrated. On the Dec 5 validator set, about 70% of blocks would come from outside the core. He built a [simulator on today's validators](https://curve.detychey.tech/pqorbit/).
+- **Pavlo Tvardovskyi:** leanXMSS keys are stateful. What stops a key reusing a leaf after a backup restore, a migration, a failover or two signers running at once? He wants that written into the transition plan.
+
+**Why a fixed core is acceptable, per one of the authors.** Francesco D'Amato's [Day 6 note](https://x.com/fradamt/status/2131170183687401652) (Dec 10) gives the argument. It is his case for the proposal, not a decision:
+
+- Small stakers do two jobs. One is censorship resistance through proposing, and later FOCIL. The other is being a "reserve army in high state of alert": if the largest stakers collude to hard fork, the small ones already run nodes and already stake, so a minority fork has a base.
+- pq-orbit keeps both. Everyone proposes as today, with no core/orbit difference. Orbit validators get about the same incentives, with more variance.
+- The cap is "few thousands" of attesters per epoch. Everyone votes every epoch again "a few months later", once leanVM aggregation is ready.
+- His timing: a fully PQAI Ethereum, execution and consensus, "maybe even in Q1".
 
 **How the consensus-call chair sees it.** Ben Edgington chairs ACDC. His [personal post](https://hackmd.io/@benjaminion/view-from-the-chair-0) (Dec 9) is the most sober read:
 
