@@ -84,7 +84,7 @@ Both 8250 and 8272 matter to privacy apps. Dropping them is a cost to that group
 
 | Question | State on Dec 10 | Source |
 |---|---|---|
-| Which leanSPHINCS | Devnet spec still pins the 7,740-byte set. The 5,646-byte set is "pending EIP-8141 alignment". | devnet spec |
+| Which leanSPHINCS | Settled Dec 11: EIP-8141 follows the lean-sphincs repo, 5,646 bytes. The P-256 verifier was removed. | EIPs #12912, devnet spec |
 | Transaction encoding | Switch frames to SSZ with tree hashes? Open. Besu skeptical; Nethermind and ethrex in favour. Was due as an async decision on Dec 9; not decided. | [EIPs #12845](https://github.com/ethereum/EIPs/pull/12845), PQ-EL #1 |
 | `ecRecover` gas | Lower the new cost so contracts that hardcode gas keep working? Draft, undecided. | [EIPs #12854](https://github.com/ethereum/EIPs/pull/12854) |
 | `ecRecover` vouching | A migrated account can approve one old-style signature per transaction. **Merged Dec 9.** | [EIPs #12862](https://github.com/ethereum/EIPs/pull/12862) |
@@ -135,7 +135,7 @@ Scope and date are one decision. Every EIP kept beyond the core set moves the da
 | Dec 15 | Glamsterdam on Hoodi | A bad fork eats attention and time |
 | Dec 15 | PQAI Community Call | App and wallet objections to 8151 and frames |
 | Dec 17 | **ACDE #251** | Final scope |
-| Dec 22 | ACDC #194 | Consensus follow-ups, cross-layer leftovers |
+| Dec 24 | ACDC #194 | Consensus follow-ups, cross-layer leftovers |
 
 ## After the call: what to check
 

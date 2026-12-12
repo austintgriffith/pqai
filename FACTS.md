@@ -13,31 +13,31 @@ Last checked 2026-12-10.
 | Hegotá final scope | Dec 17, 2026 (ACDE #251) | Scheduled call | ACDE #250 | |
 | Hegotá mainnet | No date. Views run from end of Q1 2027 to June. | Open | ACDE #250, ACDT #106 | |
 | Izar | Consensus fork after Hegotá. Path not chosen (pq-gasper or pq-orbit). | Open | ACDC #193 | |
-| hegota-devnet-0 | Dec 11, 2026 | Target | devnet spec | |
-| EF overall target | H1 2027, review in January | EF statement | pq.ethereum.org | |
+| hegota-devnet-0 | Not launched as of Dec 12. Target was Dec 11. | Slipped | devnet spec | |
+| EF overall target | H1 2027 | EF statement. The "timeline review in January" line was removed from the page on Dec 11. | pq.ethereum.org | `review in January` |
 
 ## leanSPHINCS (user accounts)
 
 | Fact | Value | Status | Source | Old values |
 |---|---|---|---|---|
 | Signature size, current | 5,646 bytes | Set Dec 9, under audit | `ethereum/lean-sphincs`, Forkcast | |
-| Signature size, in EIP-8141 text | 7,740 bytes | Older set, not yet updated | EIP-8141, devnet spec | |
+| Signature size, in EIP-8141 text | 5,646 bytes | Aligned to the repo on Dec 11 (EIPs #12912). Was 7,740. | EIP-8141, devnet spec | `still says 7,740` |
 | Public key, current | 36 bytes | Set Dec 9, under audit | `ethereum/lean-sphincs` | |
-| Public key, in EIP-8141 text | 32 bytes | Older | EIP-8141 | |
+| Public key, in EIP-8141 text | 36 bytes; the account stores its hash, `keccak256(pk)` | Aligned Dec 11 | EIP-8141 | |
 | Solidity verifier, gas to run | at most 82,952 | Repo commit `28e21de`, Dec 10 | `ethereum/lean-sphincs` README | `82,988` |
 | Send from a smart account today | about 0.40M gas | Measured on a Base fork | instant-wallet `docs/PQ.md` | `367,119`, `370K` |
 | Signatures per key | 340,000 (people), 32,610,000 (automated) | Decided at PQTS #18 per Forkcast, under audit | Forkcast, repo README | |
 | Signatures per key, in EIP-8141 text | 2^30 | Older | EIP-8141, EF site | |
 | Security level | 143-bit | | repo README | |
-| Check cost, built in | 13,200 gas | Draft | EIP-8141 | |
+| Check cost, built in | 21,200 gas (830 Keccak permutations) | Draft. Was 13,200 before Dec 11. | EIP-8141 | `13,200` |
 | Verify gas cap for the public mempool | 100,000 | Staying for now | EIP-8141, PQ-EL #1 | |
 
 ## Cost of a send
 
 | Fact | Value | Status | Source | Old values |
 |---|---|---|---|---|
-| PQ send, 7,740-byte signature | about 516,000 gas (Ethlabs measured 518,881) | My arithmetic, draft gas rules | EIP-8141, PQAI-Accounts README | |
-| PQ send, 5,646-byte signature | about 382,000 gas | My arithmetic | EIP-8141 | |
+| PQ send, old 7,740-byte signature | about 516,000 gas (Ethlabs measured 518,881) | No longer the EIP's set | PQAI-Accounts README | `520K` |
+| PQ send, 5,646-byte signature | about 384,000 gas (the 36-byte key now rides in the proof too) | My arithmetic, Dec 12 | EIP-8141 | |
 | ECDSA send as a frame transaction | about 27,000 gas | My arithmetic | EIP-8141 | |
 | PQ send through ERC-4337 today | 339,190 gas (7,740-byte set) | Measured by Ethlabs | PQAI-Accounts README | |
 | Aggregated (EIP-8288) | 33,000 gas per signature plus base costs | Draft, not in Hegotá | EIP-8288 | |

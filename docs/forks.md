@@ -36,7 +36,7 @@ Status letters below are from [Forkcast](https://forkcast.org/pqai/) (Dec 10): S
 **In:**
 
 - **Frame transactions (EIP-8141).** The headliner. Accounts define their own signature check. See [tech](tech.md).
-- **leanSPHINCS in a PROOF frame.** The signature rides in its own frame and is verified outside the EVM. Picked from four designs at ACDT #105. Each transaction carries the full signature: 7,740 bytes in the EIP text, 5,646 in the newer lean-sphincs set ([tech](tech.md)). Opt-in.
+- **leanSPHINCS in a PROOF frame.** The signature rides in its own frame and is verified outside the EVM. Picked from four designs at ACDT #105. Each transaction carries the full 5,646-byte signature and the 36-byte key (the EIP moved to this set on Dec 11; [tech](tech.md)). Opt-in.
 - **A way to retire the old ECDSA key.** Candidate is SETSELFDELEGATE (EIP-7851), picked over SETCODEFROM (EIP-8298) on Dec 8. Plus restricted `ecRecover` (EIP-8151), which is contested.
 - **Validator PQ key registration (EIP-8483).** Validators register a leanXMSS key next to their BLS key. "Registering is additive and activates nothing on its own." Scheduled at ACDC #193 (Dec 10), straight from proposed. Toni Wahrstätter says it "doesn't even need to wait for the fork and will likely happen before."
 - **No new BLS withdrawal credentials (EIP-8365).** Scheduled (ACDC #193). Existing validators untouched. A deposit that would create a new `0x00` validator is skipped and the ETH is lost.
@@ -56,7 +56,7 @@ Status letters below are from [Forkcast](https://forkcast.org/pqai/) (Dec 10): S
 
 **Consensus side of Hegotá** (ACDT #106): key pre-registration (8483), no new 0x00 withdrawal credentials, and removing eth1 data (8015). Small on purpose.
 
-**Devnets:** hegota-devnet-0 (first joint devnet, target Dec 11). Daisugi (PQ user transactions with aggregation): shutting it down was suggested at ACDT #105; the EF site still listed it as live on Dec 10. bogota-devnet-3 was skipped.
+**Devnets:** hegota-devnet-0 (first joint devnet). Target was Dec 11; not launched as of Dec 12. Client images are published; execution clients are still aligning to the test release. Daisugi (PQ user transactions with aggregation): shutting it down was suggested at ACDT #105; the EF site still listed it as live on Dec 10. bogota-devnet-3 was skipped.
 
 **Timing:** EF favors Q1 2027 mainnet. Ethlabs says March/April at the latest. At ACDT #106 the range debated was end of Q1 to May or June, with no agreement.
 
@@ -110,7 +110,7 @@ First replies on the [forum thread](https://ethereum-magicians.org/t/the-fastest
 **What the calls add** (details in [calls](calls.md)):
 
 - "FastPath" and pq-orbit are the same family of idea. FastPath was first shown at PQ-CL #8 on Dec 8 as: take the top 16,000 or so validators by stake. pq-orbit (Dec 10) is the written-up version, with rotating seats for small validators.
-- The choice between PQ Gasper and decoupled consensus was due end of January. At ACDC #193 (Dec 10) no choice was made. The Izar headliner is decided in January, and likely not on Dec 22. Decoupled consensus was called "out of the picture at this point" for the first step (Francesco D'Amato).
+- The choice between PQ Gasper and decoupled consensus was due end of January. At ACDC #193 (Dec 10) no choice was made. The Izar headliner is decided in January, and likely not at the next ACDC (now Dec 24). Decoupled consensus was called "out of the picture at this point" for the first step (Francesco D'Amato).
 - Potuz doubts more than ~5,000 attesters works without deep networking changes, because healing a fork needs several attestations per validator in one block.
 - Validators that don't register a PQ key are exited at the PQ fork, with a withdrawal delay of about 73 days.
 - Fight in progress: should only 0x02 (compounding) validators be allowed to register? It pushes consolidation. It also risks losing Lido CSM home operators, who run 0x01 validators (PQ-CL #8). Rocket Pool "possibly" too, per one chat line at PQ-CL #3.
@@ -159,4 +159,3 @@ This is Ethlabs' "pqai-scaled".
 | Nov 3 | Dec 2028 | Justin Drake, Devcon 8 |
 | Nov 11 | 2027 | Ethlabs, pqai27 |
 | Dec 2–8 | H1 2027, Hegotá Q1 2027 | EF |
-| Jan 2027 | Timeline review | EF |

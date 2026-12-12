@@ -36,7 +36,7 @@ Two voices disagree on urgency. The EF site says plan around H1 2027 ([for-you](
 - You keep your address. One transaction adds a leanSPHINCS key and turns the old key off for good ([tech](tech.md)).
 - It can't be undone. If the new account's code is wrong, the account is stuck.
 - Disabling the old key is opt-in. Nothing forces you at the fork.
-- A send costs more: about 380K–520K gas against 21K today, because the signature is 5.6–7.7 KB ([cost per send](tech.md#cost-per-send)). Aggregation, which fixes this, is not in Hegotá.
+- A send costs more: about 384K gas against 21K today, because the signature is 5.6 KB ([cost per send](tech.md#cost-per-send)). Aggregation, which fixes this, is not in Hegotá.
 - A key signs at most 340,000 times. A person won't reach that.
 - **Your seed phrase may not move between wallets.** There is no agreed way to turn a phrase into a leanSPHINCS key yet ([wallets](wallets.md)).
 - Old `permit` approvals can still work after you migrate, on most tokens. EIP-8151 closes that for `ecRecover`-based checks if it ships.

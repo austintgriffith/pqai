@@ -1,6 +1,6 @@
 # The core dev calls
 
-*As of 2026-12-10. Covers Nov 16 – Dec 10, 2026. Older calls are stale.*
+*As of 2026-12-12. Covers Nov 16 – Dec 11, 2026. Older calls are stale.*
 
 Ethereum decides things on public calls. Every call gets an official transcript, chat log and AI-written summary within hours. This doc is the last month of those calls, boiled down to what matters for PQAI.
 
@@ -58,7 +58,7 @@ Source: [Forkcast](https://forkcast.org/artifacts/acdc/2026-12-10_193/tldr.json)
 - **Out of Hegotá (declined):** FOCIL (EIP-7805), EIP-8334, EIP-8383, EIP-8411.
 - **In Hegotá (scheduled):** EIP-8483 validator PQ key registration (straight from proposed to scheduled), EIP-8365 no new 0x00 validators (deposits after the fork are burned; scheduled "without Barnabas' changes"), EIP-8015. Potuz called 8483 "just a shell" with changes still coming.
 - **The I\* consensus upgrade is named Izar.** The execution half has no name yet.
-- **Next ACDC is Dec 22.** ACDC and ACDE may each decide things for the other layer.
+- **Next ACDC:** said to be Dec 22 on the call; the agenda issue now says Dec 24. ACDC and ACDE may each decide things for the other layer.
 
 **Agreed in principle**
 
@@ -82,6 +82,17 @@ Source: [Forkcast](https://forkcast.org/artifacts/acdc/2026-12-10_193/tldr.json)
 **Not on this call:** EIP-7851 (SETSELFDELEGATE). It is not in the transcript or chat. That is an execution-layer item; watch ACDE #251 on Dec 17.
 
 ## Call by call, newest first
+
+### Dec 11 — PQ-CL #9: the registration contract
+
+From the summary; the quoted lines are checked against the transcript.
+
+- **pq-orbit:** Francesco D'Amato cleaned up the spec and wants reviewers. It sets 6,144 core seats and 2,048 orbit seats, about 8K attesters. No aggregation; signatures are just concatenated.
+- **When to choose:** Justin Traglia: "I would like to make a decision on it on ACDC on December 22nd." Barnabas pushed back; Traglia: "It would be pretty rushed, 11 days." Not settled.
+- **The open fight: how validators consolidate.** Option A: add a target pubkey and a sweep threshold to the EIP-8483 registration contract (Potuz). Option B: put EIP-8148 in Hegotá and keep the contract simple (Lido, Barnabas). Barnabé Monnot writes up both by Monday. **Decision Tuesday Dec 15.**
+- **Potuz:** "the API of the contract should be frozen next week." Pools and key tooling are blocked until it is.
+- **Devnets:** pq-devnet-2 ran gossipsub on 186 nodes; pq-devnet-3 runs WOOF. A new pq-gasper devnet and a pq-orbit devnet are both aimed for next week. leanXMSS: "it was 2.2 kilobytes, and now it's 1.8".
+- **Distributed validators:** Obol says MPC for XMSS now looks workable. Not on the critical path.
 
 ### Dec 8 — PQ-CL #8: FastPath arrives
 
@@ -190,12 +201,12 @@ Not PQ, but it sets the Hegotá clock.
 
 | Date | Call | What |
 |---|---|---|
-| Dec 11 | PQ-CL #9 | FastPath. hegota-devnet-0 launches. leanSPHINCS freeze. |
+| Dec 15 | PQ-CL #10 ([pm #2344](https://github.com/ethereum/pm/issues/2344)) | How validators consolidate: contract fields or EIP-8148. Registration contract API freeze. |
 | Dec 14 | ACDT #107 | Devnet status |
 | Dec 15 | PQAI Community Call: App and Wallet Impact | 14:00 UTC. One-time call, posted Dec 10 ([pm #2343](https://github.com/ethereum/pm/issues/2343)). Overview of the migration EIPs, EIP-8151 breaking changes, frames' ecosystem impact, Q&A. No PQ-EL #2 agenda is posted as of Dec 10. Glamsterdam on Hoodi the same day. |
 | Dec 15 | PQ-EL #2 | Set at PQ-EL #1 for this Tuesday. No agenda posted as of Dec 10. |
 | Dec 17 | ACDE #251 | **Final Hegotá scope** |
-| Dec 22 | ACDC #194 | Slashing cap. The Izar headliner is not expected here; that is January. |
+| Dec 24 | ACDC #194 ([pm #2346](https://github.com/ethereum/pm/issues/2346)) | Slashing cap. The Izar headliner is not expected here; that is January. |
 
 ## How to refresh this
 

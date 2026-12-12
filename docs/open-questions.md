@@ -14,7 +14,7 @@
 8. **Lost PQ keys.** No recovery path yet.
 9. **Dormant coins.** Freeze them or leave them? A governance question. ~0.1% of supply.
 10. **Mempool exposure.** A key is visible between broadcast and inclusion.
-11. **Is H1 2027 real?** The EF itself calls it a target, with a review in January. Three forks in six months would be far faster than Ethereum has ever shipped.
+11. **Is H1 2027 real?** The EF itself calls it a target. Its site dropped the "timeline review in January" line on Dec 11. Three forks in six months would be far faster than Ethereum has ever shipped.
 
 12. **What is the EF's actual target?** pq.ethereum.org says H1 2027. pqtracker reads it as: H1 2027 is Ethlabs' target, the EF's goal is end of 2027, and the January review is of the old Dec 2029 deadline. The fork path for PQ accounts (Q1, Q2 or Q3) is due around Dec 19.
 13. **Bridges and light clients.** Sync-committee light clients stop working under EIP-8530. No plan yet.
@@ -36,7 +36,7 @@
 
 25. **EIP-7851 and EIP-8298 both claim opcode `0xA7`.** Only one can have it.
 26. **EIP-8288 and EIP-8141 are not merged.** 8141 says its proof frames carry the same triple 8288 aggregates and that a later EIP will strip proofs. 8288 still defines its own frame mode 5 and never mentions proof frames. 8288 also leaves the STARK scheme disabled, so privacy apps get nothing from this draft yet.
-27. **Which leanSPHINCS.** EIP-8141 says 7,740 bytes, 32-byte key, 2^30 signatures. The repo says 5,646, 36 and 340,000.
+27. **Which leanSPHINCS.** Answered Dec 11: EIP-8141 now follows the repo (5,646 bytes, 36-byte key, 340,000 signatures). Still under audit.
 28. **Old ECDSA claims after migration.** `HASCLAIM` ignores account code, so contracts testing a secp256k1 claim keep accepting a retired key.
 
 29. **Who defines the leanSPHINCS seed-phrase key type?** ERC-8499 and SLIP-0027 both leave it out and disagree with each other.

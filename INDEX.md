@@ -1,6 +1,6 @@
 # Index
 
-Read this first, every session. It says what is known and where it lives. Last updated 2026-12-10 (late: all saved EIPs read, research docs re-checked against original pages, per-audience doc rewritten).
+Read this first, every session. It says what is known and where it lives. Last updated 2026-12-12 (late: all saved EIPs read, research docs re-checked against original pages, per-audience doc rewritten).
 
 Keep it short. When a fact here changes, change it here and in the doc it points to.
 
@@ -10,7 +10,7 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 2. Check the private index (`private/INDEX.md`) and Austin's recorded calls for new PQ meetings.
 3. Fold anything new into `docs/`, update this file and `FACTS.md`, run `python3 tools/check_docs.py`, commit.
 
-## The state of things (2026-12-10)
+## The state of things (2026-12-12)
 
 | Topic | Now | Source | Detail |
 |---|---|---|---|
@@ -20,8 +20,8 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | Hegotá: out | FOCIL EIP-7805, EIP-8334, EIP-8383, EIP-8411 | ACDC #193 | `docs/calls.md` |
 | Killing the old key | EIP-7851 SETSELFDELEGATE picked over EIP-8298 SETCODEFROM at PQ-EL #1. Not ratified. | PQ-EL #1 | `docs/tech.md` |
 | Izar (was I\*) | Consensus fork. Validators move to leanXMSS. Path not chosen: pq-gasper or pq-orbit. Headliner decided in January. | ACDC #193 | `docs/forks.md` |
-| leanSPHINCS | 5,646-byte signature, 36-byte key in the repo. EIP-8141 still says 7,740 and 32. Under audit. | `ethereum/lean-sphincs`, EIP-8141 | `docs/implementations.md` |
-| Cost per send | About 380K–520K gas for a PQ send in Hegotá. The signature's bytes are the cost, not the check (13,200 gas). | EIP-8141, my arithmetic | `docs/tech.md` |
+| leanSPHINCS | 5,646-byte signature, 36-byte key. EIP-8141 moved to this set on Dec 11. 21,200 gas to check. Under audit. | `ethereum/lean-sphincs`, EIPs #12912 | `docs/implementations.md` |
+| Cost per send | About 384K gas for a PQ send in Hegotá. The signature's bytes are the cost, not the check. Not measured on a devnet yet. | EIP-8141, my arithmetic | `docs/tech.md` |
 | leanXMSS | 1.8 KiB signatures. Without aggregation, 4K–16K attesters. | ACDC #193 | `docs/tech.md` |
 | Accounts today | Two no-fork options: a leanSPHINCS smart account, or the Bunker Mode Account. Neither audited. | public repos | `docs/implementations.md` |
 | Threat | AI labs say models found weaknesses; no method public. EF says treat BN254 as insecure; no break shown. Tornado Cash holds about $399M (Dec 10). | Drake, EF | `docs/threat.md` |
@@ -35,11 +35,11 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 
 | Date | What |
 |---|---|
-| Dec 11 | PQ-CL #9. hegota-devnet-0. leanSPHINCS parameter freeze. |
+| Dec 12 | hegota-devnet-0 not launched yet (target was Dec 11). |
 | Dec 14 | ACDT #107 |
-| Dec 15 | Glamsterdam on Hoodi. [PQAI Community Call: App and Wallet Impact](https://github.com/ethereum/pm/issues/2343), 14:00 UTC, 90 min. Agenda: the migration EIPs, EIP-8151 breaking changes, frames' impact on apps. No PQ-EL #2 agenda is posted. |
+| Dec 15 | Glamsterdam on Hoodi. [PQAI Community Call: App and Wallet Impact](https://github.com/ethereum/pm/issues/2343), 14:00 UTC, 90 min. PQ-CL #10: how validators consolidate, and the registration contract freeze. |
 | Dec 17 | ACDE #251: final Hegotá scope. 19 EIPs still "considered", default is drop. EIP-7851 must be un-declined. EIP-8151 contested. See `docs/hegota-scope.md`. |
-| Dec 22 | ACDC #194, 14:00 UTC |
+| Dec 24 | ACDC #194, 14:00 UTC |
 | Jan 26, 2027 | Glamsterdam mainnet |
 
 ## Where things live
@@ -68,7 +68,7 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | `docs/timeline.md` | Dated log, newest first |
 | `docs/open-questions.md` | What is open, what I have not verified |
 | `RESOURCES.md` | Every good source and what it is good for |
-| `sources/calls/INDEX.md` | All 29 calls since Nov 10 with decisions. Transcripts next to it. |
+| `sources/calls/INDEX.md` | All 30 calls since Nov 10 with decisions. Transcripts next to it. |
 | `sources/eips/` | Primary EIP texts, fetched Dec 10 |
 | `sources/tweets/` | 24 full tweets and an index of 83 from the X search |
 | `tools/sync_calls.py` | Pulls new call files, rebuilds the call index |

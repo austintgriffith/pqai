@@ -34,7 +34,7 @@ The EF FAQ is careful here: post-AI is a "resilience ambition", not a certificat
 
 - Mission: "To carry Ethereum safely into the age of quantum computing and AI."
 - "The Merge changed Ethereum's engine mid-flight. This time, we'll change the locks."
-- Target: H1 2027, per the EF's plan site. Timeline review in January 2027. No fork has a hard date.
+- Target: H1 2027, per the EF's plan site. No fork has a hard date. (The site listed a January 2027 timeline review until Dec 11, then removed it.)
 
 ## Not everyone agrees on the framing
 

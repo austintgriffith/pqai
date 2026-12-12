@@ -6,11 +6,10 @@ Newest first. Add a line whenever something changes.
 
 | Date | What |
 |---|---|
-| Jan 2027 | EF timeline review |
 | Jan 26, 2027 | Glamsterdam mainnet, penciled in |
 | Q1 2027 | Hegotá mainnet (EF preference). pq-orbit targets PQ consensus this quarter too. |
 | H1 2027 | I\* target. EF's overall PQ target. Vitalik wants a small I\* (aggregation + leanPCS) by June. |
-| Dec 22, 2026 | Possible special ACDC to pick the consensus path |
+| Dec 24, 2026 | ACDC #194, 14:00 UTC ([pm #2346](https://github.com/ethereum/pm/issues/2346)) |
 | ~Dec 19, 2026 | Core devs pick the fork path for PQ accounts (Q1, Q2 or Q3) |
 | Dec 17, 2026 | ACDE #251 — final Hegotá scope |
 | Dec 15, 2026 | Glamsterdam on Hoodi testnet. PQAI Community Call for apps and wallets, 14:00 UTC ([pm #2343](https://github.com/ethereum/pm/issues/2343)). |
@@ -20,6 +19,10 @@ Newest first. Add a line whenever something changes.
 
 | Date | What |
 |---|---|
+| Dec 12 | hegota-devnet-0 has not launched (target was Dec 11). ACDC #194 is listed for Dec 24, not Dec 22. A pq-orbit EIP was opened ([EIPs #12904](https://github.com/ethereum/EIPs/pull/12904)), and one for an ML-DSA-44 verifier ([#12902](https://github.com/ethereum/EIPs/pull/12902)). |
+| Dec 11 | **EIP-8141 moved to the lean-sphincs set:** 5,646-byte signature, 36-byte key, 21,200 gas, and the P-256 verifier removed ([EIPs #12912](https://github.com/ethereum/EIPs/pull/12912)). The old 7,740-byte set is gone. A PQ send is now about 384K gas by my arithmetic. |
+| Dec 11 | PQ-CL #9: pq-orbit spec cleaned up (6,144 core + 2,048 orbit seats). How validators consolidate is undecided: new fields in the EIP-8483 contract, or EIP-8148 in Hegotá. Decision Dec 15. |
+| Dec 11 | The EF plan site removed its "timeline review in January 2027" line. It now lists pq-orbit as targeting Q1 2027, "Hegotá or Izar, not chosen yet". |
 | Dec 10 | Checked [forks](forks.md), [calls](calls.md), [threat](threat.md), [what is PQAI](what-is-pqai.md) and the README against sources. Main fixes: EIP-8483 is scheduled, not proposed; leanXMSS is 1,894 bytes; the consensus choice is pq-gasper or pq-orbit, in January; EIP-8433 was not moved to Izar, it was not taken further; the PROOF frame and withdrawal-credential choices are breakout agreements, not ratified; six quotes were summary wording and now use the speaker's words; the $10M line is Drake's, not the EF's. |
 | Dec 10 | Checked [implementations](implementations.md) and [research](research.md) against their sources. Fixed: verifier gas is 82,952 (the repo moved on); the Base gas numbers were replaced upstream by fork measurements (about 1.26M upgrade, 0.40M send); the SLH-DSA verifier post says 812,127 gas; the CPerezz post is not on record as the reason the breakout dropped SETCODEFROM. |
 | Dec 10 | Wrote [Hegotá scope](hegota-scope.md): the state going into ACDE #251. Execution side has 4 scheduled, 19 considered, 3 proposed; EIP-7851 is still formally declined. |

@@ -52,7 +52,7 @@ From [pqtracker](https://pqtracker.xyz/updates/), checked by hand there:
 - On a Ledger Nano S+: modelled at about 50 seconds to make a key and 18–29 to sign ([proof-of-concept repo](https://github.com/nconsigny/lean-sphincs-HW-PoC); ACDT #106 heard the same). See [wallets](wallets.md).
 - A Solidity verifier costs about 400K gas if used before the fork.
 - First audit started Dec 9. The README says don't use in production.
-- EIP-8141 still specifies the older 7,740-byte version. That is where the "7.5 KB, 118x bigger" complaint on X comes from. The chosen set is 5,646 bytes, about 87x.
+- EIP-8141 specified an older 7,740-byte version until Dec 11. That is where the "7.5 KB, 118x bigger" complaint on X comes from. The EIP now uses the 5,646-byte set, about 87x ([EIPs #12912](https://github.com/ethereum/EIPs/pull/12912)).
 - Scheme page: [sphincs.art](http://sphincs.art). Proof: [formal/README](https://github.com/ethereum/lean-sphincs/blob/main/formal/README.md).
 
 pq-devnet-2 (Dec 8): 65,536 validators signing leanXMSS on all eight consensus clients, and finalizing.
@@ -97,7 +97,7 @@ A new transaction type (`0x06`). It has no signature field. It is a list of up t
 Things I had wrong or missing before reading it:
 
 - **Signatures live in proof frames, not in the account's code.** The account's VERIFY code never sees the signature. It asks `HASCLAIM(verifier, key, message)` and gets yes or no. This is what lets a later fork remove the signature from the transaction and replace it with one proof per block.
-- **Three built-in verifiers:** secp256k1 (3,000 gas), P-256 (6,900), leanSPHINCS (13,200). They are not precompiles. Only a proof frame can use them; a contract can't call them. Addresses `0x81a1`–`0x81a3` are devnet placeholders.
+- **Two built-in verifiers** since Dec 11: secp256k1 (3,000 gas) and leanSPHINCS (21,200). The P-256 one (6,900) was removed. They are not precompiles. Only a proof frame can use them; a contract can't call them. Addresses `0x81a1`–`0x81a3` are devnet placeholders.
 - **Any contract can be a verifier too**, if it is pure: no storage reads, no calls except to precompiles. So other schemes (Falcon, a STARK) work without a fork, at full EVM cost.
 - **A plain EOA works as is.** An account with no code gets "default code": it approves if the transaction proves a secp256k1 signature from that address.
 - **One-transaction migration is in the spec** (Example 1c). Frame 0 proves the old ECDSA key. Frame 1 proves the new leanSPHINCS key. Then a "set-delegate" call turns ECDSA off and points the account at wallet code, and the next frame stores the new key. The last two are an atomic batch: if setup fails, ECDSA stays on.
@@ -114,7 +114,7 @@ What Frames does and does not do:
 - An account can keep its address, history and tokens when it moves to PQ.
 - By itself it is not post-quantum. The tracking site says: "EIP-8141 is necessary but not sufficient."
 
-**leanSPHINCS in the EIP text:** 7,740-byte signature, 32-byte public key (16-byte seed + 16-byte root), 13,200 gas (515 Keccak permutations), at most 2^30 signatures per key, pinned to a commit of the leanVM repo. The [lean-sphincs repo](https://github.com/ethereum/lean-sphincs) has a newer set: 5,646 bytes, 36-byte key, 340,000 signatures. The EIP has not been updated to it.
+**leanSPHINCS in the EIP text (since Dec 11, [EIPs #12912](https://github.com/ethereum/EIPs/pull/12912)):** 5,646-byte signature and a 36-byte public key (18-byte seed + 18-byte root), both carried in the proof. The account stores `keccak256(pk)`. 21,200 gas (830 Keccak permutations). 340,000 signatures per key, or 32,610,000 for the automated profile. It follows [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs). Before Dec 11 the text said 7,740 bytes, a 32-byte key and 2^30 signatures.
 
 **Vitalik's take (Dec 3):** the protocol side is simple and well understood. Most of the work is in wallets. The hard part is one standard leanSPHINCS smart-contract wallet, formally verified, with normal everyday features. ([Crypto Briefing](https://cryptobriefing.com/ethereum-pqai-eip-8141-leansphincs-wallet/))
 
@@ -149,19 +149,19 @@ Adding a PQ key is half the job. The old ECDSA key still works until you kill it
 
 ## Cost per send
 
-*My arithmetic from the EIP-8141 gas rules, 2026-12-10. Draft numbers; they will move.*
+*My arithmetic from the EIP-8141 gas rules, 2026-12-12. Draft numbers; they will move. Nothing measured on a devnet yet.*
 
 A frame transaction pays the larger of (a) normal gas or (b) a floor of 12,000 + 64 gas per byte. For a multi-kilobyte signature the floor always wins, so **the cost is the signature's size, not the checking.**
 
 | Send ETH from... | Signature | Gas, about | At 1 gwei |
 |---|---|---|---|
 | EOA, frame transaction, ECDSA | 65 bytes | 27,000 | 0.00003 ETH |
-| PQ account, leanSPHINCS as in EIP-8141 | 7,740 bytes | 516,000 | 0.0005 ETH |
-| PQ account, leanSPHINCS as in the repo | 5,646 bytes | 382,000 | 0.0004 ETH |
+| PQ account, leanSPHINCS (EIP-8141 since Dec 11) | 5,646 bytes plus the 36-byte key | 384,000 | 0.0004 ETH |
+| PQ account, the old set (EIP-8141 before Dec 11) | 7,740 bytes | 516,000 | 0.0005 ETH |
 | PQ account, after aggregation (EIP-8288) | not in the block | roughly 50,000 | 0.00005 ETH |
 
-- Cross-check: the [Ethlabs PQAI-Accounts README](https://github.com/ethlabs-org/PQAI-Accounts) gives 518,881 gas for the same transfer.
-- Checking a leanSPHINCS signature natively is 13,200 gas. That is 3% of the bill.
+- Cross-check for the old set: the [Ethlabs PQAI-Accounts README](https://github.com/ethlabs-org/PQAI-Accounts) gives 518,881 gas for the same transfer.
+- Checking a leanSPHINCS signature natively is 21,200 gas (830 Keccak permutations). The byte floor is larger, so the floor is what you pay.
 - EIP-8288 charges 3,000 gas per signature plus 30,000 for its share of the block proof: 33,000 per signature. See [Aggregation](#aggregation-eip-8288) below.
 - Before the fork, in a smart account: the Solidity verifier is ≤82,952 gas to run plus a 390,040-gas data floor after Glamsterdam (lean-sphincs README). Measured on a Base fork: about 0.40M gas a send ([implementations](implementations.md)).
 - A block is also limited by bytes. 5.6 KB per transaction is the network cost until aggregation ships.

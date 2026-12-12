@@ -3,6 +3,34 @@
 Built by `tools/sync_calls.py` from forkcast.org. Do not edit by hand.
 Summaries are AI-written by Forkcast. Check the transcript before stating something as fact.
 
+## 2026-12-11 — PQ-CL Breakout #9 - December 11, 2026
+
+Folder: `sources/calls/pqcl/2026-12-11_009/` — transcript: yes, summary: yes
+
+Decisions:
+- [01:40:03] Decide on Tuesday, December 15 between (A) mass consolidation via new PQ registration contract fields and (B) EIP-8148 custom sweep in Heze with a simple contract
+
+Highlights:
+- [00:05:22] pq-devnet-2 ran gossip-sub on 186 nodes; the same setup is now running Woof (devnet 3), with Woof + announce-and-pull (wap) next; the three runs will determine the networking stack
+- [00:09:11] Slow nodes struggling on gossip-sub and Woof; Kamil proposes announcing to only ~4-6 peers per 50ms round instead of every peer; needs client implementation
+- [00:56:37] Next PQ Gasper devnet (Heze-based, XMSS sig down from 2.2 KB to 1.8 KB) and a PQ Orbit devnet both aimed for next week; Justin suggested pq-devnet-5/6, Barnabas will pick the names
+- [00:16:00] Francesco cleaned up the PQ Orbit spec and wants more reviewers; Justin would like to decide at the December 22nd ACDC (implying a devnet before then), Barnabas called that too rushed
+- [00:23:36] Justin's main concern is mass consolidations at the fork: incentivizing them, how many are enough for I-star, edge cases like exiting early around the exit churn
+- [00:58:58] PQ Orbit devnet to keep 65k validators with a mix of 32 ETH and 2048 ETH balances; Potuz prefers orbit genesis to avoid the fork-consolidation complexity
+- [01:01:58] Spec sets CORE_SIZE=6144, ORBIT_SIZE=2048 (8k active); no aggregation — signatures concatenated; Potuz wants at least 3-4 attestations per block for liveness
+- [00:24:28] Two options debated: (A) add target pubkey + sweep threshold fields to the EIP-8483 registration contract now (Potuz, consensus-specs PR 5987); (B) add EIP-8148 custom sweep to Heze and keep the contract simple
+- [00:34:22] Potuz: contract API must be frozen next week — downstream pools and key-generation tooling are blocked; CL semantics also need freezing
+- [01:10:31] Ignacio proposed adding the fields to EIP-8483 and removing the leaf-0 constraint; Dima and Barnabas then argued for EIP-8148 in Heze instead, so it stayed open
+- [00:13:27] Obol (Oisin): MPC protocols for XMSS now look viable (Stanford/Dan Boneh and Project 11 papers); trust-minimized middleware approach similar to BLS DVT feasible; FYI only, not on critical path
+
+Action items:
+- Kamil to share the Woof announcement-restriction commit in the PQCL Discord; client teams (even just Lighthouse to start) to roll it out on the running pq-devnet-3 (Kamil Salakhiev / CL client teams)
+- Barnabé to write up the two options (contract fields + mass consolidation at the fork vs. EIP-8148 in Heze + simple contract) by Monday; decision on Tuesday (Barnabé Monnot (write-up), Dima Gusakov / Lido (EIP-8148 option))
+
+Targets:
+- PQ registration contract API frozen — decision Tuesday, December 15
+- Next PQ Gasper devnet and a PQ Orbit devnet both up sometime next week
+
 ## 2026-12-10 — ACDC #193 - December 10, 2026
 
 Folder: `sources/calls/acdc/2026-12-10_193/` — transcript: yes, summary: yes

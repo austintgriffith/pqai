@@ -5,29 +5,29 @@
 :::
 
 :::info
-:checkered_flag: **Scope.** Combines the rescoped **Heze** CL fork (EIP-8483, EIP-8015, EIP-8365; FOCIL removed from Heze specs) with the PQ-only **Bogota** EL subset: EIP-8141 Frame Transactions with unaggregated `leanSPHINCS` (`PROOF` frames, empty `nonce_keys` reserved in payload, `PROOF_COMMIT_FLAG` removed), **EIP-7851 (`SETSELFDELEGATE`)** for ECDSA-disabled EOA delegation (replacing EIP-8298), EIP-8151 (`ecRecover` restriction), and the EL system contracts and execution requests for EIP-8483. Non-PQ EL companion EIPs from `bogota-devnet-2` are excluded.
+:checkered_flag: **Scope.** Combines the rescoped **Heze** CL fork (EIP-8483, EIP-8015, EIP-8365; FOCIL removed from Heze specs) with the PQ-only **Bogota** EL subset: EIP-8141 Frame Transactions with unaggregated `leanSPHINCS` (`PROOF` frames, empty `nonce_keys` reserved in payload, `PROOF_COMMIT_FLAG` removed, set-delegate operation in the default code), **EIP-7851 (`SETSELFDELEGATE`)** for ECDSA-disabled EOA delegation (replacing EIP-8298), EIP-8151 (`ecRecover` restriction), and the EL system contracts and execution requests for EIP-8483. Non-PQ EL companion EIPs from `bogota-devnet-2` are excluded.
 :::
 
 :::warning
-:boom: **Blocking dependencies:** **EIP-8483** is aligned across both layers on 144-bit single-tree `leanXMSS` from [leanVM `bindings-v0.23.0-beta.3`](https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.23.0-beta.3) (36B pk / 1,894B sig) with validator `pq_data` `Bytes72` and builder `pq_data` `Bytes36`: `consensus-specs` [`v1.7.0-beta.6`](https://github.com/ethereum/consensus-specs/tree/v1.7.0-beta.6) ([PR-5980](https://github.com/ethereum/consensus-specs/pull/5980) merged), the EIP ([PR-12896](https://github.com/ethereum/EIPs/pull/12896) merged 2026-12-10, `03b1c726`), [sys-asm#60](https://github.com/ethereum/sys-asm/pull/60) (`fa4dbd6`) and [EELS#4084](https://github.com/ethereum/execution-specs/pull/4084) (`4463bdd`), the last three with byte-identical contract bytecode. **Still open:** `sys-asm#60` and `EELS#4084` are not merged. `leanSPHINCS` 5,646B in `beta.3` is pending EIP-8141 alignment, alongside the pending async EL decision on [PR-12845](https://github.com/ethereum/EIPs/pull/12845) (SSZ).
+:boom: **Blocking dependencies:** **EIP-8483** is aligned across both layers on 144-bit single-tree `leanXMSS` from [leanVM `bindings-v0.23.0-beta.3`](https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.23.0-beta.3) (36B pk / 1,894B sig) with validator `pq_data` `Bytes72` and builder `pq_data` `Bytes36`: `consensus-specs` [`v1.7.0-beta.6`](https://github.com/ethereum/consensus-specs/releases/tag/v1.7.0-beta.6) ([PR-5980](https://github.com/ethereum/consensus-specs/pull/5980) merged), the EIP ([PR-12896](https://github.com/ethereum/EIPs/pull/12896) merged 2026-12-10, `03b1c726`), [EELS#4084](https://github.com/ethereum/execution-specs/pull/4084) (merged, `7feee2ce`), and [sys-asm#60](https://github.com/ethereum/sys-asm/pull/60) (`fa4dbd6`, open), the last three with byte-identical contract bytecode. **EIP-8141** is frozen at `2a8d5a46` ([PR-12912](https://github.com/ethereum/EIPs/pull/12912) merged 2026-12-11: `leanSPHINCS` per `ethereum/lean-sphincs@e03316d` 5,646B / 36B pk / 21,200 gas, and `P256_VERIFIER` `0x81a2` removed; covered by [`tests-hegota-devnet@v0.1.0`](https://github.com/ethereum/execution-specs/releases/tag/tests-hegota-devnet%40v0.1.0)). **Still open:** `sys-asm#60` (unmerged; `EELS#4161`, `EELS#4167`, and `EELS#4175` merged).
 :::
 
 ## EIP List for hegota-devnet-0
 
 | EIP | Title | Layer | Status |
 |-|-|:-:|:-:|
-| [EIP-8483](https://eips.ethereum.org/EIPS/eip-8483) [`spec@03b1c726`](https://github.com/ethereum/EIPs/blob/03b1c726/EIPS/eip-8483.md) | Post-Quantum Material Registration (validator `0x02` compounding-credential and builder `leanXMSS` pre-registration via EL system contracts and execution requests; 36B `leanXMSS` pk, 1,894B proof of possession, validator `pq_data` 72B in a 2,014B request, builder `pq_data` 36B in a 1,978B request, predeploy addresses `TBD`) | CL + EL | :new: |
+| [EIP-8483](https://eips.ethereum.org/EIPS/eip-8483) [`spec@03b1c726`](https://github.com/ethereum/EIPs/blob/03b1c726/EIPS/eip-8483.md) | Post-Quantum Material Registration (validator `0x02` compounding-credential and builder `leanXMSS` pre-registration via EL system contracts and execution requests; 36B `leanXMSS` pk, 1,894B proof of possession, validator `pq_data` 72B in a 2,014B request, builder `pq_data` 36B in a 1,978B request; provisional predeploys `0x0000A087e18201ADFAb5f03b33Cb571F7E158344` validator / `0x00001d225e8c1148b8f9C412a514727f9808ee20` builder, see [EIP-8483 system contracts](#EIP-8483-system-contracts)) | CL + EL | :new: |
 | [EIP-8015](https://eips.ethereum.org/EIPS/eip-8015) [`spec@0ebff04b`](https://github.com/ethereum/EIPs/blob/0ebff04bf89b696d51ebf2ff9d029940ef3ed693/EIPS/eip-8015.md) | Remove `deposit` and `eth1data` fields | CL | :new: |
 | [EIP-8365](https://eips.ethereum.org/EIPS/eip-8365) [`spec@718595d7`](https://github.com/ethereum/EIPs/blob/718595d75a86eafcf6f005c2b79e23ef941381e5/EIPS/eip-8365.md) | Disallow new `0x00` validators | CL | :new: |
-| [EIP-8141](https://eips.ethereum.org/EIPS/eip-8141) [`spec@d44d2fd4`](https://github.com/ethereum/EIPs/blob/d44d2fd4d748a6b5620529e377349d865e9fc7f0/EIPS/eip-8141.md) | Frame Transaction: unaggregated `leanSPHINCS` (`7740`-byte sigs in `d44d2fd4`; pending 144-bit parameter update to [`bindings-v0.23.0-beta.3`](https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.23.0-beta.3) `5646`-byte sigs) via `PROOF` frames (`mode=3`, `0x81a1` to `0x81a3`, `HASCLAIM` `0xb4`, `MAX_VERIFY_GAS` stays `100_000`, `PROOF_COMMIT_FLAG` removed, empty `nonce_keys` reserved in payload; [PR-12714](https://github.com/ethereum/EIPs/pull/12714), [PR-12848](https://github.com/ethereum/EIPs/pull/12848), [PR-12852](https://github.com/ethereum/EIPs/pull/12852) merged) | EL | :up: |
-| [EIP-7851](https://eips.ethereum.org/EIPS/eip-7851) [`spec@2531ce09`](https://github.com/ethereum/EIPs/blob/2531ce094ea203db1999382143aa12b081b524e1/EIPS/eip-7851.md) | Code-Controlled EOA Delegation (`SETSELFDELEGATE`, provisional `0xA7`, `9,500` gas): ECDSA-disabled delegation prefix `0xef0101`, deferred update, halt non-delegated accounts, mempool rules ([PR-12810](https://github.com/ethereum/EIPs/pull/12810) merged; replaces EIP-8298) | EL | :new: |
+| [EIP-8141](https://eips.ethereum.org/EIPS/eip-8141) [`spec@2a8d5a46`](https://github.com/ethereum/EIPs/blob/2a8d5a46622e01fe04eb602965c33fdd1cc6d57f/EIPS/eip-8141.md) | Frame Transaction: unaggregated `leanSPHINCS` per [`ethereum/lean-sphincs@e03316d`](https://github.com/ethereum/lean-sphincs/blob/e03316dff00781c6e11a9ddaba15d3f6b63a87d5/formal/Scheme/Spec.lean) / [`bindings-v0.23.0-beta.3`](https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.23.0-beta.3) (36B pk, claim key `keccak256(pk)`, 5,646B sig over `msg \|\| 0x00000000`, 21,200 gas) via `PROOF` frames (`mode=3`, protocol verifiers `0x81a1` secp256k1 and `0x81a3` leanSPHINCS only; `0x81a2` `P256_VERIFIER` removed, `HASCLAIM` `0xb4`, `MAX_VERIFY_GAS` stays `100_000`, `PROOF_COMMIT_FLAG` removed, empty `nonce_keys` reserved in payload), set-delegate operation in the default code for accounts without code, all frame bytes and blob hashes priced at the floor ([PR-12714](https://github.com/ethereum/EIPs/pull/12714), [PR-12848](https://github.com/ethereum/EIPs/pull/12848), [PR-12852](https://github.com/ethereum/EIPs/pull/12852), [PR-12853](https://github.com/ethereum/EIPs/pull/12853), [PR-12912](https://github.com/ethereum/EIPs/pull/12912) merged) | EL | :up: |
+| [EIP-7851](https://eips.ethereum.org/EIPS/eip-7851) [`spec@3e077bf4`](https://github.com/ethereum/EIPs/blob/3e077bf4a72708a04cf0afeb98eabf66eeabe190/EIPS/eip-7851.md) | Code-Controlled EOA Delegation (`SETSELFDELEGATE`, provisional `0xA7`, `100` gas plus `9,000` when the indicator changes): ECDSA-disabled delegation prefix `0xef0101`, deferred write when the top-level frame ends, ends its call frame like `RETURN`, halts for non-delegated accounts and the zero delegate, no delegate checks, mempool rules ([PR-12810](https://github.com/ethereum/EIPs/pull/12810), [PR-12853](https://github.com/ethereum/EIPs/pull/12853) merged; replaces EIP-8298) | EL | :new: |
 | [EIP-8151](https://eips.ethereum.org/EIPS/eip-8151) [`spec@78597b80`](https://github.com/ethereum/EIPs/blob/78597b809ff30dec636687e60885710b3d227972/EIPS/eip-8151.md) | Account Code Restricted `ecRecover`: pure-context `STATICCALL` halt ([EELS#4140](https://github.com/ethereum/execution-specs/pull/4140) merged) + transient-storage vouching ([PR-12862](https://github.com/ethereum/EIPs/pull/12862) merged); impact analysis in [pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis/tree/main/findings) | EL | :up: |
 
 **Key:**
 - :new: New to the joint Hegotá devnet series
 - :up: Updated relative to prior standalone Bogota devnets
 
-Pins point to `ethereum/EIPs` HEAD on 2026-12-08 (EIP-8483 re-pinned on 2026-12-10 after `PR-12888` and `PR-12896`) and will be re-pinned once consensus and execution test releases are cut.
+Pins match [`consensus-specs v1.7.0-beta.6`](https://github.com/ethereum/consensus-specs/releases/tag/v1.7.0-beta.6) and [`tests-hegota-devnet@v0.1.0`](https://github.com/ethereum/execution-specs/releases/tag/tests-hegota-devnet%40v0.1.0) (EIP-8141 re-pinned on 2026-12-11 after `PR-12912`, `2a8d5a46`).
 
 **Out of scope for `hegota-devnet-0`:**
 - **CL:** EIP-7805 (FOCIL; removed from Heze specs in [consensus-specs#5927](https://github.com/ethereum/consensus-specs/pull/5927), formal Hegotá removal scheduled for ACDC 2026-12-10), EIP-8198 (Quick Slots; DFI), EIP-8148 (custom sweep threshold), EIP-8334, EIP-8411. Additional CL candidates going to ACDC 2026-12-10: consolidation churn increase (Glamsterdam unchanged), disallowing new `0x01` deposits, credential-change contract, and slashing soft-fork / cap proposals.
@@ -36,16 +36,15 @@ Pins point to `ethereum/EIPs` HEAD on 2026-12-08 (EIP-8483 re-pinned on 2026-12-
 ## Specs & Test Releases
 
 **Consensus Layer**
-- [x] `consensus-specs` [`v1.7.0-beta.6`](https://github.com/ethereum/consensus-specs/tree/v1.7.0-beta.6) tagged 2026-12-10 at [`dbc6c68e`](https://github.com/ethereum/consensus-specs/tree/dbc6c68e3607c217009fcec8ef56db3461978ff7/specs/heze) (Heze: EIP-8015, EIP-8365 and EIP-8483 with validator `pq_data` `Bytes72` / builder `Bytes36` on the 36B `leanXMSS` key); release notes and test vectors are still publishing :hourglass:
+- [x] `consensus-specs` [`v1.7.0-beta.6`](https://github.com/ethereum/consensus-specs/releases/tag/v1.7.0-beta.6) published 2026-12-10 at [`dbc6c68e`](https://github.com/ethereum/consensus-specs/tree/dbc6c68e3607c217009fcec8ef56db3461978ff7/specs/heze) (Heze: EIP-8015, EIP-8365, and EIP-8483 with validator `pq_data` `Bytes72` / builder `Bytes36` on the 36B `leanXMSS` key)
 
 **Execution Layer**
-- [ ] EELS test release for `hegota-devnet-0` (EIP-8141 `PROOF` frames + `EELS#4141` + [`eips/bogota/eip-7851`](https://github.com/ethereum/execution-specs/tree/eips/bogota/eip-7851) + EIP-8151 + EIP-8483 system contracts and requests) :hourglass:
-- [ ] Hive test suite for `hegota-devnet-0` :hourglass:
+- [x] [`tests-hegota-devnet@v0.1.0`](https://github.com/ethereum/execution-specs/releases/tag/tests-hegota-devnet%40v0.1.0) published 2026-12-11 at [`58942c65`](https://github.com/ethereum/execution-specs/tree/devnets/hegota/0) (supersedes `v0.0.0`; implements `EIPs#12912` `lean-sphincs` 5,646B + `0x81a2` removal, `EELS#4167` frame-byte floor, EIP-7851, EIP-8151, and EIP-8483 `sys-asm#60` `fa4dbd6`)
+- [ ] Hive test suite for `hegota-devnet-0` ([hive-tests#159](https://github.com/ethpandaops/hive-tests/pull/159) merged; pending `v0.1.0` run) :hourglass:
 
 **Early Client Images & Readiness**
-- **Lodestar (CL):** `ethpandaops/lodestar:hegota-devnet-0` available for early testing.
-- **Prysm (CL):** Heze EIP-8483 implementation ready in review ([prysm#18028](https://github.com/OffchainLabs/prysm/pull/18028)).
-- **Nimbus (CL):** Targeting Friday 2026-12-11 directly on trunk.
+- **Published EL images (`ethpandaops/<client>:hegota-devnet-0`):** `geth`, `besu`, `nethermind`, `reth`, `erigon`, `ethrex`, `nimbus-eth1`.
+- **Published CL images (`ethpandaops/<client>:hegota-devnet-0`):** `lodestar`, `nimbus-eth2`, `ethlambda`, `teku`, `prysm-beacon-chain`/`prysm-validator` (plus `silver` ready on `gattaca-com/silver@hegota-devnet-0`, image builder wiring pending).
 - Scheduled image builds enabled for all EL and CL `hegota-devnet-0` branches ([eth-client-docker-image-builder#475](https://github.com/ethpandaops/eth-client-docker-image-builder/pull/475), merged).
 
 ## Spec PRs & Dependencies
@@ -59,50 +58,83 @@ Pins point to `ethereum/EIPs` HEAD on 2026-12-08 (EIP-8483 re-pinned on 2026-12-
 **Execution Specs & System Contracts**
 - [EELS#4125 - Move EIP-8141 `PROOF` frame mode to 3](https://github.com/ethereum/execution-specs/pull/4125) Merged :heavy_check_mark: (`46827ec9`)
 - [EELS#4141 - EIP-8141: implement `EIPs#12848` and `EIPs#12852`](https://github.com/ethereum/execution-specs/pull/4141) Merged :heavy_check_mark: (`bd53f1b3`, 2026-12-08)
-- [`eips/bogota/eip-7851`](https://github.com/ethereum/execution-specs/tree/eips/bogota/eip-7851) (`eec70724`, 2026-12-08): EIP-7851 `SETSELFDELEGATE` spec, framework (`0xA7` provisional, `9,500` gas), and tests ready
+- [`eips/bogota/eip-7851`](https://github.com/ethereum/execution-specs/tree/eips/bogota/eip-7851) (`272840d7`, 2026-12-10): EIP-7851 `SETSELFDELEGATE` spec, framework (`0xA7` provisional), and tests, with the coverage from [EELS#4149](https://github.com/ethereum/execution-specs/pull/4149) merged
+- [EELS#4161 - EIP-7851 per EIPs PR-12853](https://github.com/ethereum/execution-specs/pull/4161) Merged :heavy_check_mark: (`SETSELFDELEGATE` indicator, access and write gas, EIP-8141 default-code set-delegate operation, tests rewritten)
+- [EELS#4167 - EIP-8141: price every encoded frame byte at the floor](https://github.com/ethereum/execution-specs/pull/4167) Merged :heavy_check_mark: (implements `4ac9c0fd`)
+- [EELS#4175 - EIP-8141: leanSPHINCS per lean-sphincs and remove P-256 verifier](https://github.com/ethereum/execution-specs/pull/4175) Merged :heavy_check_mark: (implements `EIPs#12912`, `2a8d5a46`)
 - [PR-12888 - Update EIP-8483: update to 144-bit single-tree leanXMSS and clarify system call order](https://github.com/ethereum/EIPs/pull/12888) Merged :heavy_check_mark:
 - [PR-12896 - Update EIP-8483: increase validator pq_data to 72 bytes](https://github.com/ethereum/EIPs/pull/12896) Merged :heavy_check_mark:
-- [EELS#4084 - Add EIP-8483 post-quantum material registration](https://github.com/ethereum/execution-specs/pull/4084) Open :exclamation: (`4463bdd`, 36B `leanXMSS`, validator `pq_data` 72B; bytecode identical to the EIP and `sys-asm#60`, provisional predeploys `0x0000A087E18201ADFAB5F03B33CB571F7E158344` validator / `0x00001d225e8c1148b8f9C412a514727f9808ee20` builder)
+- [EELS#4084 - Add EIP-8483 post-quantum material registration](https://github.com/ethereum/execution-specs/pull/4084) Merged :heavy_check_mark: (`7feee2ce`, 36B `leanXMSS`, validator `pq_data` 72B; bytecode identical to the EIP and `sys-asm#60`, provisional predeploys `0x0000A087e18201ADFAb5f03b33Cb571F7E158344` validator / `0x00001d225e8c1148b8f9C412a514727f9808ee20` builder, see [EIP-8483 system contracts](#EIP-8483-system-contracts))
 - [sys-asm#60 - Add EIP-8483 PQ registration contracts](https://github.com/ethereum/sys-asm/pull/60) Open :exclamation: (`fa4dbd6`, 36B `leanXMSS`, validator `pq_data` 72B, built against `bindings-v0.23.0-beta.3`)
 - [EELS#4140 - Halt a pure-context `STATICCALL` to `ECRECOVER`](https://github.com/ethereum/execution-specs/pull/4140) Merged :heavy_check_mark: (`fbc5b8c9`, 2026-12-08, on `eips/bogota/eip-8151`)
 
+**Tooling**
+- [go-eth2-client#83 - feat: update heze and pq types to consensus-specs v1.7.0-beta.6](https://github.com/ethpandaops/go-eth2-client/pull/83) Merged :heavy_check_mark: (released as [`v0.1.14`](https://github.com/ethpandaops/go-eth2-client/releases/tag/v0.1.14))
+- [eth-beacon-genesis#123 - chore: bump go-eth2-client to v0.1.14](https://github.com/ethpandaops/eth-beacon-genesis/pull/123) Merged :heavy_check_mark: (released as [`v0.0.10`](https://github.com/ethpandaops/eth-beacon-genesis/releases/tag/v0.0.10))
+- [ethereum-genesis-generator#352 - feat: align Heze/Bogota genesis with hegota-devnet-0 and rescoped EIP-8483](https://github.com/ethpandaops/ethereum-genesis-generator/pull/352) Merged :heavy_check_mark: (released as [`v6.2.13`](https://github.com/ethpandaops/ethereum-genesis-generator/releases/tag/v6.2.13))
+- [ethereum-package#1562 - feat: deploy EIP-8483 predeploys on Heze and align checks for hegota-devnet-0](https://github.com/ethpandaops/ethereum-package/pull/1562) Merged :heavy_check_mark:
+- [spamoor#331 - feat: add selfdelegate scenario for EIP-7851 and EIP-8151](https://github.com/ethpandaops/spamoor/pull/331) Merged :heavy_check_mark:
+- [dora#966 - feat: support hegota-devnet-0 (rescoped Heze CL + EIP-8141 d44d2fd4)](https://github.com/ethpandaops/dora/pull/966) Merged :heavy_check_mark:
+- [spamoor#332 - txtypes, frametx, frametx-lean, frametx-fuzz: align EIP-8141 & leanSPHINCS to hegota-devnet-0](https://github.com/ethpandaops/spamoor/pull/332) Merged :heavy_check_mark:
+- [spamoor#335 - frametx-lean: port migrate account mode to EIP-7851 and drop EIP-8298 adopt](https://github.com/ethpandaops/spamoor/pull/335) Merged :heavy_check_mark:
+- [ethereum-genesis-generator#358 - chore: use vanity addresses for the EIP-8483 PQ registration contracts](https://github.com/ethpandaops/ethereum-genesis-generator/pull/358) Open :exclamation: (moves the predeploys to `0x0000ec2ea08D4914025D922623cf84cb70008483` validator / `0x0000eBafD56733A5b2788C2d394e92E9A00b8483` builder; needs a generator release and an `ethereum-package` bump)
+- [dora#968 - chore: use the vanity EIP-8483 PQ registration contract addresses](https://github.com/ethpandaops/dora/pull/968) Open :exclamation:
+- [eth2-val-tools#2 - feat: leanVM 0.23 keys over leaf ranges and EIP-8483 registration requests](https://github.com/ethpandaops/eth2-val-tools/pull/2) Open :exclamation: (72B validator `pq_data`, 2,014B / 1,978B calldata)
+- [checkpointz#265 - feat: add Heze fork support](https://github.com/ethpandaops/checkpointz/pull/265) Open :exclamation:
+- No PR yet: `go-eth2-client` `v0.1.14` bump for `assertoor` (`v0.1.13`), `tracoor`, `buildoor` (`v0.1.12`), `forky` and `xatu` (`v0.1.11`)
+
 **Async Decisions for `hegota-devnet-0`**
 - [PR-12862 - Update EIP-8151: let a rejected account vouch for single signatures](https://github.com/ethereum/EIPs/pull/12862) Merged :heavy_check_mark: (`78597b80`, 2026-12-09)
-- [PR-12845 - Update EIP-8141: Use SSZ with Keccak-256 tree hashes](https://github.com/ethereum/EIPs/pull/12845) Open / [EELS#4145](https://github.com/ethereum/execution-specs/pull/4145) Draft :exclamation: (**not yet decided** whether `hegota-devnet-0` includes SSZ; must use standard SHA-256 SSZ if adopted)
+- [PR-12853 - Update EIP-8141, EIP-7851: add a set-delegate operation to the default code](https://github.com/ethereum/EIPs/pull/12853) Merged :heavy_check_mark: (`3e077bf4`, 2026-12-10)
 
 **Excluded from `hegota-devnet-0` (revisit for `hegota-devnet-1`)**
 - [PR-12858 - Update EIP-7851: ban `DELEGATECALL`/`CALLCODE` to `SETSELFDELEGATE`](https://github.com/ethereum/EIPs/pull/12858) Declined for `devnet-0`
+- [PR-12845 - Update EIP-8141: Use SSZ with Keccak-256 tree hashes](https://github.com/ethereum/EIPs/pull/12845) Open / [EELS#4145](https://github.com/ethereum/execution-specs/pull/4145) Draft (must use standard SHA-256 SSZ if adopted). Declined for `devnet-0` due to tight deadline.
 
 **Other Open EIP PRs (not yet decided)**
 - [PR-12854 - Update EIP-8151: lower gas to fix possible hardcoded gas](https://github.com/ethereum/EIPs/pull/12854) Draft (gas repricing handled async; `devnet-0` follows current EIP-8151 gas unless changed)
-- [PR-12853 - Update EIP-8141, EIP-7851: add a set-delegate operation to the default code](https://github.com/ethereum/EIPs/pull/12853) Draft
-- [PR-12860 - Update EIP-8151: apply the account code check in `HASCLAIM`](https://github.com/ethereum/EIPs/pull/12860) Draft
+- [PR-12860 - Update EIP-8151: apply the account code check in `HASCLAIM`](https://github.com/ethereum/EIPs/pull/12860) Closed (not merged)
+- [PR-12880 - Update EIP-7851: refuse precompile and same-transaction delegates in `SETSELFDELEGATE`](https://github.com/ethereum/EIPs/pull/12880) Open
+
+## EIP-8483 system contracts
+
+Genesis predeploys as written by [`ethereum-genesis-generator` `v6.2.13`](https://github.com/ethpandaops/ethereum-genesis-generator/releases/tag/v6.2.13) ([`system-contracts.yaml`](https://github.com/ethpandaops/ethereum-genesis-generator/blob/v6.2.13/apps/el-gen/system-contracts.yaml)), deployed whenever Heze (EL `bogota`) is scheduled. The runtime bytecode is byte-identical to the EIP at `03b1c726`, `sys-asm#60` (`fa4dbd6`) and `EELS#4084`. The addresses are provisional: the EIP still lists both as `TBD` until the `CREATE2` salts are chosen.
+
+| Contract | Address | Calldata | Code size | Code hash (`keccak256`) |
+|----------|---------|----------|-----------|-------------------------|
+| Validator PQ registration | `0x0000A087e18201ADFAb5f03b33Cb571F7E158344` | 2,014 B | 1,297 B | `0x9c834d0c1bdf2e65eb4070ab448457de21f80f3bdffc227a2ffce1b13b012c22` |
+| Builder PQ registration | `0x00001d225e8c1148b8f9C412a514727f9808ee20` | 1,978 B | 1,275 B | `0xcd3c2a3262cd9c9353a5f0728a5102efdc93db933745d3a66c9e74654703d09d` |
+
+Both accounts start with balance `0`, nonce `1` and storage slot `0` (excess) set to `2**256-2` (`EXCESS_PRE_FORK`), so registrations are accepted at the fixed pre-fork fee from genesis. `DEPLOY_EIP8483_CONTRACTS=false` leaves them out. `ethereum-package` `main` uses this generator version since [PR-1562](https://github.com/ethpandaops/ethereum-package/pull/1562).
 
 ## Testing Focus
 
 - **EIP-8483 (CL + EL end-to-end):** Validator and builder PQ material registration via the EL system contracts (`sys-asm#60`), execution-layer request extraction and CL state processing, `leanXMSS` proof-of-possession verification, per-block request limits, and registration cleanup on exit or consolidation.
 - **EIP-8015 & EIP-8365 (CL):** Block processing without legacy `deposit` and `eth1data` fields (deposits via EIP-6110 only); rejection of new `0x00` validator deposits whilst existing `0x00` validators continue operating.
-- **EIP-8141 `PROOF` frames + `leanSPHINCS` (`d44d2fd4`, EL):** Unaggregated `leanSPHINCS` verification in Type `0x06` frame transactions (`mode=3`, claim-only protocol verifiers `0x81a1` to `0x81a3`, `HASCLAIM` `0xb4`, `PROOF_COMMIT_FLAG` removed, empty `nonce_keys` `[]` reserved in payload) without non-PQ companion EIPs (`7906`, `8250`, `8272`).
-- **EIP-7851 + EIP-8151 (EL):** Full EOA-to-PQ migration from EIP-7702 (`0xef0100`) to ECDSA-disabled delegation (`0xef0101 || delegate_address`) via deferred `SETSELFDELEGATE` (`0xA7` provisional), permanent ECDSA retirement with code-controlled delegate rotation, and `ecRecover` restriction for accounts with code (including public mempool validation rules).
+- **EIP-8141 `PROOF` frames + `leanSPHINCS` (`2a8d5a46`, EL):** Unaggregated `leanSPHINCS` verification (5,646B sig / 36B pk / 21,200 gas) in Type `0x06` frame transactions (`mode=3`, claim-only protocol verifiers `0x81a1` and `0x81a3`, `0x81a2` removed, `HASCLAIM` `0xb4`, `PROOF_COMMIT_FLAG` removed, empty `nonce_keys` `[]` reserved in payload) without non-PQ companion EIPs (`7906`, `8250`, `8272`).
+- **EIP-7851 + EIP-8151 (EL):** Full EOA-to-PQ migration from EIP-7702 (`0xef0100`) to ECDSA-disabled delegation (`0xef0101 || delegate_address`) via deferred `SETSELFDELEGATE` (`0xA7` provisional) or, for accounts without code, the EIP-8141 default code's set-delegate operation, permanent ECDSA retirement with code-controlled delegate rotation, and `ecRecover` restriction for accounts with code (including public mempool validation rules).
 - **Joint CL + EL fork transition:** Clean Gloas/Amsterdam to Heze/Bogota activation across multi-client pairings.
 
 ## Pre-launch Checklist
 
 - [x] `EIPs#12848`, `EIPs#12852` (`d44d2fd4`), and `EELS#4141` (`bd53f1b3`) merged
 - [x] `consensus-specs` `PR-5927`, `PR-5933`, and `PR-5956` merged
-- [x] `eips/bogota/eip-7851` spec and tests ready (`eec70724`)
+- [x] `EIPs#12853` (`3e077bf4`, EIP-7851 and the EIP-8141 set-delegate operation) merged
+- [x] `eips/bogota/eip-7851` spec and tests updated to `EIPs#12853` (`EELS#4161` merged)
+- [x] EIP-8141 frame-byte floor pricing (`4ac9c0fd`) implemented (`EELS#4167` merged)
+- [x] `EIPs#12912` (`2a8d5a46`, `lean-sphincs` 5,646B + `0x81a2` removal) and `EELS#4175` merged
 - [x] `hegota-devnet-0` added to [eth-client-docker-image-builder](https://github.com/ethpandaops/eth-client-docker-image-builder/pull/475)
 - [x] `EIPs#12862` (`78597b80`, EIP-8151 vouching) merged
 - [x] `EIPs#12888` (`05c188b0`, EIP-8483 on 36B `leanXMSS`) merged
 - [x] `consensus-specs` `PR-5980` merged (Heze `pq_data` on the 36B `leanXMSS` key, `Bytes72` / `Bytes36`)
 - [x] `EIPs#12896` (`03b1c726`, EIP-8483 validator `pq_data` 72B) merged
 - [ ] EIP-7851 opcode number finalized (`0xA7` provisional) and DFI reversal ratified at [ACDE #251](https://github.com/ethereum/pm/issues/2336) (2026-12-17)
-- [ ] Async Discord decision on EIP-8141 SHA-256 SSZ (`PR-12845` / `EELS#4145`) closed
-- [ ] `leanVM` [`bindings-v0.23.0-beta.3`](https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.23.0-beta.3) `leanXMSS` adopted (`sys-asm#60` and `EELS#4084` merged)
-- [x] `consensus-specs` Heze pre-release tagged ([`v1.7.0-beta.6`](https://github.com/ethereum/consensus-specs/tree/v1.7.0-beta.6), 2026-12-10)
-- [ ] `hegota-devnet-0` EELS test release and Hive fixtures published
-- [ ] At least three EL and three CL `hegota-devnet-0` images passing spec tests and local Kurtosis interop (`ethpandaops/lodestar:hegota-devnet-0` available)
-- [ ] Tooling updated (`ethereum-genesis-generator`, `dora`, `spamoor` with `d44d2fd4` encoding, `EIP-7851`, `leanSPHINCS`, and EIP-8483 registration scenarios)
+- [x] Async Discord decision on EIP-8141 SHA-256 SSZ (`PR-12845` / `EELS#4145`) closed (moved to `devnet-1`)
+- [ ] `leanVM` [`bindings-v0.23.0-beta.3`](https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.23.0-beta.3) `leanXMSS` adopted (`EELS#4084` merged; `sys-asm#60` still open)
+- [x] `consensus-specs` Heze pre-release published ([`v1.7.0-beta.6`](https://github.com/ethereum/consensus-specs/releases/tag/v1.7.0-beta.6), 2026-12-10)
+- [x] `hegota-devnet-0` EELS test release published ([`tests-hegota-devnet@v0.1.0`](https://github.com/ethereum/execution-specs/releases/tag/tests-hegota-devnet%40v0.1.0); Hive `v0.1.0` run pending)
+- [ ] At least three EL and three CL `hegota-devnet-0` images passing `v0.1.0` / `v1.7.0-beta.6` and local Kurtosis interop (5 CLs passing: `lodestar`, `nimbus-eth2`, `ethlambda`, `teku`, `silver`; ELs aligning to `v0.1.0`)
+- [x] Core tooling updated (`ethereum-genesis-generator v6.2.13`, `ethereum-package#1562`, `dora#966`, `spamoor v1.2.6`; remaining `go-eth2-client` bumps tracked under Tooling above)
 
 ## Local Testing
 
@@ -123,6 +155,8 @@ participants_matrix:
       el_image: ethpandaops/erigon:hegota-devnet-0
     - el_type: ethrex
       el_image: ethpandaops/ethrex:hegota-devnet-0
+    - el_type: nimbus
+      el_image: ethpandaops/nimbus-eth1:hegota-devnet-0
   cl:
     - cl_type: lighthouse
       cl_image: ethpandaops/lighthouse:hegota-devnet-0
@@ -136,6 +170,8 @@ participants_matrix:
       cl_image: ethpandaops/nimbus-eth2:hegota-devnet-0
     - cl_type: grandine
       cl_image: ethpandaops/grandine:hegota-devnet-0
+    - cl_type: ethlambda
+      cl_image: ethpandaops/ethlambda:hegota-devnet-0
 
 network_params:
   gloas_fork_epoch: 0

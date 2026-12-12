@@ -29,7 +29,9 @@ The signature scheme for user accounts. README says: "Under audit. Do not use in
 | Verify on chain, calldata | 390,040 gas floor after Glamsterdam |
 | Construction | FORS k=16 a=10, hypertree 18+5+5, WOTS+C v=36 w=16 T=340 |
 
-**Two parameter sets exist.** EIP-8141 still says 7,740-byte signatures and a 32-byte key, at 13,200 gas when the protocol checks it natively. The repo says 5,646 and 36. Which one ships is open. See [tech.md](tech.md).
+**One parameter set now.** On Dec 11 EIP-8141 was changed to follow this repo: 5,646-byte signature, 36-byte key, 21,200 gas when the protocol checks it natively. The old 7,740-byte set is gone. See [tech.md](tech.md).
+
+**Signing limits count requests.** The README now says the 340,000 limit counts every signing request, "including repeated requests and requests that return no signature", and that the reference signer and verifier "do not enforce the limits". A wallet has to count.
 
 The calldata is the real cost before Hegotá: about 390K gas per signature, against about 83K to run the check.
 
