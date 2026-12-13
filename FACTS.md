@@ -2,7 +2,7 @@
 
 The key numbers and dates, one row each. **Change a number here first, then in the docs.** `python3 tools/check_docs.py` reads the "Old values" column and flags any doc still using one.
 
-Last checked 2026-12-10.
+Last checked 2026-12-13.
 
 ## Forks and dates
 
@@ -51,6 +51,8 @@ Last checked 2026-12-10.
 | leanXMSS public key | 36 bytes | Current spec | EIP-8483 | |
 | leanXMSS key lifetime | 2^32 slots, single tree | Decided for devnets | PQ-CL #7 | |
 | Who can register | `0x02` validators only | Draft text, questioned on calls | EIP-8483 | |
+| Registration fee | Fixed 0.0005 ETH per request, before and after the fork | Draft text, provisional | EIP-8483 (Dec 13) | `then a moving fee` |
+| Registration proof | leanXMSS signature at any leaf | Draft text | EIPs #12923 (Dec 13) | `first one-time slot` |
 | Unregistered at the switch | Exited. Withdrawal delay 16,384 epochs, about 73 days. | Breakout design | PQ-CL #2 | `72 day` |
 | `0x00` validators left | about 9,200 (Aug 2026), roughly 300,000 ETH | | EIP-8365, EIP-8433 | |
 | Attesters without aggregation | 4,000 to 16,000 | Estimate | ACDC #193 | |

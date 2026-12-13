@@ -45,6 +45,11 @@
 32. **How do MPC custodians sign hash-based signatures?** Interim answer: multisig contracts or HSMs.
 33. **What happens to the BN254 precompiles?** No proposal.
 
+Asked ahead of the Dec 15 community call ([pm #2343](https://github.com/ethereum/pm/issues/2343), read Dec 13). No answers yet:
+
+- **Stealth addresses.** A user holds many one-time accounts, most never used. Must the wallet sweep each one before ECDSA is switched off, or will one frame transaction be able to migrate many accounts?
+- **Permits signed before migrating.** A relayer submits an ERC-2612 or ERC-3009 signature after the signer has migrated. Under EIP-8151 it checks out off-chain and fails on-chain. Signing again with the old key does not help. Relayers should simulate the exact call first.
+
 ## The disagreement
 
 "Everyone agrees on the goal. The debate is about order and risk."

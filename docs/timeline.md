@@ -19,6 +19,9 @@ Newest first. Add a line whenever something changes.
 
 | Date | What |
 |---|---|
+| Dec 13 | EIP-8483 changed: the registration fee is a fixed 0.0005 ETH for good (no moving fee), and the proof can use any leaf of the key ([EIPs #12923](https://github.com/ethereum/EIPs/pull/12923)). Toni Wahrstätter added as author. hegota-devnet-0 still not launched; its spec page has not changed since Dec 12. |
+| Dec 12 | E-SHRINCS posted ([magicians](https://ethereum-magicians.org/t/30740)): PQ accounts without frames, small everyday signatures. A proposal only. |
+| Dec 11 | Joseph Lubin: MetaMask will publish a PQAI roadmap "over the coming months" ([X](https://x.com/ethereumJoseph/status/2131403618687267123)). Consensys published plans for Besu QBFT (Dec 7) and Lineth (Dec 10: BLS12-381 in January, hash-based later). |
 | Dec 12 | hegota-devnet-0 has not launched (target was Dec 11). ACDC #194 is listed for Dec 24, not Dec 22. A pq-orbit EIP was opened ([EIPs #12904](https://github.com/ethereum/EIPs/pull/12904)), and one for an ML-DSA-44 verifier ([#12902](https://github.com/ethereum/EIPs/pull/12902)). |
 | Dec 11 | **EIP-8141 moved to the lean-sphincs set:** 5,646-byte signature, 36-byte key, 21,200 gas, and the P-256 verifier removed ([EIPs #12912](https://github.com/ethereum/EIPs/pull/12912)). The old 7,740-byte set is gone. A PQ send is now about 384K gas by my arithmetic. |
 | Dec 11 | PQ-CL #9: pq-orbit spec cleaned up (6,144 core + 2,048 orbit seats). How validators consolidate is undecided: new fields in the EIP-8483 contract, or EIP-8148 in Hegotá. Decision Dec 15. |

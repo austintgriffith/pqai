@@ -59,7 +59,8 @@ Compare: [Austin's builds](implementations.md) measure about 19 s per leanSPHINC
 
 ## Software wallets
 
-- **MetaMask, Rabby, Phantom, Trust:** "No public plan" per the [Guardian tracker](https://guardian.security/blog/quantum-resistant-crypto-list/) (Dec 6). Rainbow: nothing found.
+- **MetaMask:** will publish a PQAI roadmap "over the coming months". No dates, no scheme named. It wants one cross-chain standard for turning today's seed phrase into a PQ key, and says users "should not have to change how they use MetaMask" ([Joseph Lubin, Dec 11](https://x.com/ethereumJoseph/status/2131403618687267123)). A promise, not a shipped feature.
+- **Rabby, Phantom, Trust:** "No public plan" per the [Guardian tracker](https://guardian.security/blog/quantum-resistant-crypto-list/) (Dec 6). Rainbow: nothing found.
 - **Ambire:** the only wallet with shipped PQ transaction signing, per a [22-wallet survey](https://ethresear.ch/t/state-of-stealth-payment-readiness-across-22-ethereum-wallets/26345) (Dec 5, one author's scoring). It supports the PQ1 hardware wallet, which signs with SPHINCS+ through an ERC-4337 account ([Ambire PR](https://github.com/AmbireTech/extension/pull/36), merged Nov 24).
 - **Safe:** says a Safe can "change how it verifies approvals without moving funds or changing its address" ([X, Dec 7](https://x.com/safe/status/2129947381273612686)). Its backend rejects the signatures today.
 - **Base:** PQ signatures in Q1 2027, "starting with NIST-standardized post-quantum signatures" ([Base](https://www.base.org/blog/post-quantum-roadmap), Dec 4). leanSPHINCS is not a NIST standard.

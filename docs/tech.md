@@ -187,18 +187,18 @@ The transaction stops carrying its signature. It carries a 96-byte note instead:
 
 ## Validators: registering and switching
 
-*Read from [EIP-8483](https://eips.ethereum.org/EIPS/eip-8483) and [EIP-8530](https://eips.ethereum.org/EIPS/eip-8530) on 2026-12-10. Both Drafts.*
+*Read from [EIP-8483](https://eips.ethereum.org/EIPS/eip-8483) and [EIP-8530](https://eips.ethereum.org/EIPS/eip-8530) on 2026-12-10. EIP-8483 re-read on 2026-12-13 after its fee and proof rules changed. Both Drafts.*
 
 **EIP-8483 (in Hegotá): register a PQ key.**
 
 - The validator's **withdrawal address** calls a system contract with 72 bytes: a 36-byte leanXMSS public key and 36 bytes meant for randomness (VRF) data. Builders register 36 bytes.
 - The BLS key is not used. That is the point: once BLS is in doubt, a BLS-signed "here is my new key" proves nothing.
-- Needs a 1,894-byte proof that you hold the key. Fee 0.0005 ETH until the fork (provisional), then a moving fee.
+- Needs a 1,894-byte proof that you hold the key. Fee: a fixed 0.0005 ETH per request, before and after the fork (provisional). The moving fee was removed on Dec 12–13. Gas is about 637,000 per request before the fork and 150,000–246,000 after, so registering early costs about 0.0005 ETH more at 1.1 gwei (the EIP's numbers).
 - **Only `0x02` (compounding) validators can register.** `0x00` and `0x01` must convert first.
 - You can register again to replace it. What counts is what is registered when the switch fork activates.
 - Why `0x02` conversion is slow today: rewards only sweep out above 2,048 ETH. [EIP-8148](https://eips.ethereum.org/EIPS/eip-8148) (Draft, "considered" for Hegotá) lets a `0x02` validator set its own sweep level.
 - The contract can be deployed and used before the fork.
-- Trap: the proof always uses the key's first one-time slot. Signing two different proofs with one key (two validators, testnet and mainnet, or a re-signed replacement) weakens it. One key per validator per network.
+- Trap: the proof can now use any one-time slot (leaf) of the key ([EIPs #12923](https://github.com/ethereum/EIPs/pull/12923), merged Dec 13; it was fixed to the first slot before). A key must never sign two different things at the same leaf. If it does, an attacker can forge a proof and register that key for their own validator. The contract can't stop this. The EIP says tools should track used leaves and refuse to reuse one, including when the validator later signs consensus messages.
 
 **EIP-8530 (Izar candidate): switch from BLS to XMSS.**
 

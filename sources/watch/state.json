@@ -144,14 +144,14 @@
   "Hegota 8483": "Scheduled (acdc/193, 2026-12-10)"
  },
  "forum": {
-  "ethereum-magicians.org": 30740,
-  "ethresear.ch": 26412
+  "ethereum-magicians.org": 30755,
+  "ethresear.ch": 26423
  },
  "heads": {
   "clawdbotatg/wedgie-pq": "e40b3c7ed041d7beec4784c5e323dfb6d5afbb36",
   "clawdbotatg/wedgie-pqsafe": "4b9da4f443680401c4bed4faac6c6619b05b442a",
   "ethereum/lean-sphincs": "a6d1db60a25539857124079b45ddc0c08d9fca65",
-  "ethereum/pq-chain-analysis": "2f7f073b0776797b849ceaa840468a78560a02b8",
+  "ethereum/pq-chain-analysis": "62fa616d37365b0f648c41d8cbfd5220037ec47d",
   "yoavw/bunker_mode_account": "5a74bbea54e0e26a94560944faceb63568421fc3"
  },
  "pm": [
@@ -196,12 +196,13 @@
   2342,
   2343,
   2344,
-  2346
+  2346,
+  2347
  ],
  "prs": {
   "12604": {
    "state": "OPEN draft",
-   "updated": "2026-12-08T21:16:27Z"
+   "updated": "2026-12-13T04:40:23Z"
   },
   "12845": {
    "state": "OPEN",
@@ -209,7 +210,7 @@
   },
   "12853": {
    "state": "MERGED",
-   "updated": "2026-12-10T17:19:43Z"
+   "updated": "2026-12-13T03:03:18Z"
   },
   "12854": {
    "state": "OPEN draft",
@@ -236,8 +237,8 @@
    "updated": "2026-12-11T15:08:31Z"
   }
  },
- "saved": "2026-12-12 23:48 UTC",
- "saved_date": "2026-12-12",
+ "saved": "2026-12-13 19:35 UTC",
+ "saved_date": "2026-12-13",
  "seen_prs": [
   12890,
   12891,
@@ -269,6 +270,9 @@
   12918,
   12919,
   12920,
-  12921
+  12921,
+  12922,
+  12923,
+  12924
  ]
 }
