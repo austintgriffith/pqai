@@ -2,7 +2,7 @@
 
 Code you can read today. As of 2026-12-10; the leanSPHINCS numbers as of 2026-12-14. Everything here comes from the public repos.
 
-Neither is audited. Neither is for real funds.
+Nothing here is audited. Nothing here is for real funds.
 
 ## leanSPHINCS — `ethereum/lean-sphincs`
 
@@ -63,6 +63,33 @@ https://github.com/rahul-kothari/pq-frames (created Dec 11, MIT, by Rahul Kothar
 - Each signed message is another 5.7 KB proof.
 
 See [what the `ecRecover` change breaks](ecrecover-impact.md#two-kinds-of-permit) for why Permit2 is the easy case.
+
+## Aseity — `unattended-backpack/aseity`
+
+https://github.com/unattended-backpack/aseity (created Dec 9, by Tim Clancy, strong copyleft license). Read Dec 14: the README, `docs/parity.md` and `ark/README.md`. Not audited; no audit is mentioned anywhere in the repo.
+
+**What it is:** Tim Clancy's description is "application-layer 8288 as a trustless L2 with forced inclusion, running on Fusaka today." It does at the contract level what [EIP-8288](tech.md#aggregation-eip-8288) wants the protocol to do: fold many leanVM proofs into one recursive STARK and check that one proof on L1. No fork needed.
+
+**How** (from the README):
+
+- A hub contract on mainnet holds "machines". A machine is a leanVM program plus its state.
+- Anyone creates a machine. Anyone posts a message to a machine's inbox on L1. That is the forced inclusion: the message is on L1 first.
+- An operator proves what each machine did with its messages and folds every proof into one STARK. Anyone can send the transactions that settle it.
+- The operator holds no keys. It can only prove what the chain already holds. Anyone can rebuild a machine's state from L1 logs; the frontend does it in the browser.
+- The verifier is leanVM's Rust verifier ported to Solidity, split into six stages to fit under the gas limit.
+
+**Live on mainnet:** hub at [`0x00000000e1dc444350cac1d4ba4fb7346a6c5cd7`](https://etherscan.io/address/0x00000000e1dc444350cac1d4ba4fb7346a6c5cd7), frontend at https://aseity.gwei.domains. Two machines: a Brainfuck interpreter, and toy coins owned by leanSPHINCS keys.
+
+**Cost** (the README's numbers, not checked onchain by me):
+
+- Posting a message: 96,000 to 335,000 gas.
+- Settling: 110 to 130 million gas over about 18 transactions, the same for any number of machines and messages.
+
+That settle cost is why EIP-8288 wants the proof checked by the protocol. It also shows a leanVM proof can be checked in the EVM today, at a price.
+
+**Against EIP-8288** ([`docs/parity.md`](https://github.com/unattended-backpack/aseity/blob/master/docs/parity.md)): the repo tracks its own gaps. It added "facts", proofs that are true whatever else happened, like 8288's dependencies. Any program can state one without being a machine, and an L1 contract can read it. The 16-machine limit per settlement is gone.
+
+**Also in the repo:** [`ark/`](https://github.com/unattended-backpack/aseity/tree/master/ark), a leanSPHINCS-only ERC-4337 account (EntryPoint v0.9). It uses the `ethereum/lean-sphincs` verifier unchanged, on the 5,646-byte set, about 83,000 gas per check. No ECDSA owner, no guardian, no upgrade path; `rotate` swaps the key or the scheme. A third no-fork PQ account next to the two below.
 
 ## Bunker Mode Account — `yoavw/bunker_mode_account`
 

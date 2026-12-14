@@ -68,6 +68,7 @@ Smaller trackers, not checked closely: [cryptoquantum.info](https://cryptoquantu
 
 - [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs) — the account signature scheme, with Lean 4 proof and EVM verifier
 - [leanEthereum/leanVM](https://github.com/leanEthereum/leanVM) — the aggregation zkVM
+- [unattended-backpack/aseity](https://github.com/unattended-backpack/aseity) — Tim Clancy's EIP-8288-style aggregation as a contract: leanVM proofs folded into one STARK and checked in Solidity on mainnet today. Good for what a leanVM proof costs to check in the EVM. Also has a leanSPHINCS 4337 account (`ark/`). Not audited.
 - [leanEthereum/leanSig](https://github.com/leanEthereum/leanSig) — leanXMSS in Rust
 - [ethereum/EthLib](https://github.com/ethereum/EthLib) — formal spec in Lean 4
 - [lambdaclass/ethrex](https://github.com/lambdaclass/ethrex), [lambdaclass/ethlambda](https://github.com/lambdaclass/ethlambda) — client implementations

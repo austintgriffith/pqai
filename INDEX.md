@@ -25,6 +25,7 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | Security level | Vitalik proposes 160 bits for all of Ethereum, over time (Dec 14). leanSPHINCS and leanXMSS first, leanVM next (192-bit field). ACDT #106 had picked 144. Not on a call record yet. | magicians 30775 | `docs/tech.md` |
 | leanXMSS | 1.8 KiB signatures. Without aggregation, 4K–16K attesters. | ACDC #193 | `docs/tech.md` |
 | Accounts today | Two no-fork options: a leanSPHINCS smart account, or the Bunker Mode Account. Neither audited. | public repos | `docs/implementations.md` |
+| Aggregation today | Aseity (Tim Clancy): EIP-8288-style aggregation in a contract, live on mainnet. 110–130M gas to settle. Not audited. | `unattended-backpack/aseity` | `docs/implementations.md` |
 | Threat | AI labs say models found weaknesses; no method public. EF says treat BN254 as insecure; no break shown. Tornado Cash holds about $399M (Dec 10). | Drake, EF | `docs/threat.md` |
 | Wallets | No leanSPHINCS seed-phrase standard, no wallet RPC, no hardware vendor shipping it. MetaMask promises a roadmap "over the coming months" (Dec 11). Safe's backend rejects signatures over 5,000 bytes. | ERC-8499, SLIP-0027, Safe issue | `docs/wallets.md` |
 | Custody | Nobody has announced PQ signing on Ethereum. MPC can't easily do hash-based signatures. Circle plans to freeze unmigrated USDC accounts at its switch. | company posts | `docs/custody.md` |
@@ -87,7 +88,7 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | Forkcast PQAI plan, per audience | `https://forkcast.org/api/pqai.json` (copy of Dec 9 in `sources/forkcast/`) |
 | Research | `python3 tools/whats_new.py` reads both forums: new threads by title or text, and new replies on threads the docs link to. Text lands in `sources/forums/`. |
 | EIP text | `https://raw.githubusercontent.com/ethereum/EIPs/master/EIPS/eip-<n>.md` |
-| Code | `ethereum/lean-sphincs`, `yoavw/bunker_mode_account`, `clawdbotatg/wedgie-pq` |
+| Code | `ethereum/lean-sphincs`, `yoavw/bunker_mode_account`, `unattended-backpack/aseity`, `clawdbotatg/wedgie-pq` |
 | X | Austin's browser, when he shares a tab |
 
 ## Not done

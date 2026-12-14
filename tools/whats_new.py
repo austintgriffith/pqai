@@ -22,6 +22,7 @@ REPOS = [
     "yoavw/bunker_mode_account",
     "ethereum/pq-chain-analysis",
     "rahul-kothari/pq-frames",
+    "unattended-backpack/aseity",
     "clawdbotatg/wedgie-pq",
     "clawdbotatg/wedgie-pqsafe",
 ]
