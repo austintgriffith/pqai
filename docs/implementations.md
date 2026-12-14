@@ -73,7 +73,8 @@ https://github.com/unattended-backpack/aseity (created Dec 9, by Tim Clancy, str
 **How** (from the README):
 
 - A hub contract on mainnet holds "machines". A machine is a leanVM program plus its state.
-- Anyone creates a machine. Anyone posts a message to a machine's inbox on L1. That is the forced inclusion: the message is on L1 first.
+- Anyone creates a machine. Anyone posts a message to a machine's queue on L1, through the machine's vault contract.
+- Forced inclusion ([`Hub.sol`](https://github.com/unattended-backpack/aseity/blob/master/contracts/src/hub/Hub.sol), read Dec 14): the queue is ordered and timestamped. Operators can also feed a machine batched messages that skip the queue, which is cheaper. But once a queued message has waited 30 minutes (`DEADLINE`), the hub skips any settlement that carries batched messages and has not consumed it. So an operator must take your message, in order, or the machine stops.
 - An operator proves what each machine did with its messages and folds every proof into one STARK. Anyone can send the transactions that settle it.
 - The operator holds no keys. It can only prove what the chain already holds. Anyone can rebuild a machine's state from L1 logs; the frontend does it in the browser.
 - The verifier is leanVM's Rust verifier ported to Solidity, split into six stages to fit under the gas limit.
