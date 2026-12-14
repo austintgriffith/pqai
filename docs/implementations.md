@@ -40,6 +40,30 @@ The repo moved to 20-byte hashes on Dec 14 ([lean-sphincs #90](https://github.co
 
 The calldata is the real cost before Hegotá: about 462K gas per signature, against about 91K to run the check.
 
+## pq-frames — `rahul-kothari/pq-frames`
+
+https://github.com/rahul-kothari/pq-frames (created Dec 11, MIT, by Rahul Kothari). Read Dec 14. Run on a local node built from the devnet's client image, not on a live devnet. A proof of concept, not audited.
+
+**What it shows:** Uniswap's Permit2, the mainnet bytecode with no change, moving tokens for an account whose only key is leanSPHINCS. Someone else sends the transaction and pays the gas.
+
+**How:**
+
+- The user signs the permit off-chain with leanSPHINCS and hands it to a relayer.
+- The relayer's transaction carries that signature in a proof frame. The protocol checks it before anything runs.
+- Permit2 sees the owner has code, so it calls the account's `isValidSignature` (ERC-1271).
+- The account answers with `HASCLAIM`: "does this transaction prove my key signed this hash?" The signature bytes Permit2 passes are empty.
+
+**What it found** ([write-up](https://github.com/rahul-kothari/pq-frames/blob/main/docs/poc1-pq-permit2.md)):
+
+- The app needs no change. The wallet must have `isValidSignature`, answered with `HASCLAIM`.
+- `isValidSignature` is true only inside the transaction that carries the proof. `eth_call` halts, so an order book must check leanSPHINCS off-chain itself, and a relayer cannot simulate first.
+- A failed attempt still costs the sender about 1.2M gas for the proofs.
+- Permit2 cannot move ETH. The wallet needs its own function for that.
+- Permit2's digest does not name the owner. One key on two accounts means a permit for one works on the other.
+- Each signed message is another 5.7 KB proof.
+
+See [what the `ecRecover` change breaks](ecrecover-impact.md#two-kinds-of-permit) for why Permit2 is the easy case.
+
 ## Bunker Mode Account — `yoavw/bunker_mode_account`
 
 https://github.com/yoavw/bunker_mode_account (repo created Dec 9, MIT, by Yoav Weiss)

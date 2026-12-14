@@ -21,6 +21,7 @@ REPOS = [
     "ethereum/lean-sphincs",
     "yoavw/bunker_mode_account",
     "ethereum/pq-chain-analysis",
+    "rahul-kothari/pq-frames",
     "clawdbotatg/wedgie-pq",
     "clawdbotatg/wedgie-pqsafe",
 ]

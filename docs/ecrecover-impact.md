@@ -1,6 +1,6 @@
 # What the `ecRecover` change breaks
 
-*As of 2026-12-10. From [ethereum/pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis): its [census report](https://github.com/ethereum/pq-chain-analysis/blob/main/REPORT.md) (November, by Kevaundray Wedderburn's fork) and its [EIP-8151 study](https://github.com/ethereum/pq-chain-analysis/tree/main/studies/eip-8151-impact) (CPerezz, still running). The counts below are mine, from the repo's 15,901 finding files on Dec 10. Much of the classification was done by agents; the repo says which cards no person or agent read.*
+*As of 2026-12-10; the "two kinds of permit" section added 2026-12-14. From [ethereum/pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis): its [census report](https://github.com/ethereum/pq-chain-analysis/blob/main/REPORT.md) (November, by Kevaundray Wedderburn's fork) and its [EIP-8151 study](https://github.com/ethereum/pq-chain-analysis/tree/main/studies/eip-8151-impact) (CPerezz, still running). The counts below are mine, from the repo's 15,901 finding files on Dec 10. Much of the classification was done by agents; the repo says which cards no person or agent read.*
 
 This is the evidence behind the biggest open fight in [Hegotá scope](hegota-scope.md).
 
@@ -9,6 +9,25 @@ This is the evidence behind the biggest open fight in [Hegotá scope](hegota-sco
 [EIP-8151](tech.md#retiring-the-old-key): `ecrecover` looks at the code of the address it recovers. If that account has real contract code, it returns nothing. It also costs more: 3,200 gas warm, 6,100 cold, against 3,000 today.
 
 An account with only an EIP-7702 delegation still signs as before. Only real code switches the old key off.
+
+## Two kinds of permit
+
+*Added 2026-12-14, from the [Permit2 source](https://github.com/Uniswap/permit2/blob/main/src/libraries/SignatureVerification.sol), [OpenZeppelin's ERC20Permit](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/token/ERC20/extensions/ERC20Permit.sol) and the EIP-8141 and EIP-8151 texts.*
+
+`ecrecover` only does math. It returns the address that made a signature and never looks at the account. So a migrated account's old key still works wherever a contract trusts `ecrecover`.
+
+| | Token's own `permit` (ERC-2612) | Permit2 |
+|---|---|---|
+| Where | Inside the token contract | One shared contract, approved once per token |
+| How it checks | `ecrecover` only, in the common OpenZeppelin code | Looks at the signer's code first |
+| Signer has no code | Old key works | `ecrecover` |
+| Signer has code | Old key still works | Calls the account's `isValidSignature` (ERC-1271) |
+| After migration, without EIP-8151 | A cracked old key can still move the tokens | Old key is dead; the wallet decides |
+
+- The token `permit` column is the exposure in the table below. EIP-8151 is the only fix for tokens whose code can't change.
+- Permit2 needs no change. A PQ wallet answers `isValidSignature` with `HASCLAIM`, and the signature rides in a proof frame of the same transaction. Shown working with mainnet Permit2 bytecode in [pq-frames](https://github.com/rahul-kothari/pq-frames) ([implementations](implementations.md)).
+- After migration, a token's own `permit` only works through an EIP-8151 vouch, which needs the wallet's code to run in the same transaction.
+- `HASCLAIM` does not look at account code either, so a contract that tests for a secp256k1 claim keeps accepting a retired key (EIP-8141, security considerations).
 
 ## Two problems that pull in opposite directions
 
