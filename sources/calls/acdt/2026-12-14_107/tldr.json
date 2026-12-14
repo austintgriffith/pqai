@@ -1,0 +1,119 @@
+{
+  "meeting": "ACDT #107 - December 14, 2026",
+  "highlights": {
+    "fork_status_and_schedule": [
+      {
+        "timestamp": "00:17:55",
+        "highlight": "Glamsterdam Hoodi fork tomorrow Dec 15 at 19:12 UTC (epoch 143,616)"
+      },
+      {
+        "timestamp": "00:20:49",
+        "highlight": "Glamsterdam mainnet confirmed Jan 26, 2027 at 14:40 UTC (epoch 505,600)"
+      },
+      {
+        "timestamp": "00:18:26",
+        "highlight": "Prysm shadow fork issues: wrong signing domain at fork transition and wrong sync committee scheduled; fixes exist, release requested as soon as possible"
+      }
+    ],
+    "hegota_devnet_status": [
+      {
+        "timestamp": "00:21:21",
+        "highlight": "hegota-devnet-0 launched today; 100% participation; running consensus-specs v1.7.0-beta.6, leanVM 0.23.0-beta3, execution-specs tests-hegota-devnet@v0.1.0"
+      },
+      {
+        "timestamp": "00:22:08",
+        "highlight": "Security bump 144\u2192160 bits means devnet-0's signature schemes are not the final version; new leanVM release needed before devnet-1"
+      },
+      {
+        "timestamp": "00:34:49",
+        "highlight": "Barnabas hopes devnet-1 carries the spec targeted for mainnet; scope to be finalized after this week's workshop, launch targeting Friday"
+      }
+    ],
+    "pq_signature_schemes": [
+      {
+        "timestamp": "00:23:07",
+        "highlight": "Kev: security level already bumped 144\u2192160 bits, proposed as Ethereum's standard for new components; leanSPHINCS sig ~6.7 KB (EL), leanXMSS ~2.2 KB (CL); public keys 40 bytes"
+      },
+      {
+        "timestamp": "00:26:40",
+        "highlight": "leanVM, lean-sphincs, and lean-xmss split into separate repositories; leanVM releases carry implementations of both schemes"
+      },
+      {
+        "timestamp": "00:35:19",
+        "highlight": "PQ registration (extend EIP-8483 or EIP-8148 in Heze) handed to the CL breakout; agenda expects a decision at PQ-CL #10 tomorrow; Barnabas prefers no merges until an approach is chosen"
+      },
+      {
+        "timestamp": "00:31:37",
+        "highlight": "PQ pre-registration contract needs to go from 36- to 40-byte public keys"
+      }
+    ],
+    "el_breakout_ssz_frame_transactions": [
+      {
+        "timestamp": "00:52:06",
+        "highlight": "Three options on table for frame tx hashing: (1) RLP status quo, (2) SSZ with SHA-256 (CL-compatible), (3) SSZ with Keccak/SHAKE and 40-byte words"
+      },
+      {
+        "timestamp": "00:49:31",
+        "highlight": "Vitalik: option 3 (SSZ + Keccak/SHAKE + 320-bit hashes) would make frame tx hashing plausibly final form, at the cost of front-loading decisions; not fully decided himself; no decision made, hash function stays open"
+      },
+      {
+        "timestamp": "00:48:07",
+        "highlight": "lightclient concern: changing SSZ hash function still breaks consumer compatibility guarantee; value of doing SSZ now is weakened if hash changes later anyway"
+      }
+    ],
+    "el_breakout_gas_benchmarks": [
+      {
+        "timestamp": "00:55:30",
+        "highlight": "EIP-8151 (ecRecover behavior change) is top benchmarking priority; Jochem's proposal lowers base cost 3000\u21922800 gas so warm-address cost stays 3000"
+      },
+      {
+        "timestamp": "00:58:23",
+        "highlight": "Frame tx opcode and transaction cost benchmarks in progress; benchmarks must run on devnet-1 client implementations before gas values can be finalized"
+      },
+      {
+        "timestamp": "01:01:38",
+        "highlight": "devnet-2 expected to carry final frames spec + finalized gas values after benchmarking completes"
+      }
+    ]
+  },
+  "action_items": [
+    {
+      "timestamp": "00:19:07",
+      "action": "Prysm to cut a release with the fork-domain signing fix and the sync committee fix as soon as possible",
+      "owner": "Prysm"
+    },
+    {
+      "timestamp": "00:37:18",
+      "action": "Justin to post a PQ registration update (EIP-8483 vs EIP-8148) to ETH R&D Discord after the CL breakout, decision or not",
+      "owner": "Justin Traglia"
+    },
+    {
+      "timestamp": "00:31:14",
+      "action": "Kev to check with Emil on a new leanVM release incorporating the 160-bit security bump",
+      "owner": "Kevaundray Wedderburn"
+    }
+  ],
+  "decisions": [],
+  "targets": [
+    {
+      "timestamp": "00:17:55",
+      "target": "Hoodi Glamsterdam fork: Dec 15, 2026 at 19:12 UTC (epoch 143,616)"
+    },
+    {
+      "timestamp": "00:20:49",
+      "target": "Glamsterdam mainnet: Jan 26, 2027 at 14:40 UTC (epoch 505,600, slot 16,179,200)"
+    },
+    {
+      "timestamp": "00:21:54",
+      "target": "consensus-specs stable mainnet release after successful Hoodi upgrade tomorrow"
+    },
+    {
+      "timestamp": "00:34:05",
+      "target": "hegota-devnet-1 targeting Friday (Dec 18), after the workshop; scope finalized at the workshop"
+    },
+    {
+      "timestamp": "01:01:38",
+      "target": "hegota-devnet-2 to carry final frames spec + benchmarked gas values (timeline TBD)"
+    }
+  ]
+}

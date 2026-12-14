@@ -13,7 +13,9 @@ Last checked 2026-12-14.
 | Hegotá final scope | Dec 17, 2026 (ACDE #251) | Scheduled call | ACDE #250 | |
 | Hegotá mainnet | No date. Views run from end of Q1 2027 to June. | Open | ACDE #250, ACDT #106 | |
 | Izar | Consensus fork after Hegotá. Path not chosen (pq-gasper or pq-orbit). | Open | ACDC #193 | |
-| hegota-devnet-0 | Not launched as of Dec 12. Target was Dec 11. | Slipped | devnet spec | |
+| hegota-devnet-0 | Launched Dec 14, three days late. 100% participation. Runs the old 144-bit signature sets. | Live | ACDT #107 | |
+| hegota-devnet-1 | Aimed at Friday Dec 18, with the 160-bit sets. Hoped to be the mainnet spec. | Stated aim, not a commitment | ACDT #107 | |
+| hegota-devnet-2 | Final gas values, after benchmarks on devnet-1. No date. | Expected | ACDT #107 | |
 | EF overall target | H1 2027 | EF statement. The "timeline review in January" line was removed from the page on Dec 11. | pq.ethereum.org | `review in January` |
 
 ## leanSPHINCS (user accounts)
@@ -28,7 +30,7 @@ Last checked 2026-12-14.
 | Send from a smart account today | about 0.40M gas | Measured on a Base fork | instant-wallet `docs/PQ.md` | `367,119`, `370K` |
 | Signatures per key | 130,687 (people), 33,981,680 (automated) | Repo, Dec 14, under audit. Was 340,000 / 32.61M. Going 10x over only drops security from about 160 to about 144 bits (Vitalik, Dec 14). | repo README, magicians 30776 | `32.61 million` |
 | Signatures per key, in EIP-8141 text | 340,000 / 32,610,000 | Aligned Dec 11, behind the repo since Dec 14 | EIP-8141 | |
-| Security level | 159-bit (20-byte hashes). Called "160". | Repo, Dec 14. Vitalik proposes 160 bits as the long-term level for all of Ethereum. ACDT #106 had picked 144 over 160 on Dec 7. | repo README, magicians 30775 | `143-bit` |
+| Security level | 159-bit (20-byte hashes). Called "160". | Repo, Dec 14. Vitalik proposes 160 bits as the long-term level for all of Ethereum. ACDT #106 had picked 144 over 160 on Dec 7. ACDT #107 (Dec 14): Kev called 160 "the new standard for the Ethereum protocol"; Vitalik: "tentative soft consensus". Nobody objected; no formal decision. | repo README, magicians 30775 | `143-bit` |
 | Check cost, built in | 21,200 gas (830 Keccak permutations) | Draft. Was 13,200 before Dec 11. | EIP-8141 | `13,200` |
 | Verify gas cap for the public mempool | 100,000 | Staying for now | EIP-8141, PQ-EL #1 | |
 
@@ -48,8 +50,8 @@ Last checked 2026-12-14.
 
 | Fact | Value | Status | Source | Old values |
 |---|---|---|---|---|
-| leanXMSS signature | 1,894 bytes (calls say "1.8 KiB") | Current spec | EIP-8483, devnet spec, ACDC #193 | `1,556` |
-| leanXMSS public key | 36 bytes | Current spec | EIP-8483 | |
+| leanXMSS signature | 1,894 bytes (calls say "1.8 KiB"). About 2,200 bytes at 160-bit (Kev, ACDT #107); not in the EIP yet. | Current spec | EIP-8483, devnet spec, ACDC #193 | `1,556` |
+| leanXMSS public key | 36 bytes. Going to 40 at 160-bit; the registration contract must change (ACDT #107). | Current spec | EIP-8483 | |
 | leanXMSS key lifetime | 2^32 slots, single tree | Decided for devnets | PQ-CL #7 | |
 | Who can register | `0x01` and `0x02` validators. `0x00` must convert first. | Draft text since Dec 14 (EIPs #12861). Was `0x02` only. | EIP-8483 | |
 | Registration fee | Fixed 0.0005 ETH per request, before and after the fork | Draft text, provisional | EIP-8483 (Dec 13) | `then a moving fee` |

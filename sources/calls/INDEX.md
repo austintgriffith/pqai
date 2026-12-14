@@ -3,6 +3,49 @@
 Built by `tools/sync_calls.py` from forkcast.org. Do not edit by hand.
 Summaries are AI-written by Forkcast. Check the transcript before stating something as fact.
 
+## 2026-12-14 — RPC Standards #40 - December 14, 2026
+
+Folder: `sources/calls/rpc/2026-12-14_040/` — transcript: yes, summary: yes
+
+Highlights:
+- [00:04:59] RPC Standards work is async-first via ethereum/execution-apis GitHub repo; meetings discuss issues and PRs
+- [00:05:22] Recent focus: Glamsterdam changes to eth_simulateV1, tracer specs, and parity trace namespace standardization
+- [00:09:21] Next meeting likely pushed to January due to low attendance and upcoming holidays
+
+## 2026-12-14 — ACDT #107 - December 14, 2026
+
+Folder: `sources/calls/acdt/2026-12-14_107/` — transcript: yes, summary: yes
+
+Highlights:
+- [00:17:55] Glamsterdam Hoodi fork tomorrow Dec 15 at 19:12 UTC (epoch 143,616)
+- [00:20:49] Glamsterdam mainnet confirmed Jan 26, 2027 at 14:40 UTC (epoch 505,600)
+- [00:18:26] Prysm shadow fork issues: wrong signing domain at fork transition and wrong sync committee scheduled; fixes exist, release requested as soon as possible
+- [00:21:21] hegota-devnet-0 launched today; 100% participation; running consensus-specs v1.7.0-beta.6, leanVM 0.23.0-beta3, execution-specs tests-hegota-devnet@v0.1.0
+- [00:22:08] Security bump 144→160 bits means devnet-0's signature schemes are not the final version; new leanVM release needed before devnet-1
+- [00:34:49] Barnabas hopes devnet-1 carries the spec targeted for mainnet; scope to be finalized after this week's workshop, launch targeting Friday
+- [00:23:07] Kev: security level already bumped 144→160 bits, proposed as Ethereum's standard for new components; leanSPHINCS sig ~6.7 KB (EL), leanXMSS ~2.2 KB (CL); public keys 40 bytes
+- [00:26:40] leanVM, lean-sphincs, and lean-xmss split into separate repositories; leanVM releases carry implementations of both schemes
+- [00:35:19] PQ registration (extend EIP-8483 or EIP-8148 in Heze) handed to the CL breakout; agenda expects a decision at PQ-CL #10 tomorrow; Barnabas prefers no merges until an approach is chosen
+- [00:31:37] PQ pre-registration contract needs to go from 36- to 40-byte public keys
+- [00:52:06] Three options on table for frame tx hashing: (1) RLP status quo, (2) SSZ with SHA-256 (CL-compatible), (3) SSZ with Keccak/SHAKE and 40-byte words
+- [00:49:31] Vitalik: option 3 (SSZ + Keccak/SHAKE + 320-bit hashes) would make frame tx hashing plausibly final form, at the cost of front-loading decisions; not fully decided himself; no decision made, hash function stays open
+- [00:48:07] lightclient concern: changing SSZ hash function still breaks consumer compatibility guarantee; value of doing SSZ now is weakened if hash changes later anyway
+- [00:55:30] EIP-8151 (ecRecover behavior change) is top benchmarking priority; Jochem's proposal lowers base cost 3000→2800 gas so warm-address cost stays 3000
+- [00:58:23] Frame tx opcode and transaction cost benchmarks in progress; benchmarks must run on devnet-1 client implementations before gas values can be finalized
+- [01:01:38] devnet-2 expected to carry final frames spec + finalized gas values after benchmarking completes
+
+Action items:
+- Prysm to cut a release with the fork-domain signing fix and the sync committee fix as soon as possible (Prysm)
+- Justin to post a PQ registration update (EIP-8483 vs EIP-8148) to ETH R&D Discord after the CL breakout, decision or not (Justin Traglia)
+- Kev to check with Emil on a new leanVM release incorporating the 160-bit security bump (Kevaundray Wedderburn)
+
+Targets:
+- Hoodi Glamsterdam fork: Dec 15, 2026 at 19:12 UTC (epoch 143,616)
+- Glamsterdam mainnet: Jan 26, 2027 at 14:40 UTC (epoch 505,600, slot 16,179,200)
+- consensus-specs stable mainnet release after successful Hoodi upgrade tomorrow
+- hegota-devnet-1 targeting Friday (Dec 18), after the workshop; scope finalized at the workshop
+- hegota-devnet-2 to carry final frames spec + benchmarked gas values (timeline TBD)
+
 ## 2026-12-11 — PQ-CL Breakout #9 - December 11, 2026
 
 Folder: `sources/calls/pqcl/2026-12-11_009/` — transcript: yes, summary: yes

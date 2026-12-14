@@ -83,6 +83,23 @@ Source: [Forkcast](https://forkcast.org/artifacts/acdc/2026-12-10_193/tldr.json)
 
 ## Call by call, newest first
 
+### Dec 14 — ACDT #107: devnet-0 is live, 160 bits lands
+
+Checked against the transcript (`sources/calls/acdt/2026-12-14_107/`).
+
+- **hegota-devnet-0 launched Dec 14.** 100% participation. Frame transactions and frame fuzzers are running. consensus-specs v1.7.0-beta.6, leanVM 0.23.0-beta3 (Barnabas).
+- **160-bit security.** Kev: "we're moving from 144 to 160 bits of security, and this will sort of be the new standard for the Ethereum protocol." Vitalik: "almost even tentative soft consensus on the 160 thing." Nobody objected. No formal decision was recorded. This reverses ACDT #106's pick of 144.
+- New sizes (Kev): leanSPHINCS about 6.7 KB with a 40-byte key; leanXMSS about 2,200 bytes with a 40-byte key. Checking a leanSPHINCS signature onchain is about 92,000 gas without calldata. Ledger Nano S+: about 15 seconds to sign, 1.8 minutes to make a key.
+- devnet-0 runs the old sets, so it is "not the last version of the signature scheme" (Barnabas). A new leanVM release is needed. The validator registration contract must go from 36-byte to 40-byte keys.
+- leanVM, leanSPHINCS and leanXMSS now live in three separate repos.
+- **hegota-devnet-1:** aimed at Friday Dec 18, after this week's workshop. Barnabas: "devnet 1 should be the spec that we are targeting on mainnet... at least that's my hope." A hope, not a decision.
+- **hegota-devnet-2** is expected for final gas values, after clients are benchmarked on devnet-1 (Maria Silva).
+- **How a frame transaction is hashed: open.** Three options (Vitalik): RLP as today; SSZ with SHA-256; SSZ with Keccak/SHAKE and 40-byte words. The third could be "plausibly a final form". lightclient is wary. Etan: "hash function is open." To be worked out at the workshop.
+- A 40-byte hash does not fit one EVM word. Short-term plan for the frame message hash: an opcode that pushes it in two parts, or pass it in calldata (Vitalik). Longer term is parked.
+- **EIP-8151 is the top benchmarking item.** It adds state reads to ecRecover, so the price would rise and break contracts. Jochem's proposal: base cost 3,000 to 2,800, so a warm address still costs 3,000. Not decided.
+- EIP-8483 fields or EIP-8148: sent to PQ-CL #10 (Dec 15).
+- Glamsterdam: Hoodi Dec 15, 19:12 UTC. Mainnet Jan 26, 2027, 14:40 UTC. Prysm had two shadow-fork bugs; fixes exist, a release was asked for.
+
 ### Dec 11 — PQ-CL #9: the registration contract
 
 From the summary; the quoted lines are checked against the transcript.
@@ -202,7 +219,7 @@ Not PQ, but it sets the Hegotá clock.
 | Date | Call | What |
 |---|---|---|
 | Dec 15 | PQ-CL #10 ([pm #2344](https://github.com/ethereum/pm/issues/2344)) | How validators consolidate: contract fields or EIP-8148. Registration contract API freeze. |
-| Dec 14 | ACDT #107 ([pm #2342](https://github.com/ethereum/pm/issues/2342)) | Held. Transcript not out as of Dec 14. Agenda: hegota-devnet-0 status, leanSPHINCS and leanXMSS, EIP-8483 fields or EIP-8148, hegota-devnet-1 scope (SSZ frames, leanVM 0.23.0 final), EIP-8151 benchmarks. |
+| Dec 14 | ACDT #107 ([pm #2342](https://github.com/ethereum/pm/issues/2342)) | Done. See above. |
 | Dec 15 | PQAI Community Call: App and Wallet Impact | 14:00 UTC. One-time call, posted Dec 10 ([pm #2343](https://github.com/ethereum/pm/issues/2343)). Overview of the migration EIPs, EIP-8151 breaking changes, frames' ecosystem impact, Q&A. No PQ-EL #2 agenda is posted as of Dec 10. Glamsterdam on Hoodi the same day. |
 | Dec 15 | PQ-EL #2 | Set at PQ-EL #1 for this Tuesday. No agenda posted as of Dec 10. |
 | Dec 17 | ACDE #251 | **Final Hegotá scope** |

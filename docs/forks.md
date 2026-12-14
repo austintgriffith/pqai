@@ -56,7 +56,7 @@ Status letters below are from [Forkcast](https://forkcast.org/pqai/) (Dec 10): S
 
 **Consensus side of Hegotá** (ACDT #106): key pre-registration (8483), no new 0x00 withdrawal credentials, and removing eth1 data (8015). Small on purpose.
 
-**Devnets:** hegota-devnet-0 (first joint devnet). Target was Dec 11; not launched as of Dec 12. Client images are published; execution clients are still aligning to the test release. Daisugi (PQ user transactions with aggregation): shutting it down was suggested at ACDT #105; the EF site still listed it as live on Dec 10. bogota-devnet-3 was skipped.
+**Devnets:** hegota-devnet-0 (first joint devnet). Target was Dec 11; it launched Dec 14 with 100% participation, running frame transactions and frame fuzzers (ACDT #107). It runs the old 144-bit signature sets. hegota-devnet-1 is aimed at Friday Dec 18 with the 160-bit sets; Barnabas hopes it is the mainnet spec. A devnet-2 is expected for final gas values. Daisugi (PQ user transactions with aggregation): shutting it down was suggested at ACDT #105; the EF site still listed it as live on Dec 10. bogota-devnet-3 was skipped.
 
 **Timing:** EF favors Q1 2027 mainnet. Ethlabs says March/April at the latest. At ACDT #106 the range debated was end of Q1 to May or June, with no agreement.
 

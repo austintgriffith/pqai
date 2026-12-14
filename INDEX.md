@@ -22,8 +22,8 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | Izar (was I\*) | Consensus fork. Validators move to leanXMSS. Path not chosen: pq-gasper or pq-orbit. Headliner decided in January. | ACDC #193 | `docs/forks.md` |
 | leanSPHINCS | Repo moved to 160-bit on Dec 14: 6,772-byte signature, 40-byte key, 130,687 signatures per key. EIP-8141 still has the Dec 11 set (5,646 bytes, 21,200 gas to check). Under audit. | `ethereum/lean-sphincs` #90, EIPs #12912 | `docs/implementations.md` |
 | Cost per send | About 384K gas for a PQ send under today's EIP-8141 text; about 456K if it follows the repo to 6,772 bytes. The signature's bytes are the cost, not the check. Not measured on a devnet yet. | EIP-8141, my arithmetic | `docs/tech.md` |
-| Security level | Vitalik proposes 160 bits for all of Ethereum, over time (Dec 14). leanSPHINCS and leanXMSS first, leanVM next (192-bit field). ACDT #106 had picked 144. Not on a call record yet. | magicians 30775 | `docs/tech.md` |
-| leanXMSS | 1.8 KiB signatures. Without aggregation, 4K–16K attesters. | ACDC #193 | `docs/tech.md` |
+| Security level | Vitalik proposes 160 bits for all of Ethereum, over time (Dec 14). leanSPHINCS and leanXMSS first, leanVM next (192-bit field). ACDT #106 had picked 144. ACDT #107 (Dec 14): called "the new standard", "tentative soft consensus", no objection, no formal decision. | magicians 30775, ACDT #107 | `docs/tech.md` |
+| leanXMSS | 1.8 KiB signatures, about 2.2 KB at 160-bit. Without aggregation, 4K–16K attesters. | ACDC #193 | `docs/tech.md` |
 | Accounts today | Two no-fork options: a leanSPHINCS smart account, or the Bunker Mode Account. Neither audited. | public repos | `docs/implementations.md` |
 | Threat | AI labs say models found weaknesses; no method public. EF says treat BN254 as insecure; no break shown. Tornado Cash holds about $399M (Dec 10). | Drake, EF | `docs/threat.md` |
 | Wallets | No leanSPHINCS seed-phrase standard, no wallet RPC, no hardware vendor shipping it. MetaMask promises a roadmap "over the coming months" (Dec 11). Safe's backend rejects signatures over 5,000 bytes. | ERC-8499, SLIP-0027, Safe issue | `docs/wallets.md` |
@@ -36,10 +36,10 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 
 | Date | What |
 |---|---|
-| Dec 13 | hegota-devnet-0 still not launched (target was Dec 11). |
-| Dec 14 | ACDT #107 held, 14:00 UTC. No transcript on Forkcast yet; run `tools/sync_calls.py`. |
+| Dec 14 | hegota-devnet-0 launched (ACDT #107). It runs the old 144-bit signature sets. |
 | Dec 15 | Glamsterdam on Hoodi. [PQAI Community Call: App and Wallet Impact](https://github.com/ethereum/pm/issues/2343), 14:00 UTC, 90 min. PQ-CL #10: how validators consolidate, and the registration contract freeze. |
 | Dec 17 | ACDE #251: final Hegotá scope. 19 EIPs still "considered", default is drop. EIP-7851 must be un-declined. EIP-8151 contested. See `docs/hegota-scope.md`. |
+| Dec 18 | hegota-devnet-1 aimed for this Friday, with the 160-bit sets. Hoped to be the mainnet spec. |
 | Dec 22 | ACDC #194, 14:00 UTC. A Tuesday; moved from Dec 24. |
 | Jan 26, 2027 | Glamsterdam mainnet |
 
@@ -69,7 +69,7 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | `docs/timeline.md` | Dated log, newest first |
 | `docs/open-questions.md` | What is open, what I have not verified |
 | `RESOURCES.md` | Every good source and what it is good for |
-| `sources/calls/INDEX.md` | All 30 calls since Nov 10 with decisions. Transcripts next to it. |
+| `sources/calls/INDEX.md` | All 32 calls since Nov 10 with decisions. Transcripts next to it. |
 | `sources/eips/` | Primary EIP texts, fetched Dec 10 |
 | `sources/forums/` | Full text of PQ forum threads, saved by `tools/whats_new.py` when it finds one |
 | `sources/tweets/` | 24 full tweets and an index of 83 from the X search |

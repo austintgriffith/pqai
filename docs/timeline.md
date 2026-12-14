@@ -13,12 +13,13 @@ Newest first. Add a line whenever something changes.
 | ~Dec 19, 2026 | Core devs pick the fork path for PQ accounts (Q1, Q2 or Q3) |
 | Dec 17, 2026 | ACDE #251 — final Hegotá scope |
 | Dec 15, 2026 | Glamsterdam on Hoodi testnet. PQAI Community Call for apps and wallets, 14:00 UTC ([pm #2343](https://github.com/ethereum/pm/issues/2343)). |
-| Dec 11, 2026 | hegota-devnet-0. PQ-CL breakout #9. |
+| Dec 18, 2026 | hegota-devnet-1 aimed for this day, with the 160-bit signature sets (ACDT #107) |
 
 ## December 2026
 
 | Date | What |
 |---|---|
+| Dec 14 | **hegota-devnet-0 launched**, three days late, 100% participation (ACDT #107). On the same call 160-bit security was called "the new standard" with no objection; no formal decision. leanXMSS goes to about 2,200 bytes and a 40-byte key. devnet-0 runs the old sets; devnet-1 is aimed at Dec 18 with the new ones. How frame transactions are hashed is open (RLP, SSZ with SHA-256, or SSZ with Keccak and 40-byte words). See [calls](calls.md). |
 | Dec 14 | **leanSPHINCS moved to 160-bit security in the repo** ([lean-sphincs #90](https://github.com/ethereum/lean-sphincs/pull/90)): 6,772-byte signature (was 5,646), 40-byte key, 130,687 signatures per key. EIP-8141 still has the old set. Vitalik posted why, and that it commits Ethereum to 160 bits everywhere over time ([post](https://ethereum-magicians.org/t/why-160-bits-should-be-ethereums-long-term-security-level/30775)), plus a comparison with Zcash's and Bitcoin's schemes ([post](https://ethereum-magicians.org/t/notes-on-comparison-between-leansphincs-vs-bonsai-vs-shrincs/30776)). ACDT #106 had picked 144 over 160 a week earlier. A PQ send would be about 456K gas, by my arithmetic. |
 | Dec 14 | Read [Aseity](https://github.com/unattended-backpack/aseity) (Tim Clancy, Dec 9): EIP-8288-style proof aggregation done in a contract, live on mainnet. One recursive leanVM STARK checked in Solidity for 110 to 130 million gas. Not audited. Written up in [implementations](implementations.md#aseity--unattended-backpackaseity). |
 | Dec 14 | Read [pq-frames](https://github.com/rahul-kothari/pq-frames) (Rahul Kothari, Dec 11): mainnet Permit2 works unchanged with a leanSPHINCS account in a frame transaction. The wallet needs `isValidSignature`; apps do not change. Written up in [implementations](implementations.md) and [ecRecover impact](ecrecover-impact.md). |
