@@ -36,8 +36,8 @@ Two voices disagree on urgency. The EF site says plan around H1 2027 ([for-you](
 - You keep your address. One transaction adds a leanSPHINCS key and turns the old key off for good ([tech](tech.md)).
 - It can't be undone. If the new account's code is wrong, the account is stuck.
 - Disabling the old key is opt-in. Nothing forces you at the fork.
-- A send costs more: about 384K gas against 21K today, because the signature is 5.6 KB ([cost per send](tech.md#cost-per-send)). Aggregation, which fixes this, is not in Hegotá.
-- A key signs at most 340,000 times. A person won't reach that.
+- A send costs more: about 384K gas against 21K today, because the signature is 5.6 KB (about 456K if the EIP follows the repo to 6.8 KB) ([cost per send](tech.md#cost-per-send)). Aggregation, which fixes this, is not in Hegotá.
+- A key signs about 130,000 times (repo, Dec 14; it was 340,000). A person won't reach that, and going over weakens the key slowly, not at once.
 - **Your seed phrase may not move between wallets.** There is no agreed way to turn a phrase into a leanSPHINCS key yet ([wallets](wallets.md)).
 - Old `permit` approvals can still work after you migrate, on most tokens. EIP-8151 closes that for `ecRecover`-based checks if it ships.
 
@@ -91,7 +91,7 @@ Two voices disagree on urgency. The EF site says plan around H1 2027 ([for-you](
 - Two draft derivation standards exist (ERC-8499, SLIP-0027). They give different keys from one phrase and neither defines leanSPHINCS.
 - Migration must close both doors: the transaction path (EIP-7851) and the contract path (EIP-8151).
 - Ways to brick an account at migration: delegating to an address with no code, to a precompile, or to another delegated account.
-- Signature limit: 340,000 per key for people, 32.61M for automated signers. High-volume signers must count and rotate.
+- Signature limit: 130,687 per key for people, about 34M for automated signers (repo, Dec 14). High-volume signers must count and rotate.
 - **Hardware:** no vendor has shipped leanSPHINCS. A third-party Ledger Nano S+ app models 18–29 s per signature; nothing is measured on the current parameters.
 - **ERC-4337 accounts** work before the fork but need a second migration to frames after it.
 - **Multisigs:** each owner becomes a PQ verifier contract. Safe says this needs no move of funds; its transaction service needs its size cap raised first.
@@ -105,7 +105,7 @@ Two voices disagree on urgency. The EF site says plan around H1 2027 ([for-you](
 **Solo stakers — now: get your credentials in order.**
 
 - **On `0x00`: convert to `0x01` now.** At the switch fork, `0x00` funds are locked (EIP-8530 draft). After Hegotá, a deposit that would create a new `0x00` validator loses the ETH (EIP-8365).
-- **Only `0x02` validators can register a PQ key** in the current text (EIP-8483). `0x01` converts first. This was questioned on the calls because many pooled validators are `0x01`.
+- **`0x01` and `0x02` validators can register a PQ key** in the current text (EIP-8483, changed Dec 14). Before that it was `0x02` only, which the calls questioned because many pooled validators are `0x01`.
 - After Hegotá: your **withdrawal address** registers a leanXMSS key. Not your validator key.
 - One key per validator per network. Reusing a key across validators or testnets weakens it.
 - Miss registration and you are exited at the switch fork. Funds return after about 73 days.

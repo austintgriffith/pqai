@@ -1,6 +1,6 @@
-# Research posts (ethresear.ch)
+# Research posts (ethresear.ch and Ethereum Magicians)
 
-*As of 2026-12-10. Covers Nov 16 – Dec 10, 2026.*
+*As of 2026-12-14. Covers Nov 16 – Dec 14, 2026. Full text of newer threads is saved in `sources/forums/`.*
 
 ethresear.ch is where researchers post findings before they reach a call. I read the opening summary of each post below, not the full text or the replies. Anyone can post there, so quality varies; the ones marked ★ are by people who show up on the core dev calls.
 
@@ -15,6 +15,9 @@ ethresear.ch is where researchers post findings before they reach a call. I read
 - **[Separating identity from algorithm (ACE-GF)](https://ethresear.ch/t/separating-identity-from-algorithm-ace-gf-and-cryptographic-agility-for-the-post-quantum-era/26330)** — Dec 3. One secret root, keys for any algorithm derived from it. An IETF draft. Related to the [seed phrase question](tech.md).
 
 ## Signatures and aggregation
+
+- ★ **[Why 160 bits should be Ethereum's long-term security level](https://ethereum-magicians.org/t/why-160-bits-should-be-ethereums-long-term-security-level/30775)** — Vitalik, Dec 14. Read in full. leanSPHINCS and leanXMSS go from 144 to 160 bits, and he says that commits Ethereum to 160 everywhere in time. leanVM gets a 192-bit field next. 192-bit security is ruled out because it breaks 20-byte addresses. A proposal, with the repo already changed. Details in [tech](tech.md#leansphincs-as-of-dec-14).
+- ★ **[leanSPHINCS vs Bonsai vs SHRINCS](https://ethereum-magicians.org/t/notes-on-comparison-between-leansphincs-vs-bonsai-vs-shrincs/30776)** — Vitalik, Dec 14. Read in full. One table of the three hash-based schemes (Ethereum, Zcash, Bitcoin). leanSPHINCS is the smallest at 160-bit and the slowest to verify. Bitcoin's stays at 128-bit and allows a trillion signatures. Going 10x over leanSPHINCS's limit costs 16 bits of security, not the key.
 
 - **[Post-quantum soundness of leanVM](https://ethresear.ch/t/post-quantum-soundness-of-leanvm-a-58-bit-bound-in-a-two-oracle-qrom-and-what-is-still-open/26382)** — Dec 9. leanVM claims 125-bit classical and 62-bit quantum soundness. The 125 is proven. The author finds no proof for the 62, and proves about 58 bits in an idealized model. Draft, asking for review. Worth watching: Izar's aggregation is planned on leanVM (my note).
 - **[Exploring PQ signature aggregation for EIP-8288](https://ethresear.ch/t/exploring-post-quantum-signature-aggregation-for-eip-8288/26261)** — Manuel Santos, Nov 16. Ran five schemes (Falcon, ML-DSA, FORS, two Raccoon variants) under a STARK. The point: with Frames plus aggregation, wallets could pick schemes that support threshold signing or watch-only derivation, which hash-based ones don't.
@@ -45,6 +48,8 @@ ethresear.ch is where researchers post findings before they reach a call. I read
 - **[Does the smart contract concept still make sense PQAI?](https://ethresear.ch/t/does-smart-contracts-concept-still-make-sense-pqai/26357)** — Dec 6. If AI keeps finding bugs, is immutable code still a good default?
 
 ## How to refresh this
+
+`python3 tools/whats_new.py` does it: it lists new threads on both forums whose title or text is about PQ, lists new replies on any thread these docs link to, and saves the text in `sources/forums/`. By hand:
 
 Both forums run Discourse. Add `.json` to any URL.
 

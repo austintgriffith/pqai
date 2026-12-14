@@ -123,6 +123,8 @@ Smaller trackers, not checked closely: [cryptoquantum.info](https://cryptoquantu
 Wallets:
 - [Joseph Lubin: Building a Financial System for the Post-Quantum Era](https://x.com/ethereumJoseph/status/2131403618687267123) — Dec 11. MetaMask's first public statement: roadmap to come, no dates. Also says 84 firms signed a Blockchain Association letter promising PQ roadmaps (via CoinDesk, not checked). His line that core devs "set a target" of Q1 2027 for consensus overstates it: that is the Ethlabs pq-orbit proposal, not a call decision.
 - [Consensys: PQAI commitment for Lineth](https://consensys.io/blog/our-pqai-commitment-for-lineth) (Dec 10) and [for Besu QBFT](https://consensys.io/blog/our-post-quantum-commitment-to-enterprise-besu) (Dec 7) — the gnark path off BN254; private Besu chains need their own consensus change. The site needs a browser; curl returns nothing.
+- [Vitalik: why 160 bits](https://ethereum-magicians.org/t/why-160-bits-should-be-ethereums-long-term-security-level/30775) — Dec 14. The reason leanSPHINCS grew to 6,772 bytes, and what else has to follow (leanVM, addresses).
+- [Vitalik: leanSPHINCS vs Bonsai vs SHRINCS](https://ethereum-magicians.org/t/notes-on-comparison-between-leansphincs-vs-bonsai-vs-shrincs/30776) — Dec 14. The one table comparing Ethereum's, Zcash's and Bitcoin's hash-based schemes.
 - [E-SHRINCS](https://ethereum-magicians.org/t/30740) — Dec 12. The main proposal for PQ accounts without frames.
 
 Custody and issuers:

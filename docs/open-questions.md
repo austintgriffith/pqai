@@ -26,7 +26,7 @@
 18. **Does EIP-8151 break old contracts?** Contracts that forward exactly 3,000 gas to `ecrecover` would fail. A gas fix (PR 12854) is undecided.
 19. **Network cost.** 5.6 KB on every transaction until aggregation ships.
 
-20. **0x02-only registration.** Push consolidation, or keep home stakers?
+20. ~~0x02-only registration.~~ The draft now lets `0x01` register (Dec 14, EIPs #12861).
 21. **How many attesters can the fast path really carry?** 16,000 (Francesco), 8,000 with slack (Ben), maybe 5,000 (Potuz).
 22. ~~Glamsterdam date.~~ Settled: Jan 26, 2027 (ACDC #193, Dec 10). Lido's Feb 2 request was declined.
 
@@ -36,7 +36,7 @@
 
 25. **EIP-7851 and EIP-8298 both claim opcode `0xA7`.** Only one can have it.
 26. **EIP-8288 and EIP-8141 are not merged.** 8141 says its proof frames carry the same triple 8288 aggregates and that a later EIP will strip proofs. 8288 still defines its own frame mode 5 and never mentions proof frames. 8288 also leaves the STARK scheme disabled, so privacy apps get nothing from this draft yet.
-27. **Which leanSPHINCS.** Answered Dec 11: EIP-8141 now follows the repo (5,646 bytes, 36-byte key, 340,000 signatures). Still under audit.
+27. **Which leanSPHINCS.** Open again Dec 14. The repo moved to 160-bit (6,772 bytes, 40-byte key, 130,687 signatures). EIP-8141 still has the Dec 11 set (5,646 bytes). No call has confirmed 160 over the 144 picked at ACDT #106.
 28. **Old ECDSA claims after migration.** `HASCLAIM` ignores account code, so contracts testing a secp256k1 claim keep accepting a retired key.
 
 29. **Who defines the leanSPHINCS seed-phrase key type?** ERC-8499 and SLIP-0027 both leave it out and disagree with each other.
@@ -68,10 +68,17 @@ This first pass came from web search and page summaries on Dec 10, 2026. Weak sp
 - **EIP texts.** Read on Dec 10: 8141, 7851, 8151, 8298, 8483, 8530, 8288, 8365, 8433, 8015, 8310, 7819 and part of 8148 (copies in `sources/eips/`). Others still from summaries. The key tweets (Drake, Vitalik, EF, Ethlabs) I have now read in full; they are in `sources/tweets/`. PQAI #2 I have as a close paraphrase.
 - **The AI attack.** Nothing technical is public. Everything about its strength is someone's guess.
 - **Who Ethlabs is.** Described as a nonprofit R&D group. I don't know its people beyond the post authors (Caspar Schwarz-Schilling, Francesco, Barnabé, Mislav Javor) or how it relates to the EF.
-- **leanSPHINCS signature limit.** The `ethereum/lean-sphincs` README says 340,000 / 32,610,000 (Dec 10). The EF site and EIP-8141 say 2^30. Forkcast (Dec 9) lists the repo's numbers as decided at PQTS #18, under audit.
+- **leanSPHINCS signature limit.** The `ethereum/lean-sphincs` README says 130,687 / 33,981,680 (Dec 14). EIP-8141 says 340,000 / 32,610,000. The EF site says 2^30.
 - **EIP statuses** change call to call. The Hegotá meta-EIP itself is out of date.
 
 ## Things I'd like from Austin
 
 - What he hears about how real the H1 2027 date is.
 - Anything on what the AI labs actually found.
+
+## Added Dec 14
+
+- **160 bits everywhere.** Vitalik's proposal ([post](https://ethereum-magicians.org/t/why-160-bits-should-be-ethereums-long-term-security-level/30775)). Who decides, and when? What does leanXMSS grow to at 160? What happens to 32-byte hashes in the state tree?
+- **Address collision resistance.** 160-bit security with 20-byte addresses gives it up. Which apps break?
+- **leanVM on a 192-bit field.** Does that move its Jan 31 spec-confidence date?
+

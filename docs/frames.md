@@ -106,7 +106,7 @@ Two options:
 
 - **It does not make you quantum-safe by itself.** It lets you choose a new scheme. It does not choose one for you or move anyone.
 - **It does not turn off your old key.** That is EIP-7851, and EIP-8151 for contracts that check signatures themselves.
-- **It does not make PQ cheap.** A PQ send is about 384K gas in Hegotá because the signature is big. Cheap comes with aggregation, which is a later fork.
+- **It does not make PQ cheap.** A PQ send is about 384K gas in Hegotá (456K on the Dec 14 parameters) because the signature is big. Cheap comes with aggregation, which is a later fork.
 
 ## Things that trip people up
 
@@ -141,7 +141,7 @@ Two options:
 
 ## Still open (Dec 10)
 
-- Settled Dec 11: the EIP uses the 5,646-byte leanSPHINCS set.
+- Settled Dec 11: the EIP uses the 5,646-byte leanSPHINCS set. Open again Dec 14: the repo moved to 6,772 bytes.
 - Whether the transaction format switches to SSZ.
 - Keyed nonces and recent roots (wanted by privacy apps) are out of the first devnet.
 - Whether the 100,000 gas cap goes up.

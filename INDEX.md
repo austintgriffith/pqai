@@ -20,8 +20,9 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | Hegotá: out | FOCIL EIP-7805, EIP-8334, EIP-8383, EIP-8411 | ACDC #193 | `docs/calls.md` |
 | Killing the old key | EIP-7851 SETSELFDELEGATE picked over EIP-8298 SETCODEFROM at PQ-EL #1. Not ratified. | PQ-EL #1 | `docs/tech.md` |
 | Izar (was I\*) | Consensus fork. Validators move to leanXMSS. Path not chosen: pq-gasper or pq-orbit. Headliner decided in January. | ACDC #193 | `docs/forks.md` |
-| leanSPHINCS | 5,646-byte signature, 36-byte key. EIP-8141 moved to this set on Dec 11. 21,200 gas to check. Under audit. | `ethereum/lean-sphincs`, EIPs #12912 | `docs/implementations.md` |
-| Cost per send | About 384K gas for a PQ send in Hegotá. The signature's bytes are the cost, not the check. Not measured on a devnet yet. | EIP-8141, my arithmetic | `docs/tech.md` |
+| leanSPHINCS | Repo moved to 160-bit on Dec 14: 6,772-byte signature, 40-byte key, 130,687 signatures per key. EIP-8141 still has the Dec 11 set (5,646 bytes, 21,200 gas to check). Under audit. | `ethereum/lean-sphincs` #90, EIPs #12912 | `docs/implementations.md` |
+| Cost per send | About 384K gas for a PQ send under today's EIP-8141 text; about 456K if it follows the repo to 6,772 bytes. The signature's bytes are the cost, not the check. Not measured on a devnet yet. | EIP-8141, my arithmetic | `docs/tech.md` |
+| Security level | Vitalik proposes 160 bits for all of Ethereum, over time (Dec 14). leanSPHINCS and leanXMSS first, leanVM next (192-bit field). ACDT #106 had picked 144. Not on a call record yet. | magicians 30775 | `docs/tech.md` |
 | leanXMSS | 1.8 KiB signatures. Without aggregation, 4K–16K attesters. | ACDC #193 | `docs/tech.md` |
 | Accounts today | Two no-fork options: a leanSPHINCS smart account, or the Bunker Mode Account. Neither audited. | public repos | `docs/implementations.md` |
 | Threat | AI labs say models found weaknesses; no method public. EF says treat BN254 as insecure; no break shown. Tornado Cash holds about $399M (Dec 10). | Drake, EF | `docs/threat.md` |
@@ -64,12 +65,13 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | `docs/custody.md` | Exchanges, custodians, stablecoin issuers: what each has said, and the MPC problem |
 | `docs/who-does-what.md` | Users, wallets, exchanges, whales, stakers, core devs, app devs |
 | `docs/calls.md` | Core dev calls digest: decided / agreed / open |
-| `docs/research.md` | ethresear.ch posts digest |
+| `docs/research.md` | ethresear.ch and Ethereum Magicians posts digest |
 | `docs/timeline.md` | Dated log, newest first |
 | `docs/open-questions.md` | What is open, what I have not verified |
 | `RESOURCES.md` | Every good source and what it is good for |
 | `sources/calls/INDEX.md` | All 30 calls since Nov 10 with decisions. Transcripts next to it. |
 | `sources/eips/` | Primary EIP texts, fetched Dec 10 |
+| `sources/forums/` | Full text of PQ forum threads, saved by `tools/whats_new.py` when it finds one |
 | `sources/tweets/` | 24 full tweets and an index of 83 from the X search |
 | `tools/sync_calls.py` | Pulls new call files, rebuilds the call index |
 | `tools/whats_new.py` | One command: what changed since the last look. State in `sources/watch/`. |
@@ -83,7 +85,7 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | Call agendas | `gh issue list --repo ethereum/pm` |
 | Forkcast, everything else | `https://forkcast.org/llms.txt` |
 | Forkcast PQAI plan, per audience | `https://forkcast.org/api/pqai.json` (copy of Dec 9 in `sources/forkcast/`) |
-| Research | `https://ethresear.ch/latest.json`, `https://ethereum-magicians.org/latest.json` |
+| Research | `python3 tools/whats_new.py` reads both forums: new threads by title or text, and new replies on threads the docs link to. Text lands in `sources/forums/`. |
 | EIP text | `https://raw.githubusercontent.com/ethereum/EIPs/master/EIPS/eip-<n>.md` |
 | Code | `ethereum/lean-sphincs`, `yoavw/bunker_mode_account`, `clawdbotatg/wedgie-pq` |
 | X | Austin's browser, when he shares a tab |

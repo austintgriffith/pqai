@@ -144,14 +144,14 @@
   "Hegota 8483": "Scheduled (acdc/193, 2026-12-10)"
  },
  "forum": {
-  "ethereum-magicians.org": 30755,
+  "ethereum-magicians.org": 30778,
   "ethresear.ch": 26423
  },
  "heads": {
   "clawdbotatg/wedgie-pq": "e40b3c7ed041d7beec4784c5e323dfb6d5afbb36",
   "clawdbotatg/wedgie-pqsafe": "4b9da4f443680401c4bed4faac6c6619b05b442a",
-  "ethereum/lean-sphincs": "a6d1db60a25539857124079b45ddc0c08d9fca65",
-  "ethereum/pq-chain-analysis": "62fa616d37365b0f648c41d8cbfd5220037ec47d",
+  "ethereum/lean-sphincs": "b8baf1bfaf5037632236cad4cb3479dfc36985fb",
+  "ethereum/pq-chain-analysis": "cf6e33242c8952faff96c3e5aa296f2950ac2ca6",
   "yoavw/bunker_mode_account": "5a74bbea54e0e26a94560944faceb63568421fc3"
  },
  "pm": [
@@ -237,8 +237,8 @@
    "updated": "2026-12-11T15:08:31Z"
   }
  },
- "saved": "2026-12-13 19:35 UTC",
- "saved_date": "2026-12-13",
+ "saved": "2026-12-14 16:38 UTC",
+ "saved_date": "2026-12-14",
  "seen_prs": [
   12890,
   12891,
@@ -273,6 +273,39 @@
   12921,
   12922,
   12923,
-  12924
- ]
+  12924,
+  12925,
+  12926
+ ],
+ "threads": {
+  "ethereum-magicians.org": {
+   "30375": 41,
+   "30718": 9,
+   "30740": 8,
+   "30775": 1,
+   "30776": 1,
+   "30777": 1,
+   "30778": 1
+  },
+  "ethresear.ch": {
+   "26261": 2,
+   "26283": 2,
+   "26285": 1,
+   "26292": 3,
+   "26300": 1,
+   "26304": 2,
+   "26324": 9,
+   "26329": 6,
+   "26330": 1,
+   "26345": 1,
+   "26347": 3,
+   "26356": 1,
+   "26357": 6,
+   "26358": 1,
+   "26382": 1,
+   "26386": 2,
+   "26389": 8,
+   "26391": 3
+  }
+ }
 }

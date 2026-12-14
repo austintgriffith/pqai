@@ -84,7 +84,7 @@ Both 8250 and 8272 matter to privacy apps. Dropping them is a cost to that group
 
 | Question | State on Dec 10 | Source |
 |---|---|---|
-| Which leanSPHINCS | Settled Dec 11: EIP-8141 follows the lean-sphincs repo, 5,646 bytes. The P-256 verifier was removed. | EIPs #12912, devnet spec |
+| Which leanSPHINCS | Open again. EIP-8141 has the 5,646-byte set (Dec 11). The repo moved to 160-bit, 6,772 bytes on Dec 14. | EIPs #12912, lean-sphincs #90 |
 | Transaction encoding | Switch frames to SSZ with tree hashes? Open. Besu skeptical; Nethermind and ethrex in favour. Was due as an async decision on Dec 9; not decided. | [EIPs #12845](https://github.com/ethereum/EIPs/pull/12845), PQ-EL #1 |
 | `ecRecover` gas | Lower the new cost so contracts that hardcode gas keep working? Draft, undecided. | [EIPs #12854](https://github.com/ethereum/EIPs/pull/12854) |
 | `ecRecover` vouching | A migrated account can approve one old-style signature per transaction. **Merged Dec 9.** | [EIPs #12862](https://github.com/ethereum/EIPs/pull/12862) |

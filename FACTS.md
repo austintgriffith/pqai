@@ -2,7 +2,7 @@
 
 The key numbers and dates, one row each. **Change a number here first, then in the docs.** `python3 tools/check_docs.py` reads the "Old values" column and flags any doc still using one.
 
-Last checked 2026-12-13.
+Last checked 2026-12-14.
 
 ## Forks and dates
 
@@ -20,15 +20,15 @@ Last checked 2026-12-13.
 
 | Fact | Value | Status | Source | Old values |
 |---|---|---|---|---|
-| Signature size, current | 5,646 bytes | Set Dec 9, under audit | `ethereum/lean-sphincs`, Forkcast | |
-| Signature size, in EIP-8141 text | 5,646 bytes | Aligned to the repo on Dec 11 (EIPs #12912). Was 7,740. | EIP-8141, devnet spec | `still says 7,740` |
-| Public key, current | 36 bytes | Set Dec 9, under audit | `ethereum/lean-sphincs` | |
-| Public key, in EIP-8141 text | 36 bytes; the account stores its hash, `keccak256(pk)` | Aligned Dec 11 | EIP-8141 | |
-| Solidity verifier, gas to run | at most 82,952 | Repo commit `28e21de`, Dec 10 | `ethereum/lean-sphincs` README | `82,988` |
+| Signature size, current | 6,772 bytes | Repo changed Dec 14 (lean-sphincs #90), under audit. Proposed; no call record yet. Was 5,646 from Dec 9. | `ethereum/lean-sphincs` | |
+| Signature size, in EIP-8141 text | 5,646 bytes | Behind the repo again since Dec 14. Aligned Dec 11 (EIPs #12912); was 7,740 before. | EIP-8141, devnet spec | `still says 7,740` |
+| Public key, current | 40 bytes | Repo changed Dec 14, under audit. Was 36. | `ethereum/lean-sphincs` | |
+| Public key, in EIP-8141 text | 36 bytes; the account stores its hash, `keccak256(pk)` | Aligned Dec 11, behind the repo since Dec 14 | EIP-8141 | |
+| Solidity verifier, gas to run | at most 91,330 (900 Keccak calls); calldata floor 461,720 after Glamsterdam | Repo commit `b8baf1b`, Dec 14 | `ethereum/lean-sphincs` README | `82,988`, `82,952`, `390,040` |
 | Send from a smart account today | about 0.40M gas | Measured on a Base fork | instant-wallet `docs/PQ.md` | `367,119`, `370K` |
-| Signatures per key | 340,000 (people), 32,610,000 (automated) | Decided at PQTS #18 per Forkcast, under audit | Forkcast, repo README | |
-| Signatures per key, in EIP-8141 text | 2^30 | Older | EIP-8141, EF site | |
-| Security level | 143-bit | | repo README | |
+| Signatures per key | 130,687 (people), 33,981,680 (automated) | Repo, Dec 14, under audit. Was 340,000 / 32.61M. Going 10x over only drops security from about 160 to about 144 bits (Vitalik, Dec 14). | repo README, magicians 30776 | `32.61 million` |
+| Signatures per key, in EIP-8141 text | 340,000 / 32,610,000 | Aligned Dec 11, behind the repo since Dec 14 | EIP-8141 | |
+| Security level | 159-bit (20-byte hashes). Called "160". | Repo, Dec 14. Vitalik proposes 160 bits as the long-term level for all of Ethereum. ACDT #106 had picked 144 over 160 on Dec 7. | repo README, magicians 30775 | `143-bit` |
 | Check cost, built in | 21,200 gas (830 Keccak permutations) | Draft. Was 13,200 before Dec 11. | EIP-8141 | `13,200` |
 | Verify gas cap for the public mempool | 100,000 | Staying for now | EIP-8141, PQ-EL #1 | |
 
@@ -37,7 +37,8 @@ Last checked 2026-12-13.
 | Fact | Value | Status | Source | Old values |
 |---|---|---|---|---|
 | PQ send, old 7,740-byte signature | about 516,000 gas (Ethlabs measured 518,881) | No longer the EIP's set | PQAI-Accounts README | `520K` |
-| PQ send, 5,646-byte signature | about 384,000 gas (the 36-byte key now rides in the proof too) | My arithmetic, Dec 12 | EIP-8141 | |
+| PQ send, 5,646-byte signature | about 384,000 gas (the 36-byte key now rides in the proof too) | My arithmetic, Dec 12. Still what EIP-8141 says. | EIP-8141 | |
+| PQ send, 6,772-byte signature | about 456,000 gas | My arithmetic, Dec 14. Only if EIP-8141 follows the repo. | EIP-8141 rules, repo sizes | |
 | ECDSA send as a frame transaction | about 27,000 gas | My arithmetic | EIP-8141 | |
 | PQ send through ERC-4337 today | 339,190 gas (7,740-byte set) | Measured by Ethlabs | PQAI-Accounts README | |
 | Aggregated (EIP-8288) | 33,000 gas per signature plus base costs | Draft, not in Hegotá | EIP-8288 | |
@@ -50,9 +51,9 @@ Last checked 2026-12-13.
 | leanXMSS signature | 1,894 bytes (calls say "1.8 KiB") | Current spec | EIP-8483, devnet spec, ACDC #193 | `1,556` |
 | leanXMSS public key | 36 bytes | Current spec | EIP-8483 | |
 | leanXMSS key lifetime | 2^32 slots, single tree | Decided for devnets | PQ-CL #7 | |
-| Who can register | `0x02` validators only | Draft text, questioned on calls | EIP-8483 | |
+| Who can register | `0x01` and `0x02` validators. `0x00` must convert first. | Draft text since Dec 14 (EIPs #12861). Was `0x02` only. | EIP-8483 | |
 | Registration fee | Fixed 0.0005 ETH per request, before and after the fork | Draft text, provisional | EIP-8483 (Dec 13) | `then a moving fee` |
-| Registration proof | leanXMSS signature at any leaf | Draft text | EIPs #12923 (Dec 13) | `first one-time slot` |
+| Registration proof | leanXMSS signature at any leaf | Draft text. Contract bytecode fixed to match on Dec 14 (EIPs #12925). | EIPs #12923 (Dec 13) | `first one-time slot` |
 | Unregistered at the switch | Exited. Withdrawal delay 16,384 epochs, about 73 days. | Breakout design | PQ-CL #2 | `72 day` |
 | `0x00` validators left | about 9,200 (Aug 2026), roughly 300,000 ETH | | EIP-8365, EIP-8433 | |
 | Attesters without aggregation | 4,000 to 16,000 | Estimate | ACDC #193 | |

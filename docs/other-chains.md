@@ -55,7 +55,8 @@ Sources for each row: [pqtracker](https://pqtracker.xyz/) (Dec 10), [The Block's
 | ML-DSA-65 | lattice | ~1,900 | ~3,300 | Sui, NEAR |
 | SLH-DSA-128s | hash | 32 | 7,856 | Aptos, BNB, Solana option |
 | SHRINCS | hash | 48 | 548 to 5,777 | Bitcoin proposal |
-| leanSPHINCS | hash | 36 | 5,646 | Ethereum |
+| Bonsai | hash | not checked | 7,812 | Zcash |
+| leanSPHINCS | hash | 40 | 6,772 (repo, Dec 14; EIP-8141 still 5,646) | Ethereum |
 
 - Lattice signatures are smaller but the keys are big, and the maths is newer.
 - Hash-based needs only a hash function to be safe. It wins when the key travels with every signature and when signatures are folded into one proof, which is Ethereum's plan. ([ethresear.ch, Sep 15](https://ethresear.ch/t/post-quantum-lattice-or-hash-based-one-question-two-right-answers/26003): "the broader internet is converging on lattices, Ethereum on hashes. Neither side is confused.")

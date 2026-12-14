@@ -14,7 +14,7 @@ The cost: hash-based signatures are big, and they can't be combined the way BLS 
 
 | Name | What it is | Where |
 |---|---|---|
-| **leanSPHINCS** | Hash-based signature for user accounts. SPHINCS family. Parameters chosen Dec 9 ("chosen, not final"): 5,646-byte signature, 36-byte public key, 143-bit security. | Execution |
+| **leanSPHINCS** | Hash-based signature for user accounts. SPHINCS family. Repo parameters since Dec 14: 6,772-byte signature, 40-byte public key, 159-bit security. EIP-8141 still has the Dec 9 set (5,646 bytes). | Execution |
 | **leanXMSS** | Hash-based signature for validators. Single-layer tree, 2^32 lifetime (PQ-CL #7). 1,894 bytes in the current spec (EIP-8483; calls say "1.8 KiB"), down from 2,404 on pq-devnet-2. BLS is 96 bytes. **Stateful**: each signature uses up a one-time slot. | Consensus |
 | **leanVM** | A minimal zkVM. Proves "these N signatures are valid" in one SNARK. Replaces BLS aggregation. One implementation so far. | All |
 | **leanPCS** | Enshrined support for cheap post-quantum ZK proof verification. The replacement for what BN254 pairings did for privacy apps and rollups. | Execution |
@@ -42,17 +42,40 @@ leanXMSS keys are a pile of one-time signatures. Use the same slot twice and the
 
 leanSPHINCS for user accounts avoids this problem but has a signature limit. A paymaster signing constantly has to count and rotate.
 
-## leanSPHINCS as of Dec 9
+## leanSPHINCS as of Dec 14
 
-From [pqtracker](https://pqtracker.xyz/updates/), checked by hand there:
+**Dec 14: the repo moved to 160-bit security** ([lean-sphincs #90](https://github.com/ethereum/lean-sphincs/pull/90)). Signature 6,772 bytes (was 5,646), public key 40 bytes (was 36), 130,687 signatures per key for people and about 34M for automated signers. EIP-8141 has not followed yet. Numbers side by side: [implementations](implementations.md).
+
+Why, from [Vitalik's post](https://ethereum-magicians.org/t/why-160-bits-should-be-ethereums-long-term-security-level/30775) (Dec 14, his proposal):
+
+- 144 bits was agreed "last week". Signatures at 144 with everything else at 128 is an uneven posture, so either go back to 128 or raise everything. He argues for raising everything to 160, over years, not now.
+- The reason to go above 128 is doubt about what AI can do to hash functions over a long time. Things like light clients baked into hardware cannot be upgraded later.
+- Why 160 and not 192: above 160 the 20-byte address format has to change, and nobody has a good way to do that. At 160 with 20-byte addresses Ethereum gives up address collision resistance, which he accepts for now.
+- Cost: signatures and STARKs grow about 1.56x against 128-bit; everything else 1.25x at most. STARK proofs go from about 70 kB to 87–110 kB.
+- Next: leanVM moves to a 192-bit field (from 128) "in the next week or two". EIP-8288 with leanPCS "in six months" would use the same field.
+
+How it compares, from [his second post](https://ethereum-magicians.org/t/notes-on-comparison-between-leansphincs-vs-bonsai-vs-shrincs/30776) (Dec 14):
+
+| Scheme | For | Security | Hash | Signature | Hashes to verify | Signatures per key |
+|---|---|---|---|---|---|---|
+| SHRINCS | Bitcoin proposal | about 128 | SHA-256 | 5,777 bytes | 420–2,745 | 1.1 trillion |
+| Bonsai | Zcash | about 160 | BLAKE2 | 7,812 bytes | 656 | 2.92M (pruned), 461M |
+| leanSPHINCS | Ethereum | about 160 | Keccak | 6,772 bytes | 920 | 131K (pruned), 34M |
+
+- Ethereum trades compute for bytes: in core dev thinking compute is cheapest, bandwidth is in the middle, permanent storage costs most. So leanSPHINCS is 1 KB smaller than Bonsai and takes more hashes to verify.
+- Keccak costs more per hash than BLAKE2. To keep signing time equal, leanSPHINCS uses smaller bottom trees, which is why its per-key limit is lower.
+- The limit is soft. Sign 10x past it and security drops from about 160 bits to about 144.
+- He does not expect Ethereum and Zcash to share one scheme: different hash functions already make them differ.
+
+Earlier, from [pqtracker](https://pqtracker.xyz/updates/) on Dec 9, checked by hand there:
 
 - Own repo: [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs). One parameter set, a Lean 4 security proof, a reference EVM verifier.
-- Signature 5,646 bytes. An ECDSA signature is 65.
-- The 143-bit security holds if one key signs at most 340,000 times (normal users) or 32.61 million times (automated signers). Forkcast lists this as decided (PQTS #18, parameters set Dec 9, still under audit). EIP-8141's text and the EF site still say 2^30; they are older.
+- Signature 5,646 bytes then (6,772 since Dec 14). An ECDSA signature is 65.
+- The Dec 9 set allowed 340,000 signatures per key for normal users and about 32.6M for automated signers. Forkcast lists that as decided (PQTS #18, still under audit). The repo replaced those numbers on Dec 14.
 - On a Ledger Nano S+: modelled at about 50 seconds to make a key and 18–29 to sign ([proof-of-concept repo](https://github.com/nconsigny/lean-sphincs-HW-PoC); ACDT #106 heard the same). See [wallets](wallets.md).
 - A Solidity verifier costs about 400K gas if used before the fork.
 - First audit started Dec 9. The README says don't use in production.
-- EIP-8141 specified an older 7,740-byte version until Dec 11. That is where the "7.5 KB, 118x bigger" complaint on X comes from. The EIP now uses the 5,646-byte set, about 87x ([EIPs #12912](https://github.com/ethereum/EIPs/pull/12912)).
+- EIP-8141 specified an older 7,740-byte version until Dec 11. That is where the "7.5 KB, 118x bigger" complaint on X comes from. The EIP now uses the 5,646-byte set, about 87x ([EIPs #12912](https://github.com/ethereum/EIPs/pull/12912)). The repo's 6,772 bytes is about 104x.
 - Scheme page: [sphincs.art](http://sphincs.art). Proof: [formal/README](https://github.com/ethereum/lean-sphincs/blob/main/formal/README.md).
 
 pq-devnet-2 (Dec 8): 65,536 validators signing leanXMSS on all eight consensus clients, and finalizing.
@@ -114,7 +137,7 @@ What Frames does and does not do:
 - An account can keep its address, history and tokens when it moves to PQ.
 - By itself it is not post-quantum. The tracking site says: "EIP-8141 is necessary but not sufficient."
 
-**leanSPHINCS in the EIP text (since Dec 11, [EIPs #12912](https://github.com/ethereum/EIPs/pull/12912)):** 5,646-byte signature and a 36-byte public key (18-byte seed + 18-byte root), both carried in the proof. The account stores `keccak256(pk)`. 21,200 gas (830 Keccak permutations). 340,000 signatures per key, or 32,610,000 for the automated profile. It follows [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs). Before Dec 11 the text said 7,740 bytes, a 32-byte key and 2^30 signatures.
+**leanSPHINCS in the EIP text (since Dec 11, [EIPs #12912](https://github.com/ethereum/EIPs/pull/12912); behind the repo since Dec 14):** 5,646-byte signature and a 36-byte public key (18-byte seed + 18-byte root), both carried in the proof. The account stores `keccak256(pk)`. 21,200 gas (830 Keccak permutations). 340,000 signatures per key, or 32,610,000 for the automated profile. It follows [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs). Before Dec 11 the text said 7,740 bytes, a 32-byte key and 2^30 signatures.
 
 **Vitalik's take (Dec 3):** the protocol side is simple and well understood. Most of the work is in wallets. The hard part is one standard leanSPHINCS smart-contract wallet, formally verified, with normal everyday features. ([Crypto Briefing](https://cryptobriefing.com/ethereum-pqai-eip-8141-leansphincs-wallet/))
 
@@ -149,7 +172,7 @@ Adding a PQ key is half the job. The old ECDSA key still works until you kill it
 
 ## Cost per send
 
-*My arithmetic from the EIP-8141 gas rules, 2026-12-12. Draft numbers; they will move. Nothing measured on a devnet yet.*
+*My arithmetic from the EIP-8141 gas rules, 2026-12-12; the 6,772-byte row added 2026-12-14. Draft numbers; they will move. Nothing measured on a devnet yet.*
 
 A frame transaction pays the larger of (a) normal gas or (b) a floor of 12,000 + 64 gas per byte. For a multi-kilobyte signature the floor always wins, so **the cost is the signature's size, not the checking.**
 
@@ -157,14 +180,15 @@ A frame transaction pays the larger of (a) normal gas or (b) a floor of 12,000 +
 |---|---|---|---|
 | EOA, frame transaction, ECDSA | 65 bytes | 27,000 | 0.00003 ETH |
 | PQ account, leanSPHINCS (EIP-8141 since Dec 11) | 5,646 bytes plus the 36-byte key | 384,000 | 0.0004 ETH |
+| PQ account, if EIP-8141 follows the repo (Dec 14 set) | 6,772 bytes plus the 40-byte key | 456,000 | 0.0005 ETH |
 | PQ account, the old set (EIP-8141 before Dec 11) | 7,740 bytes | 516,000 | 0.0005 ETH |
 | PQ account, after aggregation (EIP-8288) | not in the block | roughly 50,000 | 0.00005 ETH |
 
 - Cross-check for the old set: the [Ethlabs PQAI-Accounts README](https://github.com/ethlabs-org/PQAI-Accounts) gives 518,881 gas for the same transfer.
 - Checking a leanSPHINCS signature natively is 21,200 gas (830 Keccak permutations). The byte floor is larger, so the floor is what you pay.
 - EIP-8288 charges 3,000 gas per signature plus 30,000 for its share of the block proof: 33,000 per signature. See [Aggregation](#aggregation-eip-8288) below.
-- Before the fork, in a smart account: the Solidity verifier is ≤82,952 gas to run plus a 390,040-gas data floor after Glamsterdam (lean-sphincs README). Measured on a Base fork: about 0.40M gas a send ([implementations](implementations.md)).
-- A block is also limited by bytes. 5.6 KB per transaction is the network cost until aggregation ships.
+- Before the fork, in a smart account: the Solidity verifier is ≤91,330 gas to run plus a 461,720-gas data floor after Glamsterdam (lean-sphincs README, Dec 14). Measured on a Base fork with the Dec 10 set: about 0.40M gas a send ([implementations](implementations.md)).
+- A block is also limited by bytes. 5.6 KB per transaction (6.8 KB on the Dec 14 set) is the network cost until aggregation ships.
 
 Other numbers: Falcon-512 in plain EVM is over 1M gas. pq-orbit at 8k attesters is about 0.55 MB of signatures per slot ([eip8141.io](https://eip8141.io/pq-roadmap), [pq-orbit](https://ethlabs.org/writings/pq-orbit.html)).
 
@@ -187,14 +211,15 @@ The transaction stops carrying its signature. It carries a 96-byte note instead:
 
 ## Validators: registering and switching
 
-*Read from [EIP-8483](https://eips.ethereum.org/EIPS/eip-8483) and [EIP-8530](https://eips.ethereum.org/EIPS/eip-8530) on 2026-12-10. EIP-8483 re-read on 2026-12-13 after its fee and proof rules changed. Both Drafts.*
+*Read from [EIP-8483](https://eips.ethereum.org/EIPS/eip-8483) and [EIP-8530](https://eips.ethereum.org/EIPS/eip-8530) on 2026-12-10. EIP-8483 re-read on 2026-12-13 after its fee and proof rules changed, and on 2026-12-14 after it opened to `0x01`. Both Drafts.*
 
 **EIP-8483 (in Hegotá): register a PQ key.**
 
 - The validator's **withdrawal address** calls a system contract with 72 bytes: a 36-byte leanXMSS public key and 36 bytes meant for randomness (VRF) data. Builders register 36 bytes.
 - The BLS key is not used. That is the point: once BLS is in doubt, a BLS-signed "here is my new key" proves nothing.
 - Needs a 1,894-byte proof that you hold the key. Fee: a fixed 0.0005 ETH per request, before and after the fork (provisional). The moving fee was removed on Dec 12–13. Gas is about 637,000 per request before the fork and 150,000–246,000 after, so registering early costs about 0.0005 ETH more at 1.1 gwei (the EIP's numbers).
-- **Only `0x02` (compounding) validators can register.** `0x00` and `0x01` must convert first.
+- **`0x01` and `0x02` validators can register** (since Dec 14, [EIPs #12861](https://github.com/ethereum/EIPs/pull/12861); it was `0x02` only). `0x00` must convert first. The contract cannot see credentials, so a `0x00` request still pays the fee and is then ignored.
+- Moving a validator between clients needs the list of used leaves to come along. A draft file format for that was posted Dec 14 ([EIPs #12926](https://github.com/ethereum/EIPs/pull/12926), [thread](https://ethereum-magicians.org/t/30778)).
 - You can register again to replace it. What counts is what is registered when the switch fork activates.
 - Why `0x02` conversion is slow today: rewards only sweep out above 2,048 ETH. [EIP-8148](https://eips.ethereum.org/EIPS/eip-8148) (Draft, "considered" for Hegotá) lets a `0x02` validator set its own sweep level.
 - The contract can be deployed and used before the fork.

@@ -36,7 +36,7 @@ Status letters below are from [Forkcast](https://forkcast.org/pqai/) (Dec 10): S
 **In:**
 
 - **Frame transactions (EIP-8141).** The headliner. Accounts define their own signature check. See [tech](tech.md).
-- **leanSPHINCS in a PROOF frame.** The signature rides in its own frame and is verified outside the EVM. Picked from four designs at ACDT #105. Each transaction carries the full 5,646-byte signature and the 36-byte key (the EIP moved to this set on Dec 11; [tech](tech.md)). Opt-in.
+- **leanSPHINCS in a PROOF frame.** The signature rides in its own frame and is verified outside the EVM. Picked from four designs at ACDT #105. Each transaction carries the full 5,646-byte signature and the 36-byte key (the EIP moved to this set on Dec 11; the repo went to 6,772 bytes on Dec 14 and the EIP has not followed; [tech](tech.md)). Opt-in.
 - **A way to retire the old ECDSA key.** Candidate is SETSELFDELEGATE (EIP-7851), picked over SETCODEFROM (EIP-8298) on Dec 8. Plus restricted `ecRecover` (EIP-8151), which is contested.
 - **Validator PQ key registration (EIP-8483).** Validators register a leanXMSS key next to their BLS key. "Registering is additive and activates nothing on its own." Scheduled at ACDC #193 (Dec 10), straight from proposed. Toni Wahrstätter says it "doesn't even need to wait for the fork and will likely happen before."
 - **No new BLS withdrawal credentials (EIP-8365).** Scheduled (ACDC #193). Existing validators untouched. A deposit that would create a new `0x00` validator is skipped and the ETH is lost.
@@ -113,7 +113,7 @@ First replies on the [forum thread](https://ethereum-magicians.org/t/the-fastest
 - The choice between PQ Gasper and decoupled consensus was due end of January. At ACDC #193 (Dec 10) no choice was made. The Izar headliner is decided in January, and likely not at the next ACDC (now Dec 22). Decoupled consensus was called "out of the picture at this point" for the first step (Francesco D'Amato).
 - Potuz doubts more than ~5,000 attesters works without deep networking changes, because healing a fork needs several attestations per validator in one block.
 - Validators that don't register a PQ key are exited at the PQ fork, with a withdrawal delay of about 73 days.
-- Fight in progress: should only 0x02 (compounding) validators be allowed to register? It pushes consolidation. It also risks losing Lido CSM home operators, who run 0x01 validators (PQ-CL #8). Rocket Pool "possibly" too, per one chat line at PQ-CL #3.
+- Settled in the draft on Dec 14: `0x01` validators can register too ([EIPs #12861](https://github.com/ethereum/EIPs/pull/12861)). The argument before that: should only 0x02 (compounding) validators be allowed to register? It pushes consolidation. It also risks losing Lido CSM home operators, who run 0x01 validators (PQ-CL #8). Rocket Pool "possibly" too, per one chat line at PQ-CL #3.
 - Proposals to disable or cap attester slashing during the transition, so forged signatures can't mass-slash.
 
 **Other signals (Dec 9–10):**

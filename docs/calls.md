@@ -128,7 +128,7 @@ From the summary; the quoted lines are checked against the transcript.
 ### Dec 7 — ACDT #106: PQ-only
 
 - Broad support for stripping every non-PQ EIP from the next devnet.
-- Signature specs soft-frozen: ~5.7 KB, 144-bit security (chosen over 160). It was 8 KB at 128-bit before.
+- Signature specs soft-frozen: ~5.7 KB, 144-bit security (chosen over 160). It was 8 KB at 128-bit before. (Dec 14: the repo went to 160 anyway; see [tech](tech.md#leansphincs-as-of-dec-14).)
 - A Solidity verifier costs ~400K gas if deployed before the fork.
 - Ledger Nano S: key generation ~50 seconds, signing ~20 seconds.
 - Timing: Kev says April is reasonable. Potuz wants to aim for March so mainnet lands in April. Ansgar says end of Q1 only works with 2–3 tiny EIPs, otherwise May–June.

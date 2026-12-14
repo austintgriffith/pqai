@@ -1,6 +1,6 @@
 # Implementations
 
-Code you can read today. As of 2026-12-10. Everything here comes from the public repos.
+Code you can read today. As of 2026-12-10; the leanSPHINCS numbers as of 2026-12-14. Everything here comes from the public repos.
 
 Neither is audited. Neither is for real funds.
 
@@ -16,24 +16,29 @@ The signature scheme for user accounts. README says: "Under audit. Do not use in
 - A Python reference signer: `evm/sphincs.py`.
 - A Solidity reference verifier: `evm/src/LeanSphincs.sol`.
 
-**Numbers (README and `evm/gas.json`, commit `28e21de`, Dec 10)**
+**Numbers (README, commit `b8baf1b`, Dec 14)**
 
-| | |
-|---|---|
-| Signature | 5,646 bytes |
-| Public key | 36 bytes |
-| Secret seed | 32 bytes |
-| Security | 143-bit |
-| Signatures per key | 340,000 (standard users) / 32,610,000 (automated users) |
-| Verify on chain, execution | at most 82,952 gas (812 Keccak calls). |
-| Verify on chain, calldata | 390,040 gas floor after Glamsterdam |
-| Construction | FORS k=16 a=10, hypertree 18+5+5, WOTS+C v=36 w=16 T=340 |
+The repo moved to 20-byte hashes on Dec 14 ([lean-sphincs #90](https://github.com/ethereum/lean-sphincs/pull/90)). Everything got a little bigger.
 
-**One parameter set now.** On Dec 11 EIP-8141 was changed to follow this repo: 5,646-byte signature, 36-byte key, 21,200 gas when the protocol checks it natively. The old 7,740-byte set is gone. See [tech.md](tech.md).
+| | Now (Dec 14) | Dec 10 to Dec 14 |
+|---|---|---|
+| Signature | 6,772 bytes | 5,646 bytes |
+| Public key | 40 bytes | 36 bytes |
+| Secret seed | 32 bytes | 32 bytes |
+| Security | 159-bit | 143 bits |
+| Signatures per key, standard users | 130,687 | 340,000 |
+| Signatures per key, automated users | 33,981,680 | 32.61M until Dec 14 |
+| Verify on chain, execution | at most 91,330 gas (900 Keccak calls) | about 83K gas |
+| Verify on chain, calldata | 461,720 gas floor after Glamsterdam | about 390K |
+| Construction | FORS k=17 a=10, hypertree 20+5+5, WOTS+C v=40 w=16 T=375 | FORS k=16 a=10, hypertree 18+5+5, WOTS+C v=36 w=16 T=340 |
 
-**Signing limits count requests.** The README now says the 340,000 limit counts every signing request, "including repeated requests and requests that return no signature", and that the reference signer and verifier "do not enforce the limits". A wallet has to count.
+**Two sets again.** EIP-8141 was aligned to this repo on Dec 11 at 5,646 bytes, 36-byte key, 21,200 gas for the native check. The repo then moved on Dec 14 and the EIP has not followed yet (no pull request as of Dec 14). The change is proposed: the repo merged it and Vitalik argues for it ([post](https://ethereum-magicians.org/t/why-160-bits-should-be-ethereums-long-term-security-level/30775)), but ACDT #106 picked 144-bit over 160 on Dec 7 and no call record reverses that yet. See [tech.md](tech.md).
 
-The calldata is the real cost before Hegotá: about 390K gas per signature, against about 83K to run the check.
+**Signing limits count requests.** The README says the limit counts every signing request, "including repeated requests and requests that return no signature", and that the reference signer and verifier "do not enforce the limits". A wallet has to count. The limit is soft: going 10x over drops security from about 160 bits to about 144 ([Vitalik, Dec 14](https://ethereum-magicians.org/t/notes-on-comparison-between-leansphincs-vs-bonsai-vs-shrincs/30776)).
+
+**Two profiles.** "Standard" keeps 2^10 leaves of the top tree (Vitalik calls it pruned mode, "the mode we expect most people to use"): 130,687 signatures, about 629K hashes to make a key. "Automated" keeps the whole 2^20 tree: about 34M signatures, about 644M hashes to make a key. Signing is about 85K hashes either way once the trees are cached.
+
+The calldata is the real cost before Hegotá: about 462K gas per signature, against about 91K to run the check.
 
 ## Bunker Mode Account — `yoavw/bunker_mode_account`
 
@@ -97,7 +102,7 @@ Prototypes. Not audited by a person. Not for real funds. Facts below are from th
 
 **The idea: a Safe owner that needs two keys.** `BothSigner` is a small contract that owns a Safe. A signature is good only if a P-256 key and a leanSPHINCS key both sign. A copied post-quantum key, or a bug in the new scheme's check, moves nothing without the other key.
 
-**Scheme.** The `ethereum/lean-sphincs` scheme and its verifier bytes at commit `1758c48`: 5,646-byte signatures, 340,000 signatures per key. Upstream changed the verifier again later on Dec 10 (`28e21de`); these builds have not moved to it. Not the 7,740-byte set in EIP-8141.
+**Scheme.** The `ethereum/lean-sphincs` scheme and its verifier bytes at commit `1758c48`: 5,646-byte signatures, 340,000 signatures per key. Upstream changed the verifier again later on Dec 10 (`28e21de`); these builds have not moved to it, or to the 6,772-byte set of Dec 14. Not the 7,740-byte set that was in EIP-8141.
 
 **Contracts (Ethereum and Base)**
 

@@ -2,7 +2,7 @@
 """Look around and say what changed since the last look.
 
 Usage:
-  python3 tools/whats_new.py          report only, changes nothing but new call files
+  python3 tools/whats_new.py          report only, changes nothing but new call files and forum texts
   python3 tools/whats_new.py --save   report, then save the new state as the baseline
 
 Run it, read the report, fold what matters into docs/, then run with --save.
@@ -32,12 +32,18 @@ PAGES = {
     "lean-sphincs-README.md": "https://raw.githubusercontent.com/ethereum/lean-sphincs/main/README.md",
 }
 FORUMS = {
-    "ethresear.ch": "https://ethresear.ch/latest.json",
-    "ethereum-magicians.org": "https://ethereum-magicians.org/latest.json",
+    "ethresear.ch": "https://ethresear.ch",
+    "ethereum-magicians.org": "https://ethereum-magicians.org",
 }
+FORUM_DIR = os.path.join(ROOT, "sources", "forums")
 WORDS = re.compile(
     r"quantum|\bpq\b|pqai|sphincs|xmss|\blean|hash-based|frame|8141|7851|8151|8298|8483|8288|"
     r"hegot|izar|bn254|ecrecover|lattice|ml-dsa|falcon|aggregation|orbit|gasper", re.I)
+
+# A new forum post whose title has none of WORDS still counts if its text has two of these.
+BODY_WORDS = re.compile(
+    r"post-quantum|quantum-safe|pqai|sphincs|xmss|leanvm|leansig|hash-based sig|ml-dsa|"
+    r"hegot|\bizar\b|bn254|eip-8141|eip-8288", re.I)
 
 out = []
 
@@ -74,6 +80,90 @@ def show_diff(old, new, name, limit=60):
         say("    " + l[:220])
     if len(lines) > limit:
         say(f"    ... {len(lines) - limit} more diff lines")
+
+
+def forum_ids_in_docs(host):
+    """Thread ids of this forum that the docs already link to. Those get watched for replies."""
+    files = [os.path.join(ROOT, f) for f in ("RESOURCES.md", "INDEX.md", "README.md")]
+    docs = os.path.join(ROOT, "docs")
+    files += [os.path.join(docs, f) for f in os.listdir(docs) if f.endswith(".md")]
+    ids = set()
+    for f in files:
+        if os.path.exists(f):
+            ids |= set(re.findall(re.escape(host) + r"/t/(?:[^/\s)]+/)?(\d+)", open(f).read()))
+    return ids
+
+
+def forum_text(base, tid):
+    """Whole thread as plain text, opening post and replies."""
+    parts = []
+    for page in range(1, 6):
+        raw = get(f"{base}/raw/{tid}?page={page}")
+        if not raw or not raw.strip():
+            break
+        parts.append(raw)
+    return "\n".join(parts)
+
+
+def forum_save(name, base, t, text):
+    os.makedirs(FORUM_DIR, exist_ok=True)
+    head = f'# {t["title"]}\n\n{base}/t/{t["id"]} , fetched {datetime.date.today().isoformat()}, {t.get("posts_count", "?")} posts\n\n'
+    open(os.path.join(FORUM_DIR, f'{name}-{t["id"]}.md'), "w").write(head + text)
+
+
+def forums(st, new):
+    """New PQ threads (by title or by text) and new replies on threads the docs link to.
+
+    The text of every hit is saved in sources/forums/ so it can be read locally.
+    """
+    say("\n## Research forums")
+    for name, base in FORUMS.items():
+        top = st.get("forum", {}).get(name, 0)
+        counts = dict(st.get("threads", {}).get(name, {}))
+        created, active = {}, {}
+        for page in range(6):  # newest first, back to the last thread we saw
+            raw = get(f"{base}/latest.json?order=created&page={page}")
+            got = json.loads(raw).get("topic_list", {}).get("topics", []) if raw else []
+            got = [t for t in got if not t.get("pinned")]
+            created.update({t["id"]: t for t in got})
+            if not got or not top or min(t["id"] for t in got) <= top:
+                break
+        for page in range(2):  # most recently replied to
+            raw = get(f"{base}/latest.json?page={page}")
+            for t in (json.loads(raw).get("topic_list", {}).get("topics", []) if raw else []):
+                active[t["id"]] = t
+        if not created and not active:
+            say(f"  {name}: could not fetch")
+            continue
+        quiet = True
+        for t in sorted((t for t in created.values() if top and t["id"] > top), key=lambda t: t["id"]):
+            text = None
+            hit = WORDS.search(t.get("title", "") + " " + " ".join(str(x) for x in t.get("tags") or []))
+            if not hit:
+                text = forum_text(base, t["id"])
+                hit = len(BODY_WORDS.findall(text[:20000])) >= 2
+            if hit:
+                quiet = False
+                say(f'  NEW {base}/t/{t["id"]} {t.get("created_at", "")[:10]} {t["title"][:110]}')
+                forum_save(name, base, t, text if text is not None else forum_text(base, t["id"]))
+                counts[str(t["id"])] = t.get("posts_count", 1)
+        for tid in sorted(set(counts) | forum_ids_in_docs(name), key=int):
+            t = active.get(int(tid)) or created.get(int(tid))
+            if not t:
+                continue
+            n, old = t.get("posts_count", 0), counts.get(str(tid))
+            if old is not None and n > old:
+                quiet = False
+                say(f'  {n - old} new replies: {base}/t/{tid} {t["title"][:100]}')
+                forum_save(name, base, t, forum_text(base, tid))
+            counts[str(tid)] = n
+        if not top:
+            say(f"  {name}: first look")
+        elif quiet:
+            say(f"  {name}: none new")
+        if created:
+            new.setdefault("forum", {})[name] = max(top, max(created))
+        new.setdefault("threads", {})[name] = counts
 
 
 def main():
@@ -220,23 +310,7 @@ def main():
         say("  none new")
     new["pm"] = sorted(seen | {i["number"] for i in issues})
 
-    say("\n## Research forums")
-    for name, url in FORUMS.items():
-        raw = get(url)
-        if raw is None:
-            say(f"  {name}: could not fetch")
-            continue
-        topics = json.loads(raw).get("topic_list", {}).get("topics", [])
-        top = st.get("forum", {}).get(name, 0)
-        fresh = [t for t in topics if t["id"] > top and WORDS.search(t.get("title", ""))]
-        for t in sorted(fresh, key=lambda t: t["id"]):
-            say(f'  {name}/t/{t["id"]} {t.get("created_at", "")[:10]} {t["title"][:110]}')
-        if not top:
-            say(f"  {name}: first look")
-        elif not fresh:
-            say(f"  {name}: none new")
-        if topics:
-            new.setdefault("forum", {})[name] = max(top, max(t["id"] for t in topics))
+    forums(st, new)
 
     say("\n## Not covered by this script")
     say("  X posts (needs Austin's browser), Austin's recorded calls (scribe), company blogs.")
