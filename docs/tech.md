@@ -208,7 +208,7 @@ The transaction stops carrying its signature. It carries a 96-byte note instead:
 - Not done: the proof's verification key and the hash function are "TBD". No reference implementation.
 - How it meets EIP-8141: 8141 says a proof frame's (verifier, message, key) is the same triple 8288 aggregates, and "a later EIP" can let the protocol strip the proof. 8288 itself still describes its own mode-5 frame and does not mention proof frames. The two texts have not been merged.
 - It is written to work with FOCIL (EIP-7805), which is out of Hegotá.
-- Someone built the idea as a contract: [Aseity](implementations.md#aseity--unattended-backpackaseity) checks one recursive leanVM proof in Solidity on mainnet, for 110 to 130 million gas a settlement (its README, Dec 14). Not audited.
+- An edge case, but interesting: someone built the idea as a contract. [Aseity](implementations.md#aseity--unattended-backpackaseity) checks one recursive leanVM proof in Solidity on mainnet, for 110 to 130 million gas a settlement (its README, Dec 14). Not audited.
 
 ## Validators: registering and switching
 
