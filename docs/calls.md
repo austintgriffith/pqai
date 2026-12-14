@@ -58,7 +58,7 @@ Source: [Forkcast](https://forkcast.org/artifacts/acdc/2026-12-10_193/tldr.json)
 - **Out of Hegotá (declined):** FOCIL (EIP-7805), EIP-8334, EIP-8383, EIP-8411.
 - **In Hegotá (scheduled):** EIP-8483 validator PQ key registration (straight from proposed to scheduled), EIP-8365 no new 0x00 validators (deposits after the fork are burned; scheduled "without Barnabas' changes"), EIP-8015. Potuz called 8483 "just a shell" with changes still coming.
 - **The I\* consensus upgrade is named Izar.** The execution half has no name yet.
-- **Next ACDC:** said to be Dec 22 on the call; the agenda issue now says Dec 24. ACDC and ACDE may each decide things for the other layer.
+- **Next ACDC:** Dec 22, a Tuesday. The agenda issue said Dec 24 for a few days, then moved back ([pm #2346](https://github.com/ethereum/pm/issues/2346), read Dec 14). ACDC and ACDE may each decide things for the other layer.
 
 **Agreed in principle**
 
@@ -202,11 +202,11 @@ Not PQ, but it sets the Hegotá clock.
 | Date | Call | What |
 |---|---|---|
 | Dec 15 | PQ-CL #10 ([pm #2344](https://github.com/ethereum/pm/issues/2344)) | How validators consolidate: contract fields or EIP-8148. Registration contract API freeze. |
-| Dec 14 | ACDT #107 | Devnet status |
+| Dec 14 | ACDT #107 ([pm #2342](https://github.com/ethereum/pm/issues/2342)) | Held. Transcript not out as of Dec 14. Agenda: hegota-devnet-0 status, leanSPHINCS and leanXMSS, EIP-8483 fields or EIP-8148, hegota-devnet-1 scope (SSZ frames, leanVM 0.23.0 final), EIP-8151 benchmarks. |
 | Dec 15 | PQAI Community Call: App and Wallet Impact | 14:00 UTC. One-time call, posted Dec 10 ([pm #2343](https://github.com/ethereum/pm/issues/2343)). Overview of the migration EIPs, EIP-8151 breaking changes, frames' ecosystem impact, Q&A. No PQ-EL #2 agenda is posted as of Dec 10. Glamsterdam on Hoodi the same day. |
 | Dec 15 | PQ-EL #2 | Set at PQ-EL #1 for this Tuesday. No agenda posted as of Dec 10. |
 | Dec 17 | ACDE #251 | **Final Hegotá scope** |
-| Dec 24 | ACDC #194 ([pm #2346](https://github.com/ethereum/pm/issues/2346)) | Slashing cap. The Izar headliner is not expected here; that is January. |
+| Dec 22 | ACDC #194 ([pm #2346](https://github.com/ethereum/pm/issues/2346)) | Slashing cap. The Izar headliner is not expected here; that is January. |
 
 ## How to refresh this
 

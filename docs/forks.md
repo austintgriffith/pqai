@@ -110,7 +110,7 @@ First replies on the [forum thread](https://ethereum-magicians.org/t/the-fastest
 **What the calls add** (details in [calls](calls.md)):
 
 - "FastPath" and pq-orbit are the same family of idea. FastPath was first shown at PQ-CL #8 on Dec 8 as: take the top 16,000 or so validators by stake. pq-orbit (Dec 10) is the written-up version, with rotating seats for small validators.
-- The choice between PQ Gasper and decoupled consensus was due end of January. At ACDC #193 (Dec 10) no choice was made. The Izar headliner is decided in January, and likely not at the next ACDC (now Dec 24). Decoupled consensus was called "out of the picture at this point" for the first step (Francesco D'Amato).
+- The choice between PQ Gasper and decoupled consensus was due end of January. At ACDC #193 (Dec 10) no choice was made. The Izar headliner is decided in January, and likely not at the next ACDC (now Dec 22). Decoupled consensus was called "out of the picture at this point" for the first step (Francesco D'Amato).
 - Potuz doubts more than ~5,000 attesters works without deep networking changes, because healing a fork needs several attestations per validator in one block.
 - Validators that don't register a PQ key are exited at the PQ fork, with a withdrawal delay of about 73 days.
 - Fight in progress: should only 0x02 (compounding) validators be allowed to register? It pushes consolidation. It also risks losing Lido CSM home operators, who run 0x01 validators (PQ-CL #8). Rocket Pool "possibly" too, per one chat line at PQ-CL #3.

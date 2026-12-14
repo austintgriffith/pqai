@@ -1,6 +1,6 @@
 # Index
 
-Read this first, every session. It says what is known and where it lives. Last updated 2026-12-13.
+Read this first, every session. It says what is known and where it lives. Last updated 2026-12-14.
 
 Keep it short. When a fact here changes, change it here and in the doc it points to.
 
@@ -36,10 +36,10 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | Date | What |
 |---|---|
 | Dec 13 | hegota-devnet-0 still not launched (target was Dec 11). |
-| Dec 14 | ACDT #107 |
+| Dec 14 | ACDT #107 held, 14:00 UTC. No transcript on Forkcast yet; run `tools/sync_calls.py`. |
 | Dec 15 | Glamsterdam on Hoodi. [PQAI Community Call: App and Wallet Impact](https://github.com/ethereum/pm/issues/2343), 14:00 UTC, 90 min. PQ-CL #10: how validators consolidate, and the registration contract freeze. |
 | Dec 17 | ACDE #251: final Hegotá scope. 19 EIPs still "considered", default is drop. EIP-7851 must be un-declined. EIP-8151 contested. See `docs/hegota-scope.md`. |
-| Dec 24 | ACDC #194, 14:00 UTC |
+| Dec 22 | ACDC #194, 14:00 UTC. A Tuesday; moved from Dec 24. |
 | Jan 26, 2027 | Glamsterdam mainnet |
 
 ## Where things live

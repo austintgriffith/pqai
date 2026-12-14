@@ -9,7 +9,7 @@ Newest first. Add a line whenever something changes.
 | Jan 26, 2027 | Glamsterdam mainnet, penciled in |
 | Q1 2027 | Hegotá mainnet (EF preference). pq-orbit targets PQ consensus this quarter too. |
 | H1 2027 | I\* target. EF's overall PQ target. Vitalik wants a small I\* (aggregation + leanPCS) by June. |
-| Dec 24, 2026 | ACDC #194, 14:00 UTC ([pm #2346](https://github.com/ethereum/pm/issues/2346)) |
+| Dec 22, 2026 | ACDC #194, 14:00 UTC, moved from Dec 24 ([pm #2346](https://github.com/ethereum/pm/issues/2346)) |
 | ~Dec 19, 2026 | Core devs pick the fork path for PQ accounts (Q1, Q2 or Q3) |
 | Dec 17, 2026 | ACDE #251 — final Hegotá scope |
 | Dec 15, 2026 | Glamsterdam on Hoodi testnet. PQAI Community Call for apps and wallets, 14:00 UTC ([pm #2343](https://github.com/ethereum/pm/issues/2343)). |
@@ -19,6 +19,7 @@ Newest first. Add a line whenever something changes.
 
 | Date | What |
 |---|---|
+| Dec 14 | ACDC #194 moved to Tuesday Dec 22 (was Dec 24); it replaces that day's PQ-CL breakout ([pm #2346](https://github.com/ethereum/pm/issues/2346)). ACDT #107 was held; no transcript yet. Its agenda lists candidates for hegota-devnet-1: SSZ frame transactions ([EIPs #12845](https://github.com/ethereum/EIPs/pull/12845)) and leanVM 0.23.0 final ([pm #2342](https://github.com/ethereum/pm/issues/2342)). Agenda items, not decisions. Glamsterdam on Hoodi is set for Dec 15, 19:12 UTC. |
 | Dec 13 | EIP-8483 changed: the registration fee is a fixed 0.0005 ETH for good (no moving fee), and the proof can use any leaf of the key ([EIPs #12923](https://github.com/ethereum/EIPs/pull/12923)). Toni Wahrstätter added as author. hegota-devnet-0 still not launched; its spec page has not changed since Dec 12. |
 | Dec 12 | E-SHRINCS posted ([magicians](https://ethereum-magicians.org/t/30740)): PQ accounts without frames, small everyday signatures. A proposal only. |
 | Dec 11 | Joseph Lubin: MetaMask will publish a PQAI roadmap "over the coming months" ([X](https://x.com/ethereumJoseph/status/2131403618687267123)). Consensys published plans for Besu QBFT (Dec 7) and Lineth (Dec 10: BLS12-381 in January, hash-based later). |

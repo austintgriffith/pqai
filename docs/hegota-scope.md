@@ -135,7 +135,7 @@ Scope and date are one decision. Every EIP kept beyond the core set moves the da
 | Dec 15 | Glamsterdam on Hoodi | A bad fork eats attention and time |
 | Dec 15 | PQAI Community Call | App and wallet objections to 8151 and frames |
 | Dec 17 | **ACDE #251** | Final scope |
-| Dec 24 | ACDC #194 | Consensus follow-ups, cross-layer leftovers |
+| Dec 22 | ACDC #194 | Consensus follow-ups, cross-layer leftovers |
 
 ## After the call: what to check
 
