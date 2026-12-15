@@ -38,6 +38,8 @@ The repo moved to 20-byte hashes on Dec 14 ([lean-sphincs #90](https://github.co
 
 **Two profiles.** "Standard" keeps 2^10 leaves of the top tree (Vitalik calls it pruned mode, "the mode we expect most people to use"): 130,687 signatures, about 629K hashes to make a key. "Automated" keeps the whole 2^20 tree: about 34M signatures, about 644M hashes to make a key. Signing is about 85K hashes either way once the trees are cached.
 
+**What pruning is.** The signer builds only part of the top tree and fills the rest with cheap stand-in hashes ("surrogates"). The stand-ins hold no keys, so those leaves can never sign: fewer signatures per key, far less work. The signer retries the signature's random value until the message lands on a kept leaf (about 1,000 cheap tries for the standard profile). The verifier is the same either way. The profile is part of the key, so a standard key and an automated key from one seed are different keys. The idea is Conduition's [hypertree pruning paper](https://github.com/conduition/hypertree-pruning-paper), cited in the repo's `formal/Scheme/Spec.lean`; the paper says it also works on standard SLH-DSA without changing the signature format (read Dec 15).
+
 The calldata is the real cost before Hegotá: about 462K gas per signature, against about 91K to run the check.
 
 ## pq-frames — `rahul-kothari/pq-frames`

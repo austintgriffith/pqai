@@ -67,6 +67,7 @@ Smaller trackers, not checked closely: [cryptoquantum.info](https://cryptoquantu
 ## Code
 
 - [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs) — the account signature scheme, with Lean 4 proof and EVM verifier
+- [conduition/hypertree-pruning-paper](https://github.com/conduition/hypertree-pruning-paper) — where leanSPHINCS's pruning comes from (its spec cites it). Explains pruning, the signature budget it costs, and the speedups for standard SLH-DSA.
 - [leanEthereum/leanVM](https://github.com/leanEthereum/leanVM) — the aggregation zkVM
 - [unattended-backpack/aseity](https://github.com/unattended-backpack/aseity) — Tim Clancy's EIP-8288-style aggregation as a contract: leanVM proofs folded into one STARK and checked in Solidity on mainnet today. Good for what a leanVM proof costs to check in the EVM. Also has a leanSPHINCS 4337 account (`ark/`). An edge case, not a likely path. Not audited.
 - [leanEthereum/leanSig](https://github.com/leanEthereum/leanSig) — leanXMSS in Rust
