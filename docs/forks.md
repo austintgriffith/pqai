@@ -122,6 +122,8 @@ First replies on the [forum thread](https://ethereum-magicians.org/t/the-fastest
 - Lido's gusakov: "Some say April-May is real" for the consensus layer.
 - Big stakers consolidating makes the no-aggregation path much easier. There is a public push for Coinbase to consolidate its validators.
 - Rocket Pool says it is in touch with the EF and Ethlabs. I have no saved statement from Lido.
+- **Potuz (Prysm), Dec 14, asks operators to get ready** ([tweet](../sources/tweets/2026-12-14-potuz_eth-were-aiming-not-only.md)): the aim is PQ on the consensus layer by Q1 2027 too, and "three forks in the first few months of the year". Under 2,048 ETH per key: consolidate now, the normal way. Large providers: the PQ registration contract will let them say they want to go up to 256 × 32 = 8,192 ETH per validator. He warns of "a short window between the tooling being ready and the final delivery of the fork". This is one core dev's call to action, not a decision: the Izar path is still open, and how consolidation works is on the PQ-CL #10 agenda for Dec 15. His contract-field mechanism is option A there.
+- Pushback in the replies, same day: Oisín Kyne (Obol) says 4x on the cap is too small to change behavior and big operators will fill core seats instead of merging; he suggests a far higher cap. Rémy Roy doubts large operators consolidate by Q1, given how slowly today's consolidation was taken up.
 
 The EF plan page (Dec 10) names decoupled consensus the leading candidate for I\*, but expects it to follow the first PQ consensus (PQ Gasper or PQ Orbit), not be the first step. A related idea, "FastPath" (ship the first PQ fork without leanVM aggregation), was heard at PQ-CL #8 on Dec 8. Which fork a no-aggregation consensus switch lands in is undecided.
 

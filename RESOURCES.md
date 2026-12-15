@@ -104,6 +104,7 @@ Smaller trackers, not checked closely: [cryptoquantum.info](https://cryptoquantu
 - pq.ethereum.org pages: [Plan](https://pq.ethereum.org/plan/) · [For you](https://pq.ethereum.org/for-you/) · [FAQ](https://pq.ethereum.org/faq/) · [Transition](https://pq.ethereum.org/transition/) · [Updates](https://pq.ethereum.org/updates/)
 - [Ethlabs: pqai27](https://ethlabs.org/writings/pqai27.html) — Nov 11, 2026. Where the term comes from.
 - [pq-orbit on Ethereum Magicians](https://ethereum-magicians.org/t/the-fastest-path-to-pqai-consensus-pq-orbit/30718) — Dec 10, 2026. PQ consensus without aggregation. The original post, with replies. [Ethlabs mirror](https://ethlabs.org/writings/pq-orbit.html).
+- [Potuz: operators, prepare to consolidate](https://x.com/potuz_eth/status/2132657204880650322) — Dec 14, 2026. The ask to stakers for a Q1 consensus fork, and the first pushback in the replies. [Text saved](sources/tweets/2026-12-14-potuz_eth-were-aiming-not-only.md).
 - [Ethlabs: pq-orbit in ten slides](https://x.com/ethlabs_org/status/2131100134620434789) — Dec 10, 2026. The plain-language version, with the three-path comparison table. Text saved in `sources/tweets/`.
 - [fradamt: Road to pqai Ethereum, Day 6](https://x.com/fradamt/status/2131170183687401652) — Dec 10, 2026. An author's short case for pq-orbit: why a fixed core is acceptable and what small stakers are for.
 - [pq-orbit on today's validators](https://curve.detychey.tech/pqorbit/) — Jerome de Tychey's simulator, linked from the forum thread. Has a consolidated-stake toggle. Not checked by me.
