@@ -44,6 +44,8 @@ leanSPHINCS for user accounts avoids this problem but has a signature limit. A p
 
 ## leanSPHINCS as of Dec 14
 
+How it works, in plain English: [leanSPHINCS, explained simply](leansphincs.md).
+
 **Dec 14: the repo moved to 160-bit security** ([lean-sphincs #90](https://github.com/ethereum/lean-sphincs/pull/90)). Signature 6,772 bytes (was 5,646), public key 40 bytes (was 36), 130,687 signatures per key for people and about 34M for automated signers. EIP-8141 has not followed yet. Numbers side by side: [implementations](implementations.md).
 
 Why, from [Vitalik's post](https://ethereum-magicians.org/t/why-160-bits-should-be-ethereums-long-term-security-level/30775) (Dec 14, his proposal):

@@ -55,6 +55,7 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | `docs/hegota-scope.md` | Every EIP still on the table for Hegotá and what Dec 17 has to decide. Rewrite after ACDE #251. |
 | `FACTS.md` | The key numbers and dates, one row each. Change here first. |
 | `docs/frames.md` | Frames explained simply. Start here for EIP-8141. |
+| `docs/leansphincs.md` | leanSPHINCS explained simply. Start here for the account signature. |
 | `docs/tech.md` | Schemes, EIP table, seed phrase to PQ key, glossary |
 | `tools/check_docs.py` | Flags broken links and old values listed in `FACTS.md` |
 | `docs/implementations.md` | leanSPHINCS repo, Bunker Mode Account, Austin's builds |
@@ -72,7 +73,7 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | `sources/calls/INDEX.md` | All 32 calls since Nov 10 with decisions. Transcripts next to it. |
 | `sources/eips/` | Primary EIP texts, fetched Dec 10 |
 | `sources/forums/` | Full text of PQ forum threads, saved by `tools/whats_new.py` when it finds one |
-| `sources/tweets/` | 24 full tweets and an index of 83 from the X search |
+| `sources/tweets/` | 25 full tweets and an index of 83 from the X search |
 | `tools/sync_calls.py` | Pulls new call files, rebuilds the call index |
 | `tools/whats_new.py` | One command: what changed since the last look. State in `sources/watch/`. |
 | `private/INDEX.md` | Index of private material. Gitignored. Never copied to public docs. |

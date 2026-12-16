@@ -26,6 +26,7 @@ Notes on Ethereum's **PQAI** transition: what it is, what Ethereum is shipping, 
 | [The threat](docs/threat.md) | Quantum, AI math, AI bug-finding, and the December 2026 scare |
 | [The forks](docs/forks.md) | Glamsterdam, Hegotá, I\*, J\* and what is in each |
 | [Frames, explained simply](docs/frames.md) | What a frame transaction is, step by step, in plain English |
+| [leanSPHINCS, explained simply](docs/leansphincs.md) | How the account signature works, step by step, in plain English |
 | [Hegotá scope](docs/hegota-scope.md) | Every EIP on the table and what the Dec 17 call decides |
 | [The tech](docs/tech.md) | Frames, leanSPHINCS, leanXMSS, leanVM, the EIP list, glossary |
 | [Facts](FACTS.md) | The key numbers and dates in one place |
