@@ -8,6 +8,19 @@
 
 Anyone can hash what you showed and check it leads to your public hash. Nobody can go backward from a hash to a secret.
 
+## The tree picture
+
+Austin's way to hold it (Dec 16):
+
+- You have a seed. Plant it and a tree grows. The same seed grows the same tree every time.
+- The trunk is your public key.
+- To sign, you point at a leaf and show the path from that leaf down to the trunk.
+
+Two places the picture bends:
+
+- You don't choose the leaf. The message does, at random.
+- A leaf is not used up. It can be picked a few times. The whole tree wears out slowly, after about 340,000 signatures.
+
 ## Why hashes
 
 - Today's keys (ECDSA) rest on elliptic-curve math. A quantum computer, or a math breakthrough, can turn a public key into the private key.
