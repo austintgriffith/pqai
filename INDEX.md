@@ -56,6 +56,7 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | `FACTS.md` | The key numbers and dates, one row each. Change here first. |
 | `docs/frames.md` | Frames explained simply. Start here for EIP-8141. |
 | `docs/leansphincs.md` | leanSPHINCS explained simply. Start here for the account signature. |
+| `docs/leansphincs-video.md` | Outline and analogy for a 90-second leanSPHINCS explainer video |
 | `docs/tech.md` | Schemes, EIP table, seed phrase to PQ key, glossary |
 | `tools/check_docs.py` | Flags broken links and old values listed in `FACTS.md` |
 | `docs/implementations.md` | leanSPHINCS repo, Bunker Mode Account, Austin's builds |
