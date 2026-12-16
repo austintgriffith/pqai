@@ -68,6 +68,8 @@ Smaller trackers, not checked closely: [cryptoquantum.info](https://cryptoquantu
 
 - [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs) — the account signature scheme, with Lean 4 proof and EVM verifier
 - [ETHBEAT: How leanSPHINCS works, level by level](https://ethbeat.org/pqai/leansphincs) — Dec 16, 2026. The best explanation of leanSPHINCS so far: seven levels from the idea to every hash, with a list of what the proofs do not cover. Has a [markdown version](https://ethbeat.org/pqai/leansphincs.md). Uses the 5,646-byte set. My short version: [docs/leansphincs.md](docs/leansphincs.md).
+- [Symbolic Software: Releasing leansphincs](https://symbolic.software/blog/2026-12-10-leansphincs/) — Dec 10, 2026. A Rust implementation, and the clearest side-by-side of leanSPHINCS against SLH-DSA with the reason for each change. Uses the 5,646-byte set.
+- [sphincs.cr.yp.to](https://sphincs.cr.yp.to/) — the original 2015 SPHINCS. Its [slides](https://sphincs.cr.yp.to/slides-sphincs-20150421.pdf) are where the name is spelled out.
 - [conduition/hypertree-pruning-paper](https://github.com/conduition/hypertree-pruning-paper) — where leanSPHINCS's pruning comes from (its spec cites it). Explains pruning, the signature budget it costs, and the speedups for standard SLH-DSA.
 - [leanEthereum/leanVM](https://github.com/leanEthereum/leanVM) — the aggregation zkVM
 - [unattended-backpack/aseity](https://github.com/unattended-backpack/aseity) — Tim Clancy's EIP-8288-style aggregation as a contract: leanVM proofs folded into one STARK and checked in Solidity on mainnet today. Good for what a leanVM proof costs to check in the EVM. Also has a leanSPHINCS 4337 account (`ark/`). An edge case, not a likely path. Not audited.

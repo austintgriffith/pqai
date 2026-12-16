@@ -142,6 +142,28 @@ The repo is under audit and says not to use it in production yet.
 
 The steps are the same in both. Only the sizes change. EIP-8141 had not followed the repo as of Dec 14.
 
+## Where the name comes from
+
+- **SPHINCS** is a 2015 scheme by Daniel Bernstein, Andreas Hülsing and seven others (EUROCRYPT 2015). The authors' own slides spell it out: "Stateless, practical, hash-based, incredibly nice cryptographic signatures" ([slides, April 2015](https://sphincs.cr.yp.to/slides-sphincs-20150421.pdf), page 14). It is a pun on "sphinx". Before it, hash-based signatures had to remember which keys were used. SPHINCS was the first practical one that didn't.
+- **SPHINCS+** is the improved version. NIST made it a standard in 2024 as SLH-DSA (FIPS 205).
+- **lean** is the prefix on Ethereum's trimmed-down post-quantum parts: leanSPHINCS, leanXMSS, leanVM.
+
+## How it differs from the standard
+
+leanSPHINCS is SPHINCS+ with every size chosen for Ethereum. Numbers from [Symbolic Software's write-up](https://symbolic.software/blog/2026-12-10-leansphincs/) (Dec 10, 2026), against the smallest standard set, SLH-DSA-128s:
+
+| | SLH-DSA-128s | leanSPHINCS (EIP-8141 set) |
+|---|---|---|
+| Signature | 7,856 bytes | 5,646 bytes |
+| Signatures per key | 2^64 | 340,000 or 32.6M |
+| Tree layers | 7 | 3 |
+| Hash | SHA-2 or SHAKE256 | Keccak-256, which the EVM already has |
+| Work to check | varies | always 829 Keccak rounds |
+
+The main trade: no account signs 2^64 times, so give that up and get a smaller signature. Two borrowed ideas do the rest: the "sum to 340" rule in place of checksum chains ([SPHINCS+C, 2022](https://eprint.iacr.org/2022/778)) and pruning ([Conduition](https://github.com/conduition/hypertree-pruning-paper)).
+
+The repo `ethereum/lean-sphincs` was created Dec 7, 2026. Its README names no designer. Most commits are by Tom Wambsgans (GitHub contributor list, Dec 16).
+
 ## Go deeper
 
 - [ETHBEAT's guide](https://ethbeat.org/pqai/leansphincs) — interactive diagrams, a live signer in the browser, a quiz per level. [Markdown version](https://ethbeat.org/pqai/leansphincs.md).
