@@ -3,6 +3,47 @@
 Built by `tools/sync_calls.py` from forkcast.org. Do not edit by hand.
 Summaries are AI-written by Forkcast. Check the transcript before stating something as fact.
 
+## 2026-12-17 — ACDE #251 - December 17, 2026
+
+Folder: `sources/calls/acde/2026-12-17_251/` — transcript: yes, summary: yes
+
+Decisions:
+- [00:24:36] DFI for Hegota: EIP-8148 (custom sweep threshold); expected inclusion in Isar
+- [00:41:50] SFI for Hegota: EIP-7851 (SETSELFDELEGATE), EIP-8151 (restricted ecRecover), EIP-8163 (reserve EXTENSION opcode)
+- [01:21:09] Additional crypto verifiers (SLH-DSA, ML-DSA-44, P-384/P-521) default DFI; keccak-f opcode (EIP-8563) default PFI — both subject to one final round of decisions Dec 29
+- [01:23:54] DFI for Hegota: EIP-8455 (RESERVOIR), EIP-8456 (CALLSTATUS)
+- [01:38:28] DFI for Hegota: 20 EIPs (3298, 4758 moved to PFI instead, 5920, 7668, 7709, 7906, 7979, 8077, 8131, 8250, 8253, 8272, 8279, 8298, 8360, 1930, 7907, 8368, 8372, 8555); EIP-8116 demoted to PFI; EIP-4758 kept PFI
+- [01:40:47] Next ACDE rescheduled to Tuesday December 29, 14:00 UTC
+
+Highlights:
+- [00:06:11] Glamsterdam mainnet confirmed for January 26, 2027
+- [01:40:47] Next ACDE moved from Thursday Dec 31 to Tuesday Dec 29, 14:00 UTC
+- [01:41:00] Hegota spec freeze targeted for Dec 29 ACDE; treat all spec changes as urgent
+- [00:08:04] Justin Drake: cryptographic situation evolving rapidly; BLS curves may be more vulnerable than ECDSA; CL prioritization over EL under consideration as contingency
+- [00:13:48] EIP-8560 (attester slashing limit): proposal to limit to 1 validator slashed per block as soft fork in Gloas; decision deferred to PQCL breakout on Dec 18
+- [00:24:19] EIP-8148 (custom sweep threshold): DFI for Hegota; expected to be included in Isar alongside pre-registration contract
+- [00:26:49] Key decisions: default account usable standalone; ERC-1271 support in default account; signature hash extended to 40 bytes (Shake256-320) for 160-bit security
+- [00:30:35] DevNet 1 will use RLP + 40-byte sig hash; SSZ vs RLP decision deferred to Dec 29 ACDE
+- [00:27:09] Hegota DevNet 1 targeted for December 21; includes 160-bit crypto upgrade from DevNet 0's 144-bit
+- [00:41:50] EIP-7851 (SETSELFDELEGATE): moved from DFI to SFI for Hegota
+- [00:44:46] EIP-8151 (restricted ecRecover): moved from CFI to SFI for Hegota; notable wallet/app impact on ecRecover-only flows
+- [00:44:27] EIP-8163 (reserve EXTENSION opcode): SFI'd for Hegota as informational-only EIP
+- [01:17:44] Additional signature verifiers (SLH-DSA, ML-DSA-44, P-384/P-521): all remain PFI pending benchmarks; keccak-f opcode (EIP-8563) default-in pending PR/EIP review next week
+- [01:23:54] EIP-8455 (RESERVOIR) and EIP-8456 (CALLSTATUS): DFI for Hegota; will revisit for Isar
+- [01:38:28] Bulk DFI: 20 EIPs including 3298, 5920, 7668, 7709, 7906, 7979, 8077, 8131, 8250, 8253, 8272, 8279, 8298, 8360, 1930, 7907, 8368, 8372, 8555, and others
+- [01:30:36] EIP-8116 (replace cumulative receipt fields): demoted CFI → PFI; may interact with frame transaction receipts
+- [01:44:15] EIP-4758 (deactivate SELFDESTRUCT): kept PFI pending confirmation that frame transaction revert behavior is safe; not being shipped
+
+Action items:
+- CL teams: attend PQCL breakout Dec 18 to decide attester/proposer slashing soft-fork approach for Gloas (CL client teams + Ben Edgington)
+- Benchmark SLH-DSA SHAKE verify via keccak-f opcode vs raw EVM; share gas numbers on EIP-8563 PR before Dec 29 ACDE (Kevaundray Wedderburn, Sirius, Nico)
+- Wallets and app devs affected by EIP-8151 ecRecover changes or frame transaction SELFDESTRUCT behavior: review and reach out immediately (Ecosystem / wallet teams)
+
+Targets:
+- Glamsterdam mainnet — January 26, 2027
+- Hegota DevNet 1 — December 21, 2026
+- Hegota spec freeze — December 29, 2026 (next ACDE)
+
 ## 2026-12-16 — P2P networking #13 - December 16, 2026
 
 Folder: `sources/calls/p2p/2026-12-16_013/` — transcript: yes, summary: yes

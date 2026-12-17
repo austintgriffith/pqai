@@ -30,6 +30,7 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | Accounts today | Two no-fork options: a leanSPHINCS smart account, or the Bunker Mode Account. Neither audited. | public repos | `docs/implementations.md` |
 | Threat | AI labs say models found weaknesses; no method public. EF says treat BN254 as insecure; no break shown. Tornado Cash holds about $399M (Dec 10). | Drake, EF | `docs/threat.md` |
 | Wallets | No leanSPHINCS seed-phrase standard, no wallet RPC, no hardware vendor shipping it. MetaMask promises a roadmap "over the coming months" (Dec 11) and asked for a keystore in EIP-8141 (Dec 15). Ansgar asks wallets to wait for the wallet standard; a canonical PQ account is being built. Safe's backend rejects signatures over 5,000 bytes. | ERC-8499, SLIP-0027, Safe issue | `docs/wallets.md` |
+| Sign-in (SIWE) | Offline address recovery is wrong after migration: the old key still signs. Apps must check on chain. A wallet that answers ERC-1271 only with `HASCLAIM` cannot sign in; nothing specifies the fix. SIWE library update proposed for end of January. | Jalil Wahdat Dec 17, EIP-8141 | `docs/sign-in.md` |
 | Custody | Nobody has announced PQ signing on Ethereum. MPC can't easily do hash-based signatures. Circle plans to freeze unmigrated USDC accounts at its switch and says it needs a NIST scheme; on Dec 17 Circle asked core devs for ML-DSA-65; built-in ML-DSA is default out, decided next week. | company posts | `docs/custody.md` |
 | L2s | Each picked a different scheme. Sync-committee bridges have no plan. | L2 posts, EIP-8530 | `docs/l2s-bridges.md` |
 | Other chains | Ethereum and Bitcoin hash-only; most others lattice. | pqtracker | `docs/other-chains.md` |
@@ -65,6 +66,7 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | `tools/check_docs.py` | Flags broken links and old values listed in `FACTS.md` |
 | `docs/implementations.md` | leanSPHINCS repo, Bunker Mode Account, Austin's builds |
 | `docs/bn254.md` | Curve status, exposed apps, what replaces it |
+| `docs/sign-in.md` | Sign-In with Ethereum after PQ: why offline checks break, how a PQ signature gets checked, what is open |
 | `docs/wallets.md` | Seed-phrase standards, wallet RPC gaps, hardware and software wallet status |
 | `docs/l2s-bridges.md` | Each L2's plan, rollup size problem, light clients and bridges, blobs |
 | `docs/other-chains.md` | Bitcoin, Solana and the rest; hash vs lattice; NIST and regulators |
@@ -78,7 +80,7 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | `sources/calls/INDEX.md` | All 32 calls since Nov 10 with decisions. Transcripts next to it. |
 | `sources/eips/` | Primary EIP texts, fetched Dec 10 |
 | `sources/forums/` | Full text of PQ forum threads, saved by `tools/whats_new.py` when it finds one |
-| `sources/tweets/` | 25 full tweets and an index of 83 from the X search |
+| `sources/tweets/` | 26 full tweets and an index of 83 from the X search |
 | `tools/sync_calls.py` | Pulls new call files, rebuilds the call index |
 | `tools/whats_new.py` | One command: what changed since the last look. State in `sources/watch/`. |
 | `private/INDEX.md` | Index of private material. Gitignored. Never copied to public docs. |
@@ -98,4 +100,4 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 
 ## Not done
 
-- ACDE #251 (Dec 17) is not on Forkcast yet. The docs use my own transcript of the recording (`sources/calls/acde/2026-12-17_251/`). When Forkcast posts it: sync calls, check names, EIP numbers and decisions in `docs/hegota-scope.md` and `docs/calls.md` against it.
+- Forkcast posted ACDE #251 on Dec 17; its files are synced next to my own transcript (`sources/calls/acde/2026-12-17_251/`). Still to do: check names, EIP numbers and decisions in `docs/hegota-scope.md` and `docs/calls.md` against it.

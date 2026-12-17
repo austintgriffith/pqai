@@ -126,6 +126,9 @@ Smaller trackers, not checked closely: [cryptoquantum.info](https://cryptoquantu
 - [ethereum/pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis) — the census of pre-quantum crypto in mainnet contracts and the EIP-8151 impact study, one file per contract. Has a [per-address lookup](https://ethereum.github.io/pq-chain-analysis/). Read Dec 10.
 
 
+Apps:
+- [Jalil Wahdat: SIWE pqai migration](https://x.com/jalilwahdat/status/2133518072371658860) — Dec 17. Why Sign-In with Ethereum can't be checked offline after migration, and the plan to update the SIWE libraries by end of January. A draft. [Text saved](sources/tweets/2026-12-17-jalilwahdat-siwe-pqai-migration.md).
+
 Wallets:
 - [Joseph Lubin: Building a Financial System for the Post-Quantum Era](https://x.com/ethereumJoseph/status/2131403618687267123) — Dec 11. MetaMask's first public statement: roadmap to come, no dates. Also says 84 firms signed a Blockchain Association letter promising PQ roadmaps (via CoinDesk, not checked). His line that core devs "set a target" of Q1 2027 for consensus overstates it: that is the Ethlabs pq-orbit proposal, not a call decision.
 - [Consensys: PQAI commitment for Lineth](https://consensys.io/blog/our-pqai-commitment-for-lineth) (Dec 10) and [for Besu QBFT](https://consensys.io/blog/our-post-quantum-commitment-to-enterprise-besu) (Dec 7) — the gnark path off BN254; private Besu chains need their own consensus change. The site needs a browser; curl returns nothing.
