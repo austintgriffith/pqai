@@ -3,6 +3,118 @@
 Built by `tools/sync_calls.py` from forkcast.org. Do not edit by hand.
 Summaries are AI-written by Forkcast. Check the transcript before stating something as fact.
 
+## 2026-12-16 — P2P networking #13 - December 16, 2026
+
+Folder: `sources/calls/p2p/2026-12-16_013/` — transcript: yes, summary: yes
+
+Decisions:
+- [01:37:06] December 30th P2P call canceled; next call in 4 weeks
+
+Highlights:
+- [00:04:39] PQ devnets ran Dec 8+: compared gossip-sub vs Woof vs WAP (Woof with announce-and-pull only); 65K validators, ~180 nodes (supernodes/large/small)
+- [00:11:50] Woof was the worst performer across the devnet runs; removing Lodestar, Nimbus and Prysm from the statistics changes the numbers a lot — implementation differences suspected
+- [00:12:03] Without those three clients: small-node P95 ~15s on gossip-sub vs ~2.6s on WAP, with lower uplink/downlink congestion; supernodes got noticeably slower on WAP
+- [00:17:26] PQ devnet 5 running soon, likely sticking with Woof (Barnabas: "maybe just do Woof"); not the final protocol. Next explorations: erasure coding and a higher per-peer request count, possibly only for supernodes
+- [00:17:51] Erasure coding: c-kzg can't be reused (hard-coded for blobs); Csaba recommends Leopard (fastest, not limited to powers of 2, efficient Rust and Go implementations). Francesco raised unifying with the blob erasure code to avoid duplicate dependencies
+- [00:31:00] Pollinate: announce-and-pull attestation sync (bitmaps shared with 10 peers/50ms, sized to ~5% of uplink); Sukun sees it as much the same as WAP, and as seacast minus mesh formation and sampling
+- [00:36:55] Mesh formation and sampling are seacast's divergence points; Csaba: mesh aids scoring, peer accountability and push, but isn't mandatory. Daniel: stateful mesh relations open control-message attack vectors
+- [00:51:41] No convergence forced: Lucas and Daniel think it's too early and want room to fine-tune; Csaba frames seacast as an experiment in codifying the shared building blocks
+- [01:01:20] Chat: Pollinate for orb-devnets left open. Sukun expects pq-orbit to work on gossip-sub (Pollinate if orb-devnet-1 shows issues; wants it for pq-gasper devnets); Daniel argues better networking allows a larger validator set
+- [01:18:51] Chat: Kamil floated specing beacon block broadcast without full attestations and proposing it to ACD; Daniel says that needs Pollinate to fetch missing attestations
+- [01:01:18] First draft published by Felix and Bosul: QUIC node-to-node transport (network-specs PR #340) for EL and CL; replaces libp2p handshake, carries ENR exchange in the TLS handshake via ALPN
+- [01:06:51] PQ motivation: libp2p handshake has 3 signatures (~12KB with ML-DSA vs ~8KB without the extra signature)
+- [01:08:21] Appetite for keeping libp2p: Daniel undecided (João is optimizing Multistream Select), Sukun neutral but wants the new handshake, Kamil fine if backwards compatible
+- [01:12:01] PQ discovery can't have signed ENRs, so ENR updates must be validated against the node; discovery is meant to run over the same QUIC transport later
+- [01:30:20] QUIC anti-amplification limits server certificate send to 3× client data (~3600B); workaround options: client padding or early client-certificate send (not allowed by TLS today)
+- [01:20:46] Recap of earlier plan (~6 months ago, pre-PQ): QUIC support mandatory at Glamsterdam, so mplex and eventually TCP can be deprecated in the following fork
+- [01:22:43] Lighthouse pushing to deprecate mplex; wants to retain TCP+Yamux. Teku lacks Yamux — would keep mplex if TCP stays
+- [01:24:16] Chat: Csaba proposes QUIC mandatory, TCP optional; Lucas: choose QUIC as main transport with a fallback (TCP+TLS or whatever), since PQ forces a reimplementation anyway
+- [01:28:18] PQ Noise is only a proposal and would need a new handshake pattern (PQ ENRs carry only a key hash); Felix and Sukun lean toward TLS on TCP too, reusing the QUIC setup
+
+Action items:
+- Recheck uplink congestion numbers over the second half of the slot only, when proofs are broadcast (Kamil Salakhiev)
+- Explore whether erasure coding helps Woof under different scenarios, weighing gain against complexity (others welcome to join) (Kamil Salakhiev)
+- Read the QUIC node-to-node draft (network-specs PR #340) fully and give feedback (Daniel Knopik)
+
+## 2026-12-15 — PQ-CL Breakout #10 - December 15, 2026
+
+Folder: `sources/calls/pqcl/2026-12-15_010/` — transcript: yes, summary: yes
+
+Decisions:
+- [00:09:36] orb-devnet-0 reuses the PR 60 registration contract commit, avoiding EL changes; bump everything for devnet 1
+- [00:49:24] PQ registration requests use a single 80-byte field carrying PQ data or the target pubkey, on both the user and EL→CL paths
+
+Highlights:
+- [00:05:47] PQ devnet 4 shut down; orb-devnet-0 aimed at Wednesday, needing at least 3 CL clients; keys regenerated for 160-bit security
+- [00:09:36] orb-devnet-0 reuses the PR 60 registration contract commit, so no EL changes; everything bumps for devnet 1
+- [00:10:23] Nico Flaig: Prysm computes the wrong genesis block root and state root against the spec (Terence found the genesis-root issue, per chat)
+- [01:24:54] Potuz asked for orb-devnet-0 runs with proposers offline (e.g., 2 of 3 blocks missing); Mark pushed the orbit,cl metrics spec v0.6
+- [00:11:27] Lido (Dima) proposed a front-run-proof deposit contract backed by an EL key-to-credentials registry filled during PQ registration (4788 proofs)
+- [00:15:44] Francesco (Tau) suggested an optional pre-registration step with XMSS proof of possession instead; Lido found it promising and will iterate in Discord
+- [00:21:22] Coinbase uses sync-committee light clients as an extra verification layer; losing them lowers certainty but breaks nothing
+- [00:23:17] Francesco (Tau) floated off-chain leanVM aggregation of block attestations; Potuz: a per-epoch committee lacks the slowly-changing sync committee's guarantee
+- [00:31:41] Mikhail proposed skipping PQ Gasper after PQ orbit and going to PQDC; Barnabé: too early to commit (chat: happy with orbit → Gasper → PQDC)
+- [01:27:39] Justin will hold the Izar spec until the PQ orbit vs PQ Gasper choice; Ben wants a public Q&A at the December 22 ACDC before any formal decision
+- [01:38:16] Barnabas wants fork-transition devnets for both PQ orbit and PQ Gasper (Gloas → Hegota → PQ fork) before choosing; moved to Discord
+- [01:54:23] Mark: PQ Gasper may fit full-node upload with gossipsub, but only with headroom using Woof; the slower leanVM prover was never benchmarked
+- [00:35:36] Lido expects ~6–7M ETH of its curated set could consolidate to 8K ETH; Coinbase would consolidate to 8K if rules and timing allow
+- [00:39:17] Heze: transitive-consolidation checks removed; consolidations now require an active target validator (PR open)
+- [00:40:21] Potuz proposed removing withdrawal-credential tech debt in Izar (version, execution address, sweep threshold, VRF fields); Justin, Greg K and Coinbase prefer a minimal PQ fork
+- [00:49:42] Lido asked that 7002/7251 keep accepting the old BLS key (or a derivative) after the PQ fork; Dima to write a note
+- [00:55:08] 0x00 validators lose BLS-to-execution changes in PQ; Potuz: keep minimal state for them; an EF blog post will urge migration
+- [00:58:17] Coinbase can't self-consolidate (no 0x01 → 0x02 change) and its custody differs by validator type; moving all 0x01s could take ~3 months
+- [01:21:44] Tom: a 40-byte SPHINCS address still gives only 80-bit collision resistance; 20 vs 40 bytes for withdrawal addresses left open
+- [01:56:51] Potuz: treat the registration ABI as final; asked to pencil in maxEB at 8K ETH now so operators can plan
+- [01:42:00] Asked for target months: Barnabé suggested March for PQ orbit, Potuz April, Justin May; Barnabas called March unreasonable, expecting late April to early May
+- [01:45:41] Lido: March is barely doable for operators, especially permissionless validators; Greg K (chat) warned a missed public Q1 Izar target would hurt credibility
+
+Action items:
+- Iterate on the deposit-contract pre-registration alternative with George and continue in the Discord thread (Dima Gusakov (Lido))
+- Open a PR proposing the validator structure cleanup (version, execution address, sweep threshold, VRF fields) (Potuz)
+- Change the registration request PR to a single 80-byte field for PQ data or target pubkey (Potuz)
+- Write a note on keeping BLS-key references for 7002/7251 after the PQ fork (Dima Gusakov (Lido))
+- Publish an EF blog post urging migration away from 0x00 validators (Barnabas)
+- Investigate how removing validator types affects Coinbase's custody setup and report back (Jordan (Coinbase))
+- Implement the orbit,cl metrics profile, version 0.6 (CL client teams)
+
+Targets:
+- orb-devnet-0 launch — Wednesday, December 16, 2026 (at least 3 CL clients)
+
+## 2026-12-15 — PQAI Community Call: App and Wallet Impact - December 15, 2026
+
+Folder: `sources/calls/pqai/2026-12-15_001/` — transcript: yes, summary: yes
+
+Highlights:
+- [00:08:37] First PQAI community call: an informational walkthrough of the PQ transition for apps, wallets and institutions, to gather feedback; no decisions were made
+- [00:09:24] Stated plan (Julian): user-facing accounts PQ-secure in Q1 2027, CL backend following in Q1–Q2; Derek later said end of Q1 or start of Q2 2027 for Hegota
+- [00:11:59] Toni: Hegota's EL scope is three EIPs: EIP-8141 (frame transactions), EIP-7851 (set self-delegate), EIP-8151 (restricting ecRecover)
+- [00:17:51] EOAs migrate in place with one frame transaction: sign with the old ECDSA key, write a new delegation that turns ECDSA off, register a leanSPHINCS key
+- [00:22:51] EIP-8288 aggregation is not planned for Hegota, so leanSPHINCS signatures cost ~200–300K gas until then; Vitalik (chat): tentative plan is 8288 in a quick I* fork
+- [00:29:36] EF and Ethlabs, with MetaMask, Offchain Labs and others, are building a canonical leanSPHINCS verifier and a canonical PQ account (frames + ERC-4337)
+- [00:36:05] Bootloader prototype: same address on every chain, loading a chain-specific implementation on first use; plus an accounts interoperability standard for wallet portability
+- [00:42:58] No migration deadline: no practical attack on ECDSA today, and most users shouldn't migrate before the canonical accounts and PQ EIPs ship
+- [00:47:15] Carlos: lowering ecRecover's gas cost (for hard-coded callers) plus Toni's vouching scheme would remove 90–95% of lockout issues
+- [00:50:15] Vouching can't fix OP Labs' fault-proof contract ($679M, reportedly moving to ZK proofs) or accounts reached through user ops or relayers
+- [00:53:37] Findings in github.com/ethereum/pq-chain-analysis; wallets asked to warn affected users. Inclusion of 8151 not decided yet (Carlos hoped for the next day)
+- [00:58:38] hegota-devnet-0 launched the day before with frame transactions and the CL pre-registration contract; about 2–3 devnets a week while specs change
+- [01:00:21] Ansgar (chat): wallet/account migration is still being finalized, so early devnets suit stakers and infrastructure providers, not end users
+- [01:04:21] MetaMask: keystore/external keys in 8141, a higher verify gas cap (100K is a placeholder; Nethermind benchmarks suggest 300K), one key derivation standard
+- [01:09:45] Tom Lehman: define success as users migrated, not tech shipped; Ansgar: protocol changes first, user-focused planning early next year
+- [01:18:34] Turnkey asked why AA rather than PQ EOAs; Ansgar: native AA avoids a split stack, with keystores aligned across EVM chains
+- [01:23:07] Freedom Factory asked for SHA in leanSPHINCS for hardware wallets; lightclient: no plans (Keccak protocol-wide); Nico: pruning should give ~10 s signing
+- [01:25:37] Circle asked for NIST schemes in frames and vouching via verified claims instead of TSTORE; Toni will work out the vouching design async
+- [01:31:00] Ansgar urged wallet teams not to ship PQ accounts before the wallet standardization layer is agreed; offerings live in January make sense
+- [01:35:17] Ansgar: Ethereum will intentionally not ship ML-DSA acceleration on L1 (lattice-safety concerns); recommends SLH-DSA for NIST compliance
+- [01:36:50] Uniswap Labs: per-frame receipt outcomes (execution-apis PR 907), hasClaim bound to an account, wallet fragmentation risk; lightclient to review
+- [01:43:16] Category Labs proposed a default-code flag in frame transactions for other EVM chains; lightclient favors delegating to a default account
+- [00:41:55] Account and wallet working groups: Derek Chiang (Telegram) and Mislav (Ethlabs); PQ wallets channel on the ETH R&D Discord
+- [01:45:46] Unanswered questions to Julian (email in chat); further calls in the series planned
+
+Action items:
+- Publish a BIP32 derivation standard for leanSPHINCS keys, probably in the leanSPHINCS repo ("by end of the day, something like this") (Nico (EF cryptography))
+- Work out the best ecRecover vouching mechanism with Circle async (Toni Wahrstätter)
+- Review the proposal to bind hasClaim to an account; Daniel to send it over (lightclient, Daniel Gretzke (Uniswap Labs))
+
 ## 2026-12-14 — RPC Standards #40 - December 14, 2026
 
 Folder: `sources/calls/rpc/2026-12-14_040/` — transcript: yes, summary: yes

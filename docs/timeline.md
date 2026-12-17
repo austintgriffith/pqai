@@ -11,14 +11,19 @@ Newest first. Add a line whenever something changes.
 | H1 2027 | I\* target. EF's overall PQ target. Vitalik wants a small I\* (aggregation + leanPCS) by June. |
 | Dec 22, 2026 | ACDC #194, 14:00 UTC, moved from Dec 24 ([pm #2346](https://github.com/ethereum/pm/issues/2346)) |
 | ~Dec 19, 2026 | Core devs pick the fork path for PQ accounts (Q1, Q2 or Q3) |
-| Dec 17, 2026 | ACDE #251 — final Hegotá scope |
-| Dec 15, 2026 | Glamsterdam on Hoodi testnet. PQAI Community Call for apps and wallets, 14:00 UTC ([pm #2343](https://github.com/ethereum/pm/issues/2343)). |
+| Dec 21, 2026 | ACDT #108 ([pm #2348](https://github.com/ethereum/pm/issues/2348)) |
+| Dec 18, 2026 | PQ-CL #11 ([pm #2351](https://github.com/ethereum/pm/issues/2351)) |
 | Dec 18, 2026 | hegota-devnet-1 aimed for this day, with the 160-bit signature sets (ACDT #107) |
 
 ## December 2026
 
 | Date | What |
 |---|---|
+| Dec 17 | ACDE #251 held. Its record is not on Forkcast yet, so the Hegotá scope here is still the Dec 14 picture. |
+| Dec 17 | leanSPHINCS repo replaces its Solidity verifier with Geas assembly: about 80,900 gas to run, 469,912-gas data floor ([lean-sphincs #120](https://github.com/ethereum/lean-sphincs)). New EIP drafts opened: SLH-DSA verifiers for proof frames ([EIPs #12945](https://github.com/ethereum/EIPs/pull/12945), Dec 16) and P-384/P-521 verifiers ([#12955](https://github.com/ethereum/EIPs/pull/12955)). Proposed, not merged. |
+| Dec 15 | **EIP-8151 gas lowered** ([EIPs #12854](https://github.com/ethereum/EIPs/pull/12854) merged): 3,000 warm, 5,900 cold. A relayer's test on hegota-devnet-0 shows relayed `permit` reverting for a migrated payer. See [what the change breaks](ecrecover-impact.md). |
+| Dec 15 | **First PQAI community call**, about 300 people, no decisions. Toni presents the Hegotá execution scope as EIP-8141, 7851, 8151. Ansgar: the L1 will not accelerate ML-DSA, and wallets should wait for the wallet standard before shipping. See [calls](calls.md). |
+| Dec 15 | PQ-CL #10: one 80-byte registration field, which also carries consolidation requests. EIP-8483 now has 40-byte keys and 2,264-byte proofs. Consensus-fork month floated between March and May; not agreed. EIP-8141 takes a 40-byte signing hash for leanSPHINCS ([EIPs #12931](https://github.com/ethereum/EIPs/pull/12931)). |
 | Dec 16 | ETHBEAT published a seven-level leanSPHINCS guide ([page](https://ethbeat.org/pqai/leansphincs), [tweet](../sources/tweets/2026-12-16-donnoh_eth-best-leansphincs-explanation.md)). Short version written up in [leanSPHINCS, explained simply](leansphincs.md). |
 | Dec 14 | Potuz asks node operators to prepare to consolidate before a Q1 2027 consensus fork: up to 8,192 ETH per validator, signalled through the PQ registration contract ([tweet](../sources/tweets/2026-12-14-potuz_eth-were-aiming-not-only.md)). A call to action, not a decision. Replies doubt big operators will do it in time. See [forks](forks.md). |
 | Dec 14 | **hegota-devnet-0 launched**, three days late, 100% participation (ACDT #107). On the same call 160-bit security was called "the new standard" with no objection; no formal decision. leanXMSS goes to about 2,200 bytes and a 40-byte key. devnet-0 runs the old sets; devnet-1 is aimed at Dec 18 with the new ones. How frame transactions are hashed is open (RLP, SSZ with SHA-256, or SSZ with Keccak and 40-byte words). See [calls](calls.md). |

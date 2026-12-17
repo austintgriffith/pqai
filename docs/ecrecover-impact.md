@@ -1,12 +1,12 @@
 # What the `ecRecover` change breaks
 
-*As of 2026-12-10; the "two kinds of permit" section added 2026-12-14. From [ethereum/pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis): its [census report](https://github.com/ethereum/pq-chain-analysis/blob/main/REPORT.md) (November, by Kevaundray Wedderburn's fork) and its [EIP-8151 study](https://github.com/ethereum/pq-chain-analysis/tree/main/studies/eip-8151-impact) (CPerezz, still running). The counts below are mine, from the repo's 15,901 finding files on Dec 10. Much of the classification was done by agents; the repo says which cards no person or agent read.*
+*As of 2026-12-10; the "two kinds of permit" section added 2026-12-14; "Since Dec 15" added 2026-12-17. From [ethereum/pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis): its [census report](https://github.com/ethereum/pq-chain-analysis/blob/main/REPORT.md) (November, by Kevaundray Wedderburn's fork) and its [EIP-8151 study](https://github.com/ethereum/pq-chain-analysis/tree/main/studies/eip-8151-impact) (CPerezz, still running). The counts below are mine, from the repo's 15,901 finding files on Dec 10. Much of the classification was done by agents; the repo says which cards no person or agent read.*
 
 This is the evidence behind the biggest open fight in [Hegotá scope](hegota-scope.md).
 
 ## The change
 
-[EIP-8151](tech.md#retiring-the-old-key): `ecrecover` looks at the code of the address it recovers. If that account has real contract code, it returns nothing. It also costs more: 3,200 gas warm, 6,100 cold, against 3,000 today.
+[EIP-8151](tech.md#retiring-the-old-key): `ecrecover` looks at the code of the address it recovers. If that account has real contract code, it returns nothing. Gas: 3,000 warm, 5,900 cold, against 3,000 today (lowered on Dec 15, see below).
 
 An account with only an EIP-7702 delegation still signs as before. Only real code switches the old key off.
 
@@ -64,6 +64,25 @@ Notable ones:
 - The biggest group by far is not breakage at all. It is 14,257 notices that say "do this before you migrate".
 - The fix that went in on Dec 9 (a migrated account can "vouch" for one old-style signature per transaction) is aimed at that group and at `permit` flows.
 - The lower-gas proposal ([EIPs #12854](https://github.com/ethereum/EIPs/pull/12854), draft) is aimed at the day-one group.
+
+## Since Dec 15
+
+- **Gas lowered.** [EIPs #12854](https://github.com/ethereum/EIPs/pull/12854) merged Dec 15: base cost 2,800, so a warm signer costs 3,000 as today. A contract that forwards a fixed 3,000 gas now works if the transaction warms the signer first, with an access list for example (EIP-8151 text).
+- **Carlos (CPerezz) at the [community call](calls.md), Dec 15:** with the lower gas and the vouch, "90% of the issues or 95% of the issues are just gone". He said the vouch cannot fix the OP Stack fault-proof contract, which he hears is moving to ZK proofs, or accounts reached through user operations or relayers.
+- **A relayer tested it on hegota-devnet-0** ([thread](https://ethereum-magicians.org/t/30787), [repo](https://github.com/mortezashojaei/pqai-signature-paths), Dec 15). For a migrated payer:
+
+| Path | Result |
+|---|---|
+| Token `permit` (OpenZeppelin), relayed | reverts |
+| Same `permit` inside the payer's own call that sets a vouch | settles |
+| ERC-3009 with `ecrecover` only | reverts |
+| ERC-3009, Circle v2.2 routing, wallet signature (ERC-1271) | settles |
+| Permit2, wallet signature (ERC-1271) | settles |
+| Wallet whose ERC-1271 still checks `ecrecover` against itself | reverts |
+
+- What he draws from it: gasless approval through `ecrecover`-only tokens is gone for a migrated payer, because in a relayed call the payer's code never runs and so cannot vouch. Wallets must change their ERC-1271 logic when they turn ECDSA off. One person's test, run with `eth_call` and state overrides; I did not rerun it.
+- **Two fixes proposed for the relayed case, neither merged:** a draft ERC for a standard `vouch` entrypoint a relayer can call ([thread](https://ethereum-magicians.org/t/30788), [repo](https://github.com/mortezashojaei/relayable-vouches)), and a `VOUCH` precompile in place of transient storage ([EIPs #12949](https://github.com/ethereum/EIPs/pull/12949), open). Circle asked for vouching through verified claims at the community call; Toni took it offline.
+- A wallet and app migration note for the EIP is open as [EIPs #12960](https://github.com/ethereum/EIPs/pull/12960) (Dec 17).
 
 ## Wider census (not only `ecrecover`)
 

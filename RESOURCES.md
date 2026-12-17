@@ -149,6 +149,7 @@ Wallets:
 - [lean-sphincs-HW-PoC](https://github.com/nconsigny/lean-sphincs-HW-PoC) — the only leanSPHINCS hardware numbers; labels modelled vs measured.
 - [Blockstream hardware benchmarks](https://blog.blockstream.com/hardware-wallets-post-quantum-signatures) — hash-signature times across devices.
 - [Ledger roadmap](https://www.ledger.com/blog-preparing-post-quantum-cryptography) · [Trezor Safe 7 FAQ](https://trezor.io/guides/trezor-devices/trezor-safe-7/trezor-safe-7-faqs) — what each vendor actually covers.
+- [mortezashojaei/pqai-signature-paths](https://github.com/mortezashojaei/pqai-signature-paths) — one command that tests `permit`, ERC-3009 and Permit2 for a migrated payer against hegota-devnet-0. Good for showing a team what breaks under EIP-8151. [Write-up](https://ethereum-magicians.org/t/30787). Draft fix: [relayable-vouches](https://github.com/mortezashojaei/relayable-vouches).
 - [rahul-kothari/pq-frames](https://github.com/rahul-kothari/pq-frames) — frame transaction examples for hegota-devnet-0. POC 1 runs mainnet Permit2, unchanged, with a leanSPHINCS account. The [write-up](https://github.com/rahul-kothari/pq-frames/blob/main/docs/poc1-pq-permit2.md) is the clearest walk through proof frames, `HASCLAIM` and ERC-1271.
 - [ethlabs-org/PQAI-Accounts](https://github.com/ethlabs-org/PQAI-Accounts) — Ethlabs' leanSPHINCS account and a gas table.
 - [eip8141.io developer tooling](https://eip8141.io/developer-tooling) — which wallet ERCs map onto frames.

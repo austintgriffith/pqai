@@ -126,7 +126,7 @@ Two voices disagree on urgency. The EF site says plan around H1 2027 ([for-you](
 
 - Find every place you check a signature: `ecrecover`, permits, custom verifiers.
 - "Don't assume an account is controlled by a single ECDSA key."
-- **EIP-8151 changes `ecRecover`** (if it ships): it returns nothing for a migrated account, and costs 6,100 gas cold instead of 3,000. Contracts that forward exactly 3,000 gas break. Analysis: [ethereum/pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis).
+- **EIP-8151 changes `ecRecover`** (if it ships): it returns nothing for a migrated account, and costs 5,900 gas cold (3,000 warm, as today). Contracts that forward exactly 3,000 gas break unless the signer is warmed first, for example with an access list. Analysis: [ethereum/pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis).
 - About 1,000 multisigs that can't be upgraded could lock funds if a signer migrates (PQ-EL #1).
 - Accept contract signatures (ERC-1271) wherever you take signatures. A migrated account's wallet code decides how its signature is checked.
 - A migrated account can "vouch" for one old-style signature per transaction, so `permit` flows can keep working (EIP-8151 change, Dec 9).

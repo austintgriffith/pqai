@@ -1,6 +1,6 @@
 # The core dev calls
 
-*As of 2026-12-12. Covers Nov 16 – Dec 11, 2026. Older calls are stale.*
+*As of 2026-12-17. Covers Nov 16 – Dec 16, 2026. Older calls are stale. ACDE #251 (Dec 17) is not published yet.*
 
 Ethereum decides things on public calls. Every call gets an official transcript, chat log and AI-written summary within hours. This doc is the last month of those calls, boiled down to what matters for PQAI.
 
@@ -82,6 +82,45 @@ Source: [Forkcast](https://forkcast.org/artifacts/acdc/2026-12-10_193/tldr.json)
 **Not on this call:** EIP-7851 (SETSELFDELEGATE). It is not in the transcript or chat. That is an execution-layer item; watch ACDE #251 on Dec 17.
 
 ## Call by call, newest first
+
+### Dec 16 — P2P #13
+
+From the AI summary only (`sources/calls/p2p/2026-12-16_013/`).
+
+- PQ devnet runs compared gossipsub, Woof and WAP with 65K validators on about 180 nodes. Woof did worst. Leaving three clients out of the numbers changes them a lot, so client differences are suspected.
+- PQ devnet 5 will likely stay on Woof. It is not the final protocol.
+- A first draft of a QUIC node-to-node transport for both layers is out (network-specs PR #340). PQ reason: the libp2p handshake carries three signatures.
+- Dec 30 call cancelled.
+
+### Dec 15 — PQAI Community Call: App and Wallet Impact
+
+Checked against the transcript (`sources/calls/pqai/2026-12-15_001/`). Informational; **no decisions**. About 300 people (Julian Ma).
+
+- **Hegotá execution scope, as presented (Toni):** three EIPs: EIP-8141, EIP-7851, EIP-8151. "Hegota is planned to ship in Q1 next year." A presentation two days before ACDE #251, not a decision.
+- **How an EOA moves:** one frame transaction, signed with the old key, that turns ECDSA off and registers a leanSPHINCS key (summary; Toni's slides).
+- **No aggregation in Hegotá.** The signature's data alone "will cost around 200 to 300K gas" (Toni).
+- **A canonical PQ account** is being built by EF and Ethlabs with MetaMask, Offchain Labs and others: frames plus ERC-4337, a "bootloader" that gives one address on every chain, and an interoperability standard so accounts move between wallets (summary; Derek Chiang's section).
+- **No migration deadline.** Most users should wait for the canonical account and the EIPs (summary).
+- **EIP-8151 (Carlos):** lower gas plus the vouch means "90% of the issues or 95% of the issues are just gone". Not fixed: the OP Stack fault-proof contract and accounts reached through relayers or user operations. Detail in [what the change breaks](ecrecover-impact.md).
+- **MetaMask (Ryan McPeck) asked for three things:** a keystore or external keys in EIP-8141 ("right now, frames doesn't work outside of the sender"), a higher verify gas cap, and one key derivation standard ("the only standard we see is 8499").
+- **Key derivation:** a BIP32 derivation standard for leanSPHINCS was promised "by end of the day, something like this", to go in the leanSPHINCS repo (Nico, on Parithosh's microphone). I have not found it published as of Dec 17.
+- **Don't ship yet (Ansgar):** he would "very strongly urge" wallets to wait until the wallet standard is final; an offering that goes live "in January at some point" makes sense.
+- **NIST schemes:** Circle (Mira Belenkiy) said ML-DSA or SLH-DSA with standard hashes are "pretty much required for us" for the next 3 to 5 years. Ansgar: the L1 "will not ship acceleration for ML-DSA in particular", on purpose, because cryptographers doubt its long-term safety. Contract verifiers stay possible. The summary says he pointed to SLH-DSA for NIST compliance.
+- **hegota-devnets:** two or three a week while specs change. Ansgar in chat: early devnets suit stakers and infrastructure, not end users (summary).
+- Uniswap Labs raised per-frame receipts, binding `HASCLAIM` to an account, and wallet fragmentation. Tom Lehman: measure success by users migrated, not by tech shipped.
+- Where to join: the PQ wallets channel on the ETH R&D Discord; Derek Chiang and Mislav for the account and wallet groups (summary).
+
+### Dec 15 — PQ-CL #10: one request field, and when
+
+Checked against the transcript (`sources/calls/pqcl/2026-12-15_010/`).
+
+- **Decided:** the registration request uses a single 80-byte field. It carries PQ data, or zeros and a target validator's key for a consolidation (Potuz, Justin Traglia).
+- orb-devnet-0 aimed at Wednesday Dec 16, needing three consensus clients, with keys redone for 160-bit. PQ devnet 4 is shut down.
+- **Consolidation:** Lido says most of its curated set, "6, 7 million ETH", could consolidate to 8K ETH per validator. Coinbase would too if rules and timing allow, but moving all its `0x01` validators could take about three months (summary).
+- **`0x00` validators** lose the BLS-to-execution change after the PQ fork. An EF blog post will urge them to move (summary).
+- **Timing of the consensus fork, not agreed:** Barnabé "wouldn't necessarily put it against us to try and target March". Barnabas sketched Hegotá on Hoodi mid-February, Hegotá mainnet early to mid March, and a first Izar testnet mid-March. The summary has Potuz at April and Justin at May. Lido: March is barely doable for operators.
+- **Path:** Justin holds the Izar spec until pq-orbit or pq-gasper is chosen. Ben wants a public Q&A at ACDC #194 (Dec 22) first. Mikhail floated skipping pq-gasper (summary).
+- Lido proposed a deposit contract that can't be front-run; a pre-registration alternative is being worked out in Discord (summary).
 
 ### Dec 14 — ACDT #107: devnet-0 is live, 160 bits lands
 
@@ -218,11 +257,13 @@ Not PQ, but it sets the Hegotá clock.
 
 | Date | Call | What |
 |---|---|---|
-| Dec 15 | PQ-CL #10 ([pm #2344](https://github.com/ethereum/pm/issues/2344)) | How validators consolidate: contract fields or EIP-8148. Registration contract API freeze. |
+| Dec 15 | PQ-CL #10 ([pm #2344](https://github.com/ethereum/pm/issues/2344)) | Done. See above. |
 | Dec 14 | ACDT #107 ([pm #2342](https://github.com/ethereum/pm/issues/2342)) | Done. See above. |
-| Dec 15 | PQAI Community Call: App and Wallet Impact | 14:00 UTC. One-time call, posted Dec 10 ([pm #2343](https://github.com/ethereum/pm/issues/2343)). Overview of the migration EIPs, EIP-8151 breaking changes, frames' ecosystem impact, Q&A. No PQ-EL #2 agenda is posted as of Dec 10. Glamsterdam on Hoodi the same day. |
+| Dec 15 | PQAI Community Call: App and Wallet Impact | 14:00 UTC. Done; see above. Posted Dec 10 ([pm #2343](https://github.com/ethereum/pm/issues/2343)). More calls in the series are planned. Overview of the migration EIPs, EIP-8151 breaking changes, frames' ecosystem impact, Q&A. No PQ-EL #2 agenda is posted as of Dec 10. Glamsterdam on Hoodi the same day. |
 | Dec 15 | PQ-EL #2 | Set at PQ-EL #1 for this Tuesday. No agenda posted as of Dec 10. |
-| Dec 17 | ACDE #251 | **Final Hegotá scope** |
+| Dec 17 | ACDE #251 | **Final Hegotá scope.** Held; record not on Forkcast yet as of Dec 17 16:30 UTC. |
+| Dec 18 | PQ-CL #11 ([pm #2351](https://github.com/ethereum/pm/issues/2351)) | |
+| Dec 21 | ACDT #108 ([pm #2348](https://github.com/ethereum/pm/issues/2348)) | |
 | Dec 22 | ACDC #194 ([pm #2346](https://github.com/ethereum/pm/issues/2346)) | Slashing cap. The Izar headliner is not expected here; that is January. |
 
 ## How to refresh this

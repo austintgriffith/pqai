@@ -64,7 +64,7 @@ Status letters below are from [Forkcast](https://forkcast.org/pqai/) (Dec 10): S
 
 ## The consensus question — who gets there first
 
-Replacing BLS is the hard part. BLS squeezes thousands of votes into 96 bytes. Hash-based signatures are about 1.9 KB each (1,894 bytes, ACDC #193; about 2.2 KB before) and can't be combined natively. Three paths:
+Replacing BLS is the hard part. BLS squeezes thousands of votes into 96 bytes. Hash-based signatures are about 2.2 KB each (2,264 bytes at 160-bit, EIP-8483 on Dec 17; 1,894 at 144-bit) and can't be combined natively. Three paths:
 
 | Path | What | Needs | When |
 |---|---|---|---|

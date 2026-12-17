@@ -1,8 +1,8 @@
-# leanXMSS Signing Protection Interchange
+# EIP-8559: leanXMSS Signing Protection Interchange
 
-https://ethereum-magicians.org/t/30778 , fetched 2026-12-14, 1 posts
+https://ethereum-magicians.org/t/30778 , fetched 2026-12-17, 2 posts
 
-ManuNLP | 2026-12-14 14:21:31 UTC | #1
+ManuNLP | 2026-12-15 08:18:57 UTC | #1
 
 Discussion thread for a new EIP: a signing protection interchange format for leanXMSS keys, based on [EIP-3076](https://eips.ethereum.org/EIPS/eip-3076).
 
@@ -17,6 +17,12 @@ https://github.com/ethereum/EIPs/pull/12926
 * merging two ranges is always safe, so files stay small.
 
 fter import, a signer refuses any leaf inside a range, on top of the EIP-3076 conditions for blocks and attestations. Builder keys use the same format, with no blocks or attestations.
+
+-------------------------
+
+Zealynx | 2026-12-15 15:20:28 UTC | #2
+
+One case the format could pin down: a key that arrives with no used_leaf_ranges at all, because it comes from a keystore backup, an older version 5 file, or a client that never exported. With EIP-3076 an empty history only means less protection. Here a missing field can't mean "nothing used", since the signer picked the leaves and the chain doesn't show them all. Saying that an importer MUST treat a key with no ranges as unknown and refuse to sign until it gets a range, or until an operator explicitly marks it fresh, would carry over the rule the ERC-8553 thread settled on: a record can show what was signed, never that nothing was. It may also help to say that two clients running the same key at once (the failover setups people already run with BLS) must each own disjoint ranges, since the file describes history, not who is allowed to sign next.
 
 -------------------------
 

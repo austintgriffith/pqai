@@ -28,8 +28,8 @@ The repo moved to 20-byte hashes on Dec 14 ([lean-sphincs #90](https://github.co
 | Security | 159-bit | 143 bits |
 | Signatures per key, standard users | 130,687 | 340,000 |
 | Signatures per key, automated users | 33,981,680 | 32.61M until Dec 14 |
-| Verify on chain, execution | at most 91,330 gas (900 Keccak calls) | about 83K gas |
-| Verify on chain, calldata | 461,720 gas floor after Glamsterdam | about 390K |
+| Verify on chain, execution | about 80,900 gas (900 Keccak calls; Geas assembly since Dec 17) | about 83K gas |
+| Verify on chain, calldata | 469,912 gas floor after Glamsterdam | about 390K |
 | Construction | FORS k=17 a=10, hypertree 20+5+5, WOTS+C v=40 w=16 T=375 | FORS k=16 a=10, hypertree 18+5+5, WOTS+C v=36 w=16 T=340 |
 
 **Two sets again.** EIP-8141 was aligned to this repo on Dec 11 at 5,646 bytes, 36-byte key, 21,200 gas for the native check. The repo then moved on Dec 14 and the EIP has not followed yet (no pull request as of Dec 14). The change is proposed: the repo merged it and Vitalik argues for it ([post](https://ethereum-magicians.org/t/why-160-bits-should-be-ethereums-long-term-security-level/30775)), but ACDT #106 picked 144-bit over 160 on Dec 7 and no call record reverses that yet. See [tech.md](tech.md).

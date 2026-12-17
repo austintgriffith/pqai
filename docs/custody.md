@@ -30,6 +30,8 @@
 
 ## Stablecoin issuers
 
+**Circle wants NIST schemes.** At the [community call](calls.md), Dec 15, Mira Belenkiy said ML-DSA or SLH-DSA with the standard hash functions are "pretty much required for us" for the next 3 to 5 years. Ansgar's answer: the L1 will not ship acceleration for ML-DSA, on purpose; contract verifiers remain possible. An EIP draft for SLH-DSA verifiers in proof frames was opened the next day ([EIPs #12945](https://github.com/ethereum/EIPs/pull/12945), open).
+
 **Circle is the only one with a design** ([whitepaper](https://6778953.fs1.hubspotusercontent-na1.net/hubfs/6778953/PDFs/quantum_paper.pdf), May 2026, proposed, no dates):
 
 - USDC will "operate in a dual mode, supporting both classical and post-quantum signatures", with a switch to turn classical off.

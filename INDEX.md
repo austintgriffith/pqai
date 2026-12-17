@@ -1,6 +1,6 @@
 # Index
 
-Read this first, every session. It says what is known and where it lives. Last updated 2026-12-14.
+Read this first, every session. It says what is known and where it lives. Last updated 2026-12-17.
 
 Keep it short. When a fact here changes, change it here and in the doc it points to.
 
@@ -10,24 +10,25 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 2. Check the private index (`private/INDEX.md`) and Austin's recorded calls for new PQ meetings.
 3. Fold anything new into `docs/`, update this file and `FACTS.md`, run `python3 tools/check_docs.py`, commit.
 
-## The state of things (2026-12-12)
+## The state of things (2026-12-17)
 
 | Topic | Now | Source | Detail |
 |---|---|---|---|
 | Glamsterdam | Mainnet Jan 26, 2027. Hoodi Dec 15. No PQ content. | ACDC #193 | `docs/forks.md` |
-| Hegotá | PQ only. EF wants Q1 2027; core devs say March to June. Scope final Dec 17 (ACDE #251). | PQAI #2, ACDE #250 | `docs/forks.md` |
+| Hegotá | PQ only. EF wants Q1 2027; core devs say March to June. ACDE #251 met Dec 17 on final scope; its record is not out yet, so the rows below are the Dec 16 picture. | PQAI #2, ACDE #250 | `docs/forks.md` |
 | Hegotá: in | Frames EIP-8141 with leanSPHINCS, EIP-8151 ecRecover, EIP-8483 validator key registration, EIP-8365, EIP-8015 | ACDC #193, ACDT #106 | `docs/forks.md`, `docs/tech.md` |
 | Hegotá: out | FOCIL EIP-7805, EIP-8334, EIP-8383, EIP-8411 | ACDC #193 | `docs/calls.md` |
+| `ecRecover` change | EIP-8151 gas lowered Dec 15: 3,000 warm, 5,900 cold. Relayed `permit` reverts for a migrated payer on devnet-0; ERC-1271 paths work. Fixes for the relayed case are drafts. | EIPs #12854, magicians 30787 | `docs/ecrecover-impact.md` |
 | Killing the old key | EIP-7851 SETSELFDELEGATE picked over EIP-8298 SETCODEFROM at PQ-EL #1. Not ratified. | PQ-EL #1 | `docs/tech.md` |
 | Izar (was I\*) | Consensus fork. Validators move to leanXMSS. Path not chosen: pq-gasper or pq-orbit. Headliner decided in January. | ACDC #193 | `docs/forks.md` |
 | leanSPHINCS | Repo moved to 160-bit on Dec 14: 6,772-byte signature, 40-byte key, 130,687 signatures per key. EIP-8141 still has the Dec 11 set (5,646 bytes, 21,200 gas to check). Under audit. | `ethereum/lean-sphincs` #90, EIPs #12912 | `docs/implementations.md` |
 | Cost per send | About 384K gas for a PQ send under today's EIP-8141 text; about 456K if it follows the repo to 6,772 bytes. The signature's bytes are the cost, not the check. Not measured on a devnet yet. | EIP-8141, my arithmetic | `docs/tech.md` |
 | Security level | Vitalik proposes 160 bits for all of Ethereum, over time (Dec 14). leanSPHINCS and leanXMSS first, leanVM next (192-bit field). ACDT #106 had picked 144. ACDT #107 (Dec 14): called "the new standard", "tentative soft consensus", no objection, no formal decision. | magicians 30775, ACDT #107 | `docs/tech.md` |
-| leanXMSS | 1.8 KiB signatures, about 2.2 KB at 160-bit. Without aggregation, 4K–16K attesters. | ACDC #193 | `docs/tech.md` |
+| leanXMSS | 2,264-byte signatures and 40-byte keys at 160-bit (EIP-8483, Dec 17). Without aggregation, 4K–16K attesters. | EIP-8483, ACDC #193 | `docs/tech.md` |
 | Accounts today | Two no-fork options: a leanSPHINCS smart account, or the Bunker Mode Account. Neither audited. | public repos | `docs/implementations.md` |
 | Threat | AI labs say models found weaknesses; no method public. EF says treat BN254 as insecure; no break shown. Tornado Cash holds about $399M (Dec 10). | Drake, EF | `docs/threat.md` |
-| Wallets | No leanSPHINCS seed-phrase standard, no wallet RPC, no hardware vendor shipping it. MetaMask promises a roadmap "over the coming months" (Dec 11). Safe's backend rejects signatures over 5,000 bytes. | ERC-8499, SLIP-0027, Safe issue | `docs/wallets.md` |
-| Custody | Nobody has announced PQ signing on Ethereum. MPC can't easily do hash-based signatures. Circle plans to freeze unmigrated USDC accounts at its switch. | company posts | `docs/custody.md` |
+| Wallets | No leanSPHINCS seed-phrase standard, no wallet RPC, no hardware vendor shipping it. MetaMask promises a roadmap "over the coming months" (Dec 11) and asked for a keystore in EIP-8141 (Dec 15). Ansgar asks wallets to wait for the wallet standard; a canonical PQ account is being built. Safe's backend rejects signatures over 5,000 bytes. | ERC-8499, SLIP-0027, Safe issue | `docs/wallets.md` |
+| Custody | Nobody has announced PQ signing on Ethereum. MPC can't easily do hash-based signatures. Circle plans to freeze unmigrated USDC accounts at its switch and says it needs a NIST scheme; the L1 will not accelerate ML-DSA (Ansgar, Dec 15). | company posts | `docs/custody.md` |
 | L2s | Each picked a different scheme. Sync-committee bridges have no plan. | L2 posts, EIP-8530 | `docs/l2s-bridges.md` |
 | Other chains | Ethereum and Bitcoin hash-only; most others lattice. | pqtracker | `docs/other-chains.md` |
 | Advice, per audience | Under ~$10M: do nothing. Custodians: move off exposed keys in 8–12 weeks. `0x00` validators: convert now. Table of who does what, when. | Drake Dec 3, EF, EIPs | `docs/who-does-what.md` |
@@ -36,11 +37,11 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 
 | Date | What |
 |---|---|
-| Dec 14 | hegota-devnet-0 launched (ACDT #107). It runs the old 144-bit signature sets. |
-| Dec 15 | Glamsterdam on Hoodi. [PQAI Community Call: App and Wallet Impact](https://github.com/ethereum/pm/issues/2343), 14:00 UTC, 90 min. PQ-CL #10: how validators consolidate, and the registration contract freeze. |
-| Dec 17 | ACDE #251: final Hegotá scope. 19 EIPs still "considered", default is drop. EIP-7851 must be un-declined. EIP-8151 contested. See `docs/hegota-scope.md`. |
+| Dec 17 | ACDE #251 held: final Hegotá scope. Record not published as of 16:30 UTC. Read it, then rewrite `docs/hegota-scope.md`. |
 | Dec 18 | hegota-devnet-1 aimed for this Friday, with the 160-bit sets. Hoped to be the mainnet spec. |
-| Dec 22 | ACDC #194, 14:00 UTC. A Tuesday; moved from Dec 24. |
+| Dec 18 | PQ-CL #11, 14:00 UTC. |
+| Dec 21 | ACDT #108, 14:00 UTC. |
+| Dec 22 | ACDC #194, 14:00 UTC. A Tuesday; moved from Dec 24. A public Q&A on pq-orbit or pq-gasper was asked for here. |
 | Jan 26, 2027 | Glamsterdam mainnet |
 
 ## Where things live
@@ -94,4 +95,4 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 
 ## Not done
 
-- After Dec 17: sync calls, read ACDE #251, rewrite `docs/hegota-scope.md` using its "After the call" checklist.
+- ACDE #251 (Dec 17) is not on Forkcast yet. When it is: sync calls, read it, rewrite `docs/hegota-scope.md` using its "After the call" checklist.

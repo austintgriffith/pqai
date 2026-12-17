@@ -1,6 +1,6 @@
 # Notes on comparison between leanSPHINCS vs Bonsai vs SHRINCS
 
-https://ethereum-magicians.org/t/30776 , fetched 2026-12-14, 1 posts
+https://ethereum-magicians.org/t/30776 , fetched 2026-12-17, 4 posts
 
 vbuterin | 2026-12-14 13:47:40 UTC | #1
 
@@ -29,6 +29,43 @@ In general, it's a common opinion in Ethereum core dev circles that of the three
 ### Aren't the leanSPHINCS vs Bonsai differences small, couldn't we just agree on one?
 
 Probably not, because the two blockchains are converging on different cryptography standards: Zcash using BLAKE and lattices, Ethereum using KECCAK. Given this, the two signatures will inevitably use different hashes and hence not be *exactly* identical, and at that point, the marginal cost of also differing in a few parameter settings is relatively small.
+
+-------------------------
+
+nicocsgy | 2026-12-15 08:31:56 UTC | #2
+
+Some background on why we went this route: we decided against P-521 and other 521-bit curves as an intermediate step because, as the saying goes, "attacks always get better; they never get worse," and that seems especially true as AI accelerates. Hash-based signatures rely only on the security of the hash function, which makes them the most conservative option available. Given that, we prefer going straight to leanSPHINCS. We want to go all the way now, so we can stop worrying.
+
+Also worth mentioning: [SPHINCS-](https://github.com/nconsigny/SPHINCS-) mentioned here is now sunset. It served its purpose well, and the single source of truth is now [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs).
+
+-------------------------
+
+Andy1 | 2026-12-15 13:15:10 UTC | #3
+
+Thanks for this! -75% keygen permutations and -75% top tree storage size in exchange for +2.7% signature size sounds like a no brainer for leanSPHINCS, by doing 18 FORS trees exactly like Bonsai. This greatly extends the amount of wallets that can enjoy the full lifetime.
+
+-------------------------
+
+CruzMolina | 2026-12-17 00:53:31 UTC | #4
+
+Benchmarking @Andy1's `18`-FORS-tree suggestion against `ethereum/lean-sphincs` turns up a clean win: rebalancing the hypertree from `18+5+5` to **`16+6+6`** cuts unpruned keygen and RAM **`16x`** vs. current `20+5+5` (`4x` beyond `18+5+5`) and doubles pruned wallet lifetime, for the exact same `+180 B` (`+2.66%`) L1 cost:
+
+| Config (`a=10, T=375`) | Sig B (`delta`) | Verify (perms / gas) | EIP-8141 Floor | Unpruned Setup (1T / RAM) | Pruned Setup (`r=20`) | Sign Med (1T) | Lifetime (Pruned / Unpruned) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `17x10, 20+5+5` (curr) | `6,772` (`0.0%`) | `920` / `90.2k` | `445.4k` | `217.8s` / `41.9 MB` | `212 ms` (`b=10`) | `29.1 ms` | `130.7k` / `34.0M` |
+| `18x10, 18+5+5` (`Andy1`) | `6,952` (`+2.66%`) | `929` / `91.3k` | `456.9k` | `54.5s` / `10.5 MB` | `211 ms` (`b=10`) | `29.1 ms` | `>=240k` (`279.7k*`) / `>=22.0M` (`31.8M*`) |
+| `18x10, 16+6+6` (bal.) | `6,952` (`+2.66%`) | `929` / `91.3k` | `456.9k` | `13.6s` / `2.62 MB` | `52.8 ms` (`b=8`) | `42.6 ms` | `>=240k` (`279.7k*`) / `>=22.0M` (`31.8M*`) |
+| `18x10, 20+5+5` (max) | `6,992` (`+3.25%`) | `931` / `91.6k` | `459.5k` | `217.8s` / `41.9 MB` | `210 ms` (`b=10`) | `30.1 ms` | `355.3k*` / `127.0M*` |
+
+*Unstarred `>=` bounds are exact-rational Bellman bounds from `certificates.py` (`min_pcell = 1e-7`); starred (`*`) figures are pruning-adjusted Poisson expected security (`H - r` = `10 -> 8` for `H = 30 -> 28`). Measured on Apple M2 Pro (`12T` unpruned keygen is `27.1s -> 6.8s -> 1.69s`) with Foundry Cancun verifiers from `evm/gen.py`.*
+
+`16+6+6` fits @vbuterin's resource hierarchy cleanly: you spend `+13.5 ms` of local signing compute (`42.6 ms`, still 29% fewer hash permutations than Bonsai's `178k` BLAKE2 cached sign) to cut setup and RAM `16x` unpruned and `4x` pruned without touching L1 bandwidth.
+
+`k = 18` also sits on a clean Keccak boundary: `T_k` fits in 3 permutations (`402 <= 407 B`; `k = 19` spills to 4) and digest parsing stays inside one 32-byte word (`27 <= 32 B`). On L1, the `+1.1k` extra EVM execution gas is absorbed by Glamsterdam's `5.1x-5.2x` calldata floor (all-nonzero-byte upper bound matching `ethereum/lean-sphincs`), so you only pay `+11,520` gas in EIP-8141 proof frames (dropping a `60M`-gas block from `134` to `131` sigs once you include ~3k fixed pubkey/RLP overhead), or `+12,288` gas in ABI calldata (`+768` wasted on 32-byte padding).
+
+The real catch on `H = 30 -> 28` is unpruned overshoot: running `4x` higher load per FORS instance (`mu = 0.118` vs. `0.032`) means exceeding the unpruned limit `10x` drops expected FORS security by `-20.42 b` (`159.35 -> 138.93 b`), steeper than current `17x10, 20+5+5` (`-14.97 b`, `159.35 -> 144.38 b`, matching @vbuterin's `~144` bits). If unpruned headroom matters most, keeping `H = 30` (`18x10, 18+6+6` or `20+5+5` at `6,992 B`, `+3.25%`) buys `~4x` higher unpruned lifetime (`~127M` vs. `31.8M`), with `18+6+6` still `4x` lighter to set up for `+13.5 ms` signing.
+
+Full writeup: [ethresear.ch/t/26451](https://ethresear.ch/t/26451) | Code (Lean 4, Rust, Foundry): [CruzMolina/leansphincs-param-bench](https://github.com/CruzMolina/leansphincs-param-bench)
 
 -------------------------
 

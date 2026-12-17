@@ -15,7 +15,7 @@ The cost: hash-based signatures are big, and they can't be combined the way BLS 
 | Name | What it is | Where |
 |---|---|---|
 | **leanSPHINCS** | Hash-based signature for user accounts. SPHINCS family. Repo parameters since Dec 14: 6,772-byte signature, 40-byte public key, 159-bit security. EIP-8141 still has the Dec 9 set (5,646 bytes). | Execution |
-| **leanXMSS** | Hash-based signature for validators. Single-layer tree, 2^32 lifetime (PQ-CL #7). 1,894 bytes in the current spec (EIP-8483; calls say "1.8 KiB"), down from 2,404 on pq-devnet-2. BLS is 96 bytes. **Stateful**: each signature uses up a one-time slot. | Consensus |
+| **leanXMSS** | Hash-based signature for validators. Single-layer tree, 2^32 lifetime (PQ-CL #7). 2,264 bytes at 160-bit in EIP-8483 (Dec 17); it was 1,894 at 144-bit and 2,404 on pq-devnet-2. BLS is 96 bytes. **Stateful**: each signature uses up a one-time slot. | Consensus |
 | **leanVM** | A minimal zkVM. Proves "these N signatures are valid" in one SNARK. Replaces BLS aggregation. One implementation so far. | All |
 | **leanPCS** | Enshrined support for cheap post-quantum ZK proof verification. The replacement for what BN254 pairings did for privacy apps and rollups. | Execution |
 | **leanDA** | Hash-based commitments and STARK proofs for blobs. Replaces KZG. | Data |
@@ -162,7 +162,7 @@ Adding a PQ key is half the job. The old ECDSA key still works until you kill it
 
 - `ecRecover` returns nothing if the recovered address holds code other than a plain `0xef0100` delegation. A migrated account (`0xef0101` or real code) is rejected.
 - Exception ("vouch"): the account's own code can mark one exact signature as valid for the rest of the transaction. This keeps old multisigs with fixed owner lists usable.
-- Costs more gas: 6,100 cold, 3,200 warm (was 3,000). **A contract that forwards exactly 3,000 gas to `ecrecover` breaks for every valid signature.**
+- Gas: 5,900 cold, 3,000 warm (3,000 today). The base cost went down to 2,800 on Dec 15 ([EIPs #12854](https://github.com/ethereum/EIPs/pull/12854)) so a warm signer costs what it does now. **A contract that forwards exactly 3,000 gas to `ecrecover` breaks for every valid signature.**
 - Does not cover contracts with their own ECDSA code in Solidity.
 - L2s that re-run `ecrecover` in fault proofs must apply the same check with their own state.
 
@@ -189,7 +189,7 @@ A frame transaction pays the larger of (a) normal gas or (b) a floor of 12,000 +
 - Cross-check for the old set: the [Ethlabs PQAI-Accounts README](https://github.com/ethlabs-org/PQAI-Accounts) gives 518,881 gas for the same transfer.
 - Checking a leanSPHINCS signature natively is 21,200 gas (830 Keccak permutations). The byte floor is larger, so the floor is what you pay.
 - EIP-8288 charges 3,000 gas per signature plus 30,000 for its share of the block proof: 33,000 per signature. See [Aggregation](#aggregation-eip-8288) below.
-- Before the fork, in a smart account: the Solidity verifier is ≤91,330 gas to run plus a 461,720-gas data floor after Glamsterdam (lean-sphincs README, Dec 14). Measured on a Base fork with the Dec 10 set: about 0.40M gas a send ([implementations](implementations.md)).
+- Before the fork, in a smart account: the onchain verifier is about 80,900 gas to run plus a 469,912-gas data floor after Glamsterdam (lean-sphincs README, Dec 17; the verifier is now Geas assembly, not Solidity). Measured on a Base fork with the Dec 10 set: about 0.40M gas a send ([implementations](implementations.md)).
 - A block is also limited by bytes. 5.6 KB per transaction (6.8 KB on the Dec 14 set) is the network cost until aggregation ships.
 
 Other numbers: Falcon-512 in plain EVM is over 1M gas. pq-orbit at 8k attesters is about 0.55 MB of signatures per slot ([eip8141.io](https://eip8141.io/pq-roadmap), [pq-orbit](https://ethlabs.org/writings/pq-orbit.html)).
@@ -218,9 +218,10 @@ The transaction stops carrying its signature. It carries a 96-byte note instead:
 
 **EIP-8483 (in Hegotá): register a PQ key.**
 
-- The validator's **withdrawal address** calls a system contract with 72 bytes: a 36-byte leanXMSS public key and 36 bytes meant for randomness (VRF) data. Builders register 36 bytes.
+- The validator's **withdrawal address** calls a system contract with one 80-byte field that starts with the 40-byte leanXMSS public key, plus a 2-byte sweep threshold (text of Dec 17; it was 72 bytes with a 36-byte key).
+- The same contract takes a **consolidation request**: the 80 bytes hold zeros and a target validator's BLS key, with no PQ key and no proof. It asks for the validator to be merged into the target at the switch fork. One 80-byte field for both was decided at PQ-CL #10 (Dec 15).
 - The BLS key is not used. That is the point: once BLS is in doubt, a BLS-signed "here is my new key" proves nothing.
-- Needs a 1,894-byte proof that you hold the key. Fee: a fixed 0.0005 ETH per request, before and after the fork (provisional). The moving fee was removed on Dec 12–13. Gas is about 637,000 per request before the fork and 150,000–246,000 after, so registering early costs about 0.0005 ETH more at 1.1 gwei (the EIP's numbers).
+- Needs a 2,264-byte proof that you hold the key. Fee: a fixed 0.0005 ETH per request, before and after the fork (provisional). The moving fee was removed on Dec 12–13. Gas is about 640,000 to 748,000 per request before the fork and at least 153,096 after, so registering early costs about 0.0006 ETH more at 1.1 gwei (the EIP's numbers, Dec 17).
 - **`0x01` and `0x02` validators can register** (since Dec 14, [EIPs #12861](https://github.com/ethereum/EIPs/pull/12861); it was `0x02` only). `0x00` must convert first. The contract cannot see credentials, so a `0x00` request still pays the fee and is then ignored.
 - Moving a validator between clients needs the list of used leaves to come along. A draft file format for that was posted Dec 14 ([EIPs #12926](https://github.com/ethereum/EIPs/pull/12926), [thread](https://ethereum-magicians.org/t/30778)).
 - You can register again to replace it. What counts is what is registered when the switch fork activates.

@@ -1,6 +1,6 @@
 # Research posts (ethresear.ch and Ethereum Magicians)
 
-*As of 2026-12-14. Covers Nov 16 – Dec 14, 2026. Full text of newer threads is saved in `sources/forums/`.*
+*As of 2026-12-17. Covers Nov 16 – Dec 17, 2026. Full text of newer threads is saved in `sources/forums/`.*
 
 ethresear.ch is where researchers post findings before they reach a call. I read the opening summary of each post below, not the full text or the replies. Anyone can post there, so quality varies; the ones marked ★ are by people who show up on the core dev calls.
 
@@ -13,6 +13,8 @@ ethresear.ch is where researchers post findings before they reach a call. I read
 - **[Standalone SLH-DSA verifier and a dormant PQ reserve](https://ethresear.ch/t/a-standalone-slh-dsa-verifier-and-a-dormant-post-quantum-reserve-for-ethereum-accounts/26347)** — Dec 5. A Solidity verifier for the NIST hash-based scheme. 7,856-byte signatures, at least 812,127 gas per check. Unaudited.
 - **[E-SHRINCS: ephemeral-key PQ accounts](https://ethereum-magicians.org/t/30740)** — jcp, Dec 12. A proposal, not in any fork. Plain accounts (no frames) with a leanSPHINCS root key plus a one-time key that is replaced on every transaction. Claims everyday signatures of about 0.3–0.6 KB and about 56,000 gas for a transfer, against about 5.6 KB with leanSPHINCS alone. The big signature is used for the first transaction on a chain and for recovery (new device, dropped transaction). The wallet has to delete each used one-time key. Test patches for geth, Rabby and Viem exist. I read the summary and first replies, not the full spec.
 - **[Separating identity from algorithm (ACE-GF)](https://ethresear.ch/t/separating-identity-from-algorithm-ace-gf-and-cryptographic-agility-for-the-post-quantum-era/26330)** — Dec 3. One secret root, keys for any algorithm derived from it. An IETF draft. Related to the [seed phrase question](tech.md).
+- **[Relayed token signatures after migration: results from hegota-devnet-0](https://ethereum-magicians.org/t/30787)** — mortezashojaei, Dec 15. Read in full. A relayer ran `permit`, ERC-3009 and Permit2 for a migrated payer on the devnet. `ecrecover`-only paths revert; ERC-1271 paths settle. Table in [what the change breaks](ecrecover-impact.md). His follow-up is a draft **[ERC for relayable vouches](https://ethereum-magicians.org/t/30788)**.
+- **[Who authorized the key that signed this transaction?](https://ethresear.ch/t/26439)** — johba, Dec 16. Opening only. A PQ key that was enrolled by an ECDSA key inherits ECDSA's weakness; accounts should record which key granted which.
 
 ## Signatures and aggregation
 
@@ -22,6 +24,10 @@ ethresear.ch is where researchers post findings before they reach a call. I read
 - **[Post-quantum soundness of leanVM](https://ethresear.ch/t/post-quantum-soundness-of-leanvm-a-58-bit-bound-in-a-two-oracle-qrom-and-what-is-still-open/26382)** — Dec 9. leanVM claims 125-bit classical and 62-bit quantum soundness. The 125 is proven. The author finds no proof for the 62, and proves about 58 bits in an idealized model. Draft, asking for review. Worth watching: Izar's aggregation is planned on leanVM (my note).
 - **[Exploring PQ signature aggregation for EIP-8288](https://ethresear.ch/t/exploring-post-quantum-signature-aggregation-for-eip-8288/26261)** — Manuel Santos, Nov 16. Ran five schemes (Falcon, ML-DSA, FORS, two Raccoon variants) under a STARK. The point: with Frames plus aggregation, wallets could pick schemes that support threshold signing or watch-only derivation, which hash-based ones don't.
 - **[Hash combiners](https://ethresear.ch/t/sequential-unwrapped-permutation-combiners-vs-salted-xor-for-post-quantum-hash-signatures-lean-4-proofs-and-armv8-hardware-benchmarks/26389)** — Dec 10. What if one hash family gets broken or backdoored? Compares two ways to combine several hashes so the signature survives if any one holds. Vitalik suggested one of them.
+- **[What should native SLH-DSA verification cost?](https://ethresear.ch/t/26443)** — andreolf, Dec 15. Opening only. Follows the community call naming SLH-DSA as the NIST option. A contract verifier costs roughly 760K–880K gas, far over the 100,000 verify cap; the post prices a built-in one by time and by hash count.
+- **[128 SLH-DSA signatures in one STARK proof](https://ethresear.ch/t/26431)** — bernalli, Dec 16. Opening only. Claims 38.3K gas per signature on today's EVM through an ERC-4337 aggregator, with no pairing curve. Unaudited.
+- **[160-bit leanSPHINCS parameter cliffs](https://ethresear.ch/t/26451)** — CruzMolina, Dec 16. Summary only. Argues a different tree shape cuts key generation 16x for a 2.7% larger signature (6,952 bytes). A proposal; the repo has not changed.
+- **[The 160-bit soundness wall in leanVM](https://ethresear.ch/t/26462)** — CruzMolina, Dec 17. Summary only. Claims the 192-bit field picked for leanVM cannot reach provable 160-bit soundness at large sizes, and proposes a 256-bit field. One author, no replies yet.
 
 ## Validators
 
@@ -42,6 +48,7 @@ ethresear.ch is where researchers post findings before they reach a call. I read
 ## Formal verification
 
 - **[EthCLLib](https://ethresear.ch/t/ethcllib-a-lean-4-framework-for-the-ethereum-consensus-specs/26283)** — Nov 23. The consensus specs written in Lean 4, with each fork as a diff on the last.
+- **[Verifying leanVM's Rust verifier in Verus](https://ethresear.ch/t/26444)** — CruzMolina, Dec 15. Opening only. Rebuilds the Rust verifier as machine-checked code that matches upstream on 1,704 test cases. Independent work.
 
 ## Mood
 
