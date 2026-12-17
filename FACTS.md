@@ -10,13 +10,13 @@ Last checked 2026-12-17.
 |---|---|---|---|---|
 | Glamsterdam mainnet | Jan 26, 2027 | Confirmed again at ACDE #251 (Dec 17) | ACDE #250, ACDC #193, ACDE #251 | |
 | Glamsterdam on Hoodi | Dec 15, 2026 | Scheduled | ACDE #250 | |
-| Hegotá execution scope | EIP-8141, 8483, 7851, 8151, 8163 scheduled. 20 EIPs declined. Extra signature verifiers, a Keccak-f[1600] opcode, EIP-4758 and EIP-8116 open until next week. | Decided Dec 17. From my own transcript of the recording; Forkcast's record not out yet. | ACDE #251 | |
+| Hegotá execution scope | EIP-8141, 8483, 7851, 8151, 8163 scheduled. 20 EIPs declined. Extra signature verifiers, a Keccak-f[1600] opcode (EIP-8563), EIP-4758 and EIP-8116 open until Dec 29. | Decided Dec 17. Checked against Forkcast's decision list. | ACDE #251 | |
 | Hegotá spec freeze | Aimed for the next ACDE, Tuesday Dec 29, 2026 | Stated aim, "cannot be guaranteed" | ACDE #251 | |
 | Hegotá mainnet | No date. Views run from end of Q1 2027 to June. | Open | ACDE #250, ACDT #106 | |
 | Izar | Consensus fork after Hegotá. Path not chosen (pq-gasper or pq-orbit). | Open | ACDC #193 | |
 | hegota-devnet-0 | Launched Dec 14, three days late. 100% participation. Runs the old 144-bit signature sets. | Live | ACDT #107 | |
 | hegota-devnet-1 | Dec 21, with the 160-bit sets and a 40-byte signing hash over RLP. Was aimed at Dec 18. | Stated aim | ACDE #251 | |
-| hegota-devnet-2 | Final gas values, after benchmarks on devnet-1. Would take any verifier or opcode approved in the week of Dec 21. No date. | Expected | ACDT #107, ACDE #251 | |
+| hegota-devnet-2 | Final gas values, after benchmarks on devnet-1. Would take any verifier or opcode approved by Dec 29. No date. | Expected | ACDT #107, ACDE #251 | |
 | EF overall target | H1 2027 | EF statement. The "timeline review in January" line was removed from the page on Dec 11. | pq.ethereum.org | `review in January` |
 
 ## leanSPHINCS (user accounts)

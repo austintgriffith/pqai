@@ -1,6 +1,8 @@
 # The threat
 
-*As of 2026-12-10.*
+*As of 2026-12-10. One addition from Dec 17, below.*
+
+**Dec 17:** at ACDE #251 Justin Drake said seven cryptanalysts are working on the curves, that some results "beat the public state of the art", and that Ethereum may have to fix the consensus layer first. In the call chat Vitalik gave the order of attackability as "bn128 > bls12_381 > secp256k1 > r1". No method was shown. See [calls](calls.md).
 
 Three separate threats. You don't have to believe in any single one. The argument is that AI progress makes all of them hard to date.
 

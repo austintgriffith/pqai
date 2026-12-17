@@ -2,13 +2,14 @@
 
 *As of 2026-12-17. ACDE #251 met on Dec 17 and settled most of the execution scope ([agenda](https://github.com/ethereum/pm/issues/2336), [recording](https://youtube.com/watch?v=5zvvIdZe5fw)).*
 
-*Source note: Forkcast had not published the call when this was written. Everything here is from my own machine transcript of the recording (`sources/calls/acde/2026-12-17_251/`). It has no speaker labels and mishears some words. Names are given only where the chair called on the person. Times in brackets point into the recording. Check against Forkcast's record once it is out.*
+*Source note: written from my own machine transcript of the recording, then checked on Dec 17 against [Forkcast](https://forkcast.org/calls/acde/251/)'s transcript, chat and decision list (`sources/calls/acde/2026-12-17_251/`). Times in brackets point into the YouTube recording; Forkcast's timestamps run about three minutes later.*
 
 ## Short version
 
 - **In:** frames (EIP-8141), key registration (EIP-8483), retire-the-old-key (EIP-7851), the `ecRecover` change (EIP-8151), and a reserved opcode (EIP-8163).
 - **Out:** 20 EIPs declined in one batch, plus RESERVOIR, CALLSTATUS and EIP-8148.
-- **Left for next week:** whether to add any signature scheme next to leanSPHINCS, a Keccak-f[1600] opcode, and SELFDESTRUCT.
+- **Left open until Dec 29 at the latest:** whether to add any signature scheme next to leanSPHINCS, a Keccak-f[1600] opcode (EIP-8563), and SELFDESTRUCT.
+- **The order of attack, from the call chat (Vitalik):** BN254, then BLS12-381, then secp256k1. "CL ASAP is the main conclusion."
 - **Spec freeze** is the aim for the next ACDE, Tuesday Dec 29. No mainnet date was set.
 
 ## Scheduled
@@ -17,7 +18,7 @@
 |---|---|---|
 | 8141 | Frame transactions, leanSPHINCS in PROOF frames | Stays scheduled. Headliner. |
 | 8483 | Register a PQ validator key | Stays scheduled |
-| 7851 | SETSELFDELEGATE, retire the old key | **Moved from declined straight to scheduled.** The champion of the rival EIP-8298 supported it. [0:37] |
+| 7851 | SETSELFDELEGATE, retire the old key | **Moved from declined straight to scheduled.** Ben Adams, champion of the rival EIP-8298, supported it. [0:37] |
 | 8151 | `ecRecover` stops working for migrated accounts | **Scheduled**, no objection. The chair: start here if you want to know how the fork affects your app. [0:38] |
 | 8163 | Reserve the EXTENSION opcode | Scheduled. Informational; nothing to implement. [0:39] |
 
@@ -45,8 +46,8 @@ All in one batch at the end of the call [1:21–1:41].
 | 8279 | Block access list byte floor |
 | 1930 | Gas-guaranteed call variants |
 | 7907 | Meter contract code size |
-| 8173 | EVM control flow |
-| 8368 | Recalibration (title unclear in the audio) |
+| 8173 | EVM control flow (informational). Read out in the batch; not in Forkcast's list of 19. |
+| 8368 | A gas recalibration (title unclear in the audio) |
 | 8372 | Normalized state gas limit |
 | 8555 | State gas refill on SELFDESTRUCT |
 
@@ -63,10 +64,10 @@ Marked "proposed", with the default stated for each.
 
 | Item | Default | What is open |
 |---|---|---|
-| SLH-DSA verifier ([EIPs #12945](https://github.com/ethereum/EIPs/pull/12945)) | Out | Decide early next week |
-| ML-DSA verifier | Out | Decide early next week |
-| P-384 / P-521 verifier ([EIPs #12955](https://github.com/ethereum/EIPs/pull/12955)) | Out | Decide early next week |
-| Keccak-f[1600] opcode | In | Needs an EIP. Not in devnet-1. |
+| SLH-DSA verifier ([EIPs #12945](https://github.com/ethereum/EIPs/pull/12945)) | Out | The chair asked for an answer early next week. Forkcast records one final round on Dec 29. |
+| ML-DSA-44 verifier | Out | Same |
+| P-384 / P-521 verifier ([EIPs #12955](https://github.com/ethereum/EIPs/pull/12955)) | Out | Same |
+| Keccak-f[1600] opcode, EIP-8563 | In | Gas numbers due on its pull request before Dec 29 (Kev, Sirius, Nico). Not in devnet-1. |
 | 4758 Deactivate SELFDESTRUCT | Out | Kept as a fallback, see below |
 | 8116 Replace cumulative receipt fields | Out | Frames may need a receipt change anyway |
 
@@ -75,10 +76,10 @@ Marked "proposed", with the default stated for each.
 The question: should the protocol check any scheme other than leanSPHINCS natively, so it is cheaper? Any scheme already works as a contract verifier. This is only about gas. [0:40–1:18]
 
 - **Matt (lightclient), for:** wants at least one NIST scheme for institutional users.
-- **Circle (Mira), for:** needs ML-DSA-65 for regulatory reasons. HSMs take "three to five years" to support a new scheme, so only SLH-DSA or ML-DSA are realistic for them soon. If nothing is built in, they want at least an audited SLH-DSA contract. [0:49, 1:01]
+- **Circle (Mira Belenkiy), for:** needs ML-DSA-65 for regulatory reasons. HSMs take "three to five years" to support a new scheme, so only SLH-DSA or ML-DSA are realistic for them soon. If nothing is built in, they want at least an audited SLH-DSA contract. [0:49, 1:01]
 - **Vitalik, against:** a built-in verifier stays forever, and the benefit is short. Aggregation (EIP-8288) is "months" away and supports every scheme with no signature bytes on chain. Users would migrate twice. He prefers a Keccak-f[1600] opcode, which makes any Keccak-based scheme cheap in the EVM. [0:46, 0:58]
 - **Nico, against:** an SLH-DSA contract verifier is about 300K gas. That is two to three times a leanSPHINCS send. HSM owners can pay that. HSMs will not support leanSPHINCS, but hardware wallets should. [1:05–1:09]
-- **Antonio, against lattice for now:** wait until the cryptanalysis settles. [1:10]
+- **Antonio Sanso, against lattice for now:** wait until the cryptanalysis settles. [1:10]
 - **The chair:** Ethereum still recommends caution on ML-DSA. The question is only whether to help users who already chose it. [1:11]
 
 Outcome: all three verifiers default out, the opcode defaults in, and the call asked for cost numbers before next week. Anyone who needs one of these was asked to say so now.
@@ -86,7 +87,7 @@ Outcome: all three verifiers default out, the opcode defaults in, and the call a
 ### SELFDESTRUCT
 
 - The frames spec makes SELFDESTRUCT **revert inside a frame transaction**. Old-style transactions are unchanged. The reason given is replay attacks in frames. [1:27]
-- Jochem: making an opcode revert has never been done and is "very destructive". He would sooner deactivate it for all transactions. Maria: the decision felt rushed. [1:30, 1:37]
+- Jochem Brouwer: making an opcode revert has never been done and is "very destructive". He would sooner deactivate it for all transactions. Maria Silva: the decision felt rushed. [1:30, 1:37]
 - The chair wanted this pulled into its own EIP so app developers see it. No support. It stays inside EIP-8141.
 - EIP-4758 stays "proposed" as a fallback until everyone agrees the frames behaviour is safe.
 
@@ -118,6 +119,8 @@ A worry raised: the 40-byte hash may break tools. Matt's answer: only wallets us
 - **Spec freeze:** aimed for the next ACDE, moved to Tuesday Dec 29. "This cannot be guaranteed." [1:37]
 - **Mainnet:** no date or month set on this call.
 - **Justin Drake** opened with a warning: the cryptanalysis is moving daily, and it may make sense to put the consensus layer ahead of the execution layer. He hoped for more clarity by the end of the week. Asked if Hegotá might ship without frames, he said swapping the order is "one possible outcome". Potuz disagreed: the two are separate work, and the consensus fork needs Hegotá's key registration first. No decision. [0:04–0:09]
+- **In the call chat, at the same time:** Vitalik gave "the hierarchy of attackability": "bn128 > bls12_381 > secp256k1 > r1", and "CL ASAP is the main conclusion". Parithosh summed it up: "New info is that CL > EL & BLS > k1 in terms of criticality of fixing." CPerezz said BN254 "sits at 69 bits atm with the autoresearch done"; lightclient replied he had heard that research "wasn't actually correct". These are chat lines. No method or paper was linked except [a post by Antonio Sanso](https://x.com/asanso/status/2133564920021020885), which I have not read.
+- **Ideas floated in chat, none decided:** turn slashing off now, move Glamsterdam earlier, ship key registration with Glamsterdam or in a stripped-down Hegotá. Several people objected to reopening Glamsterdam.
 
 ## The checklist from before the call
 
@@ -127,7 +130,7 @@ A worry raised: the 40-byte hash may break tools. Matt's answer: only wallets us
 4. **Date:** none.
 5. **Do dropped EIPs carry over?** Not answered. A decline now means: only revived for a strong reason.
 6. **Keyed nonces and recent roots:** declined, no promise.
-7. **Forkcast stage changes:** not updated as of Dec 17, 17:00 UTC.
+7. **Forkcast's decision list:** matches the tables above, except that it lists 19 declined EIPs in the batch, not 20.
 
 ## Next
 
@@ -135,6 +138,5 @@ A worry raised: the 40-byte hash may break tools. Matt's answer: only wallets us
 |---|---|
 | Dec 18 | PQ-CL #11. Also takes the attester slashing limit (EIP-8560), which got no agreement on this call. |
 | Dec 21 | hegota-devnet-1 |
-| Dec 21–22 | Decision on the extra verifiers and the Keccak-f opcode |
 | Dec 22 | ACDC #194 |
-| Dec 29 | Next ACDE. Spec freeze aimed. RLP or SSZ. |
+| Dec 29 | Next ACDE. Spec freeze aimed. RLP or SSZ. Final round on the extra verifiers and EIP-8563. |

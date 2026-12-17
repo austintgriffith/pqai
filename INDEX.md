@@ -15,10 +15,10 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | Topic | Now | Source | Detail |
 |---|---|---|---|
 | Glamsterdam | Mainnet Jan 26, 2027, confirmed Dec 17. No PQ content. | ACDE #251 | `docs/forks.md` |
-| Hegotá | PQ only. Execution scope mostly settled Dec 17. Spec freeze aimed for Dec 29. No mainnet date. Justin Drake warned the consensus layer may have to go first. | ACDE #251 | `docs/hegota-scope.md` |
+| Hegotá | PQ only. Execution scope mostly settled Dec 17. Spec freeze aimed for Dec 29. No mainnet date. Justin Drake warned the consensus layer may have to go first; Vitalik in the call chat: BN254 is most attackable, then BLS12-381, then secp256k1, "CL ASAP". | ACDE #251 | `docs/hegota-scope.md` |
 | Hegotá: in | Frames EIP-8141 with leanSPHINCS, EIP-7851 retire the old key, EIP-8151 ecRecover, EIP-8483 validator key registration, EIP-8163, EIP-8365, EIP-8015. All scheduled. | ACDE #251, ACDC #193 | `docs/hegota-scope.md` |
 | Hegotá: out | 20 EIPs declined Dec 17, including keyed nonces, recent roots, transaction assertions, SETCODEFROM. Also EIP-8148, RESERVOIR, CALLSTATUS. Earlier: FOCIL, EIP-8334, 8383, 8411. | ACDE #251, ACDC #193 | `docs/hegota-scope.md` |
-| Hegotá: open | A second signature scheme (SLH-DSA, ML-DSA, P-384/521): default out, decided next week. Circle asked for ML-DSA-65. A Keccak-f[1600] opcode: default in. SELFDESTRUCT reverts inside frame transactions; contested. | ACDE #251 | `docs/hegota-scope.md` |
+| Hegotá: open | A second signature scheme (SLH-DSA, ML-DSA, P-384/521): default out, final round Dec 29. Circle asked for ML-DSA-65. A Keccak-f[1600] opcode (EIP-8563): default in. SELFDESTRUCT reverts inside frame transactions; contested. | ACDE #251 | `docs/hegota-scope.md` |
 | Default account | A simple account for all users, with ERC-1271. Signing hash 40 bytes and it becomes the transaction ID users see. RLP or SSZ decided Dec 29. | ACDE #251 (interop log) | `docs/hegota-scope.md` |
 | `ecRecover` change | EIP-8151 gas lowered Dec 15: 3,000 warm, 5,900 cold. Relayed `permit` reverts for a migrated payer on devnet-0; ERC-1271 paths work. Fixes for the relayed case are drafts. | EIPs #12854, magicians 30787 | `docs/ecrecover-impact.md` |
 | Killing the old key | EIP-7851 SETSELFDELEGATE, scheduled Dec 17. EIP-8298 SETCODEFROM declined. | ACDE #251 | `docs/tech.md` |
@@ -28,7 +28,7 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | Security level | Vitalik proposes 160 bits for all of Ethereum, over time (Dec 14). leanSPHINCS and leanXMSS first, leanVM next (192-bit field). ACDT #106 had picked 144. ACDT #107 (Dec 14): called "the new standard", "tentative soft consensus", no objection, no formal decision. | magicians 30775, ACDT #107 | `docs/tech.md` |
 | leanXMSS | 2,264-byte signatures and 40-byte keys at 160-bit (EIP-8483, Dec 17). Without aggregation, 4K–16K attesters. | EIP-8483, ACDC #193 | `docs/tech.md` |
 | Accounts today | Two no-fork options: a leanSPHINCS smart account, or the Bunker Mode Account. Neither audited. | public repos | `docs/implementations.md` |
-| Threat | AI labs say models found weaknesses; no method public. EF says treat BN254 as insecure; no break shown. Tornado Cash holds about $399M (Dec 10). | Drake, EF | `docs/threat.md` |
+| Threat | Order of attackability stated on Dec 17 (Vitalik, ACDE #251 chat): BN254, BLS12-381, secp256k1. No method public. AI labs say models found weaknesses. EF says treat BN254 as insecure; no break shown. Tornado Cash holds about $399M (Dec 10). | Drake, EF | `docs/threat.md` |
 | Wallets | No leanSPHINCS seed-phrase standard, no wallet RPC, no hardware vendor shipping it. MetaMask promises a roadmap "over the coming months" (Dec 11) and asked for a keystore in EIP-8141 (Dec 15). Ansgar asks wallets to wait for the wallet standard; a canonical PQ account is being built. Safe's backend rejects signatures over 5,000 bytes. | ERC-8499, SLIP-0027, Safe issue | `docs/wallets.md` |
 | Sign-in (SIWE) | Offline address recovery is wrong after migration: the old key still signs. Apps must check on chain. A wallet that answers ERC-1271 only with `HASCLAIM` cannot sign in; nothing specifies the fix. SIWE library update proposed for end of January. | Jalil Wahdat Dec 17, EIP-8141 | `docs/sign-in.md` |
 | Custody | Nobody has announced PQ signing on Ethereum. MPC can't easily do hash-based signatures. Circle plans to freeze unmigrated USDC accounts at its switch and says it needs a NIST scheme; on Dec 17 Circle asked core devs for ML-DSA-65; built-in ML-DSA is default out, decided next week. | company posts | `docs/custody.md` |
@@ -43,9 +43,8 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | Dec 18 | PQ-CL #11, 14:00 UTC. Takes the attester slashing limit (EIP-8560). |
 | Dec 21 | hegota-devnet-1, with the 160-bit sets. |
 | Dec 21 | ACDT #108, 14:00 UTC. |
-| Dec 21–22 | Decision on extra signature verifiers and the Keccak-f opcode. |
 | Dec 22 | ACDC #194, 14:00 UTC. A Tuesday; moved from Dec 24. A public Q&A on pq-orbit or pq-gasper was asked for here. |
-| Dec 29 | Next ACDE (a Tuesday; moved from Dec 31). Spec freeze aimed. RLP or SSZ. |
+| Dec 29 | Next ACDE (a Tuesday; moved from Dec 31). Spec freeze aimed. RLP or SSZ. Final round on extra signature verifiers and EIP-8563. |
 | Jan 26, 2027 | Glamsterdam mainnet |
 
 ## Where things live
@@ -100,4 +99,4 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 
 ## Not done
 
-- Forkcast posted ACDE #251 on Dec 17; its files are synced next to my own transcript (`sources/calls/acde/2026-12-17_251/`). Still to do: check names, EIP numbers and decisions in `docs/hegota-scope.md` and `docs/calls.md` against it.
+- Read [Antonio Sanso's post](https://x.com/asanso/status/2133564920021020885) that Vitalik linked in the ACDE #251 chat, when Austin shares an X tab. It may back the "BLS before secp256k1" order. Then update `docs/threat.md` and `docs/bn254.md`, which are still dated Dec 10.

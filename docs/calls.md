@@ -1,6 +1,6 @@
 # The core dev calls
 
-*As of 2026-12-17. Covers Nov 16 – Dec 17, 2026. Older calls are stale. ACDE #251 (Dec 17) is from my own transcript of the recording; Forkcast has not published it yet.*
+*As of 2026-12-17. Covers Nov 16 – Dec 17, 2026. Older calls are stale. ACDE #251 (Dec 17) was written from my own transcript of the recording and then checked against Forkcast's.*
 
 Ethereum decides things on public calls. Every call gets an official transcript, chat log and AI-written summary within hours. This doc is the last month of those calls, boiled down to what matters for PQAI.
 
@@ -44,7 +44,7 @@ Breakouts work things out. ACDE and ACDC make it official.
 **Open:**
 
 - **Hegotá date.** March, April, or May–June. No agreement. (ACDT #106)
-- **A second signature scheme in Hegotá.** SLH-DSA, ML-DSA, P-384/521 verifiers and a Keccak-f[1600] opcode. Decision in the week of Dec 21. (ACDE #251)
+- **A second signature scheme in Hegotá.** SLH-DSA, ML-DSA, P-384/521 verifiers and a Keccak-f[1600] opcode. Final round Dec 29. (ACDE #251)
 - **SELFDESTRUCT inside frame transactions.** The spec makes it revert; some want another look. (ACDE #251)
 - **Order of the forks.** Justin Drake: the consensus layer may have to come first. (ACDE #251)
 - **How validators go post-quantum:** pq-gasper or pq-orbit (was "FastPath"). The Izar headliner is decided in January. (ACDC #193)
@@ -87,15 +87,16 @@ Source: [Forkcast](https://forkcast.org/artifacts/acdc/2026-12-10_193/tldr.json)
 
 ### Dec 17 — ACDE #251: the Hegotá execution scope
 
-*From my own machine transcript of the [recording](https://youtube.com/watch?v=5zvvIdZe5fw) (`sources/calls/acde/2026-12-17_251/`). No speaker labels. Check against Forkcast when it publishes. Full detail: [Hegotá scope](hegota-scope.md).*
+*From my own machine transcript of the [recording](https://youtube.com/watch?v=5zvvIdZe5fw) (`sources/calls/acde/2026-12-17_251/`), checked against Forkcast's transcript, chat and decision list. Full detail: [Hegotá scope](hegota-scope.md).*
 
 - **Glamsterdam mainnet Jan 26** confirmed.
 - **Justin Drake:** the cryptanalysis changes "on a day by day basis". Seven cryptanalysts work on it; some results "beat the public state of the art". Ethereum may need to "prioritize the CL over the EL". More clarity hoped for by the end of the week. Potuz: the two forks are separate work. No decision.
+- **Call chat:** Vitalik: "the hierarchy of attackability is: bn128 > bls12_381 > secp256k1 > r1" and "CL ASAP is the main conclusion". Parithosh: "New info is that CL > EL & BLS > k1 in terms of criticality of fixing." Chat lines, with no method shown.
 - **Scheduled:** EIP-7851 (from declined), EIP-8151, EIP-8163. EIP-8141 and EIP-8483 stay.
 - **Declined:** 20 EIPs in one batch, plus RESERVOIR, CALLSTATUS and EIP-8148 (expected back in Izar).
-- **Left as proposed:** SLH-DSA, ML-DSA and P-384/521 verifiers (default out), a Keccak-f[1600] opcode (default in, needs an EIP), EIP-4758 and EIP-8116.
+- **Left as proposed:** SLH-DSA, ML-DSA and P-384/521 verifiers (default out), a Keccak-f[1600] opcode (EIP-8563, default in), EIP-4758 and EIP-8116.
 - **Circle** asked for ML-DSA-65 and said HSMs take three to five years to support leanSPHINCS. **Vitalik** argued against any built-in second scheme: aggregation (EIP-8288) is months away and covers every scheme.
-- **SELFDESTRUCT reverts inside frame transactions.** It is part of EIP-8141. Jochem and Maria objected to how fast that was decided.
+- **SELFDESTRUCT reverts inside frame transactions.** It is part of EIP-8141. Jochem Brouwer and Maria Silva objected to how fast that was decided.
 - **Interop log (lightclient):** the default account is a simple account for everyone and supports ERC-1271. Signature bytes to cost 48 or 50 gas, about 300K gas per PQ send. The signing hash is 40 bytes and becomes the ID users see. RLP or SSZ is decided at the next ACDE.
 - **hegota-devnet-1** on Dec 21 with the 160-bit sets.
 - **Attester slashing limit (EIP-8560):** no agreement. Some want slashing off altogether. Goes to PQ-CL #11.
