@@ -4,8 +4,8 @@
 
 ## Undecided in the protocol
 
-1. **Is EIP-7851 ratified?** FOCIL formally left Hegotá at ACDC #193 (Dec 10). EIP-7851 did not come up there. Watch ACDE #251, Dec 17.
-2. **Final Hegotá scope.** Due Dec 17 at ACDE #251.
+1. **Is EIP-7851 ratified?** FOCIL formally left Hegotá at ACDC #193 (Dec 10). EIP-7851 did not come up there. **Answered Dec 17:** ACDE #251 scheduled it ([scope](hegota-scope.md)).
+2. **Final Hegotá scope.** Mostly settled at ACDE #251 (Dec 17). Still open: a second signature scheme, a Keccak-f[1600] opcode, SELFDESTRUCT in frames, RLP or SSZ. I have only my own transcript; check Forkcast's record.
 3. **Which consensus path.** pq-orbit (no aggregation, Q1), pq-gasper (leanVM, H1), or decoupled consensus (H2). And which fork it rides in.
 4. **Is pq-orbit's security cut acceptable?** 60–80% of today's economic security until stake consolidates (60–90% in the post's own table). The post's own finality numbers don't agree with each other (8.8M ETH in the text, ~4M in the table).
 5. **How old accounts lose their ECDSA key.** SETSELFDELEGATE is the candidate. EIP-8151 (ecRecover) is contested and may fall out.

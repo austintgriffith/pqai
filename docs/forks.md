@@ -1,6 +1,6 @@
 # The forks
 
-*As of 2026-12-10. Hegotá's final scope is due Dec 17 (ACDE #251). Everything after Hegotá is a rough estimate.*
+*As of 2026-12-17. Hegotá's execution scope was mostly settled on Dec 17 (ACDE #251, see [scope](hegota-scope.md)). Everything after Hegotá is a rough estimate.*
 
 Main source: [pq.ethereum.org/plan](https://pq.ethereum.org/plan/) (updated Dec 10), which follows strawmap.org (Nov 27 revision) and the EF's PQAI #2 post (Dec 8).
 
@@ -9,7 +9,7 @@ Main source: [pq.ethereum.org/plan](https://pq.ethereum.org/plan/) (updated Dec 
 | Fork | When | PQ content | Status |
 |---|---|---|---|
 | **Glamsterdam** | Jan 26, 2027 (kept at ACDC #193, Dec 10) | None | On Sepolia since Oct 6. Hoodi on Dec 15. |
-| **Hegotá** | Q1 2027 (EF's preference) | PQ accounts via Frames + leanSPHINCS. Validators pre-register PQ keys. | Scope being cut down. Final scope Dec 17. |
+| **Hegotá** | Q1 2027 (EF's preference) | PQ accounts via Frames + leanSPHINCS. Validators pre-register PQ keys. | Execution scope mostly settled Dec 17 ([scope](hegota-scope.md)). Spec freeze aimed for Dec 29. |
 | **I\*** (consensus half named **Izar**, Dec 10) | H1 2027 (target) | Validators sign with leanXMSS. PQ blobs. Signature aggregation. | Design open |
 | **J\*** | No date | ECDSA retired. Hash-based L1. | Far out |
 | K\* and later | No date | Blob transaction removal, maybe more | Uncertain |
@@ -56,7 +56,7 @@ Status letters below are from [Forkcast](https://forkcast.org/pqai/) (Dec 10): S
 
 **Consensus side of Hegotá** (ACDT #106): key pre-registration (8483), no new 0x00 withdrawal credentials, and removing eth1 data (8015). Small on purpose.
 
-**Devnets:** hegota-devnet-0 (first joint devnet). Target was Dec 11; it launched Dec 14 with 100% participation, running frame transactions and frame fuzzers (ACDT #107). It runs the old 144-bit signature sets. hegota-devnet-1 is aimed at Friday Dec 18 with the 160-bit sets; Barnabas hopes it is the mainnet spec. A devnet-2 is expected for final gas values. Daisugi (PQ user transactions with aggregation): shutting it down was suggested at ACDT #105; the EF site still listed it as live on Dec 10. bogota-devnet-3 was skipped.
+**Devnets:** hegota-devnet-0 (first joint devnet). Target was Dec 11; it launched Dec 14 with 100% participation, running frame transactions and frame fuzzers (ACDT #107). It runs the old 144-bit signature sets. hegota-devnet-1 is set for Dec 21 with the 160-bit sets (ACDE #251; it was aimed at Dec 18); Barnabas hopes it is the mainnet spec. A devnet-2 is expected for final gas values. Daisugi (PQ user transactions with aggregation): shutting it down was suggested at ACDT #105; the EF site still listed it as live on Dec 10. bogota-devnet-3 was skipped.
 
 **Timing:** EF favors Q1 2027 mainnet. Ethlabs says March/April at the latest. At ACDT #106 the range debated was end of Q1 to May or June, with no agreement.
 

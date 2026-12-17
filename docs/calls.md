@@ -1,6 +1,6 @@
 # The core dev calls
 
-*As of 2026-12-17. Covers Nov 16 – Dec 16, 2026. Older calls are stale. ACDE #251 (Dec 17) is not published yet.*
+*As of 2026-12-17. Covers Nov 16 – Dec 17, 2026. Older calls are stale. ACDE #251 (Dec 17) is from my own transcript of the recording; Forkcast has not published it yet.*
 
 Ethereum decides things on public calls. Every call gets an official transcript, chat log and AI-written summary within hours. This doc is the last month of those calls, boiled down to what matters for PQAI.
 
@@ -28,6 +28,7 @@ Breakouts work things out. ACDE and ACDC make it official.
 - Frames (EIP-8141) is the vehicle for PQ accounts. A built-in PQ transaction type had "absolutely zero support". (ACDE #249)
 - **FOCIL (EIP-7805) is out of Hegotá.** Its champions withdrew it and six of six execution clients agreed (ACDE #250). Declined at ACDC #193. So were EIP-8334, 8383 and 8411.
 - **Hegotá consensus side:** EIP-8483 key registration, EIP-8365 no new `0x00` validators, EIP-8015. All scheduled. (ACDC #193)
+- **Hegotá execution side:** EIP-8141, 7851, 8151 and 8163 scheduled. 20 EIPs declined, SETCODEFROM (EIP-8298) among them. (ACDE #251, see [scope](hegota-scope.md))
 
 **Agreed in a breakout or testing call, not ratified:**
 
@@ -37,14 +38,15 @@ Breakouts work things out. ACDE and ACDC make it official.
 - Validators that don't register are **exited at the PQ fork**, with a 16,384-epoch (about 73 days) withdrawal delay. In the spec; "we can discuss this more later". (PQ-CL #2)
 - leanXMSS is a **single-layer** tree with a 2^32 lifetime. Two-layer dropped. (PQ-CL #7)
 - Post-quantum proofs won't travel over gossipsub. New protocols on top of Waggle; the proof one is called WOOF. (P2P #12)
-- **SETSELFDELEGATE (EIP-7851) instead of SETCODEFROM (EIP-8298)** as the "candidate path" for retiring an account's old key. No veto at PQ-EL #1. Needs its September decline reversed.
+- **SETSELFDELEGATE (EIP-7851) instead of SETCODEFROM (EIP-8298)** as the "candidate path" for retiring an account's old key. No veto at PQ-EL #1. Made official at ACDE #251.
 - **Hegotá is PQ-only.** Execution for hegota-devnet-0: 8141, 8151, and 7851 (ACDT #106 said 8298; PQ-EL #1 swapped it a day later). Consensus: 8483, 8365, 8015.
 
 **Open:**
 
 - **Hegotá date.** March, April, or May–June. No agreement. (ACDT #106)
-- **Final Hegotá scope.** ACDE #251, Dec 17.
-- **Whether EIP-8151 ships.** It may lock funds in old contracts.
+- **A second signature scheme in Hegotá.** SLH-DSA, ML-DSA, P-384/521 verifiers and a Keccak-f[1600] opcode. Decision in the week of Dec 21. (ACDE #251)
+- **SELFDESTRUCT inside frame transactions.** The spec makes it revert; some want another look. (ACDE #251)
+- **Order of the forks.** Justin Drake: the consensus layer may have to come first. (ACDE #251)
 - **How validators go post-quantum:** pq-gasper or pq-orbit (was "FastPath"). The Izar headliner is decided in January. (ACDC #193)
 - **Who can register a PQ validator key.** Only 0x02 validators, or everyone.
 
@@ -82,6 +84,22 @@ Source: [Forkcast](https://forkcast.org/artifacts/acdc/2026-12-10_193/tldr.json)
 **Not on this call:** EIP-7851 (SETSELFDELEGATE). It is not in the transcript or chat. That is an execution-layer item; watch ACDE #251 on Dec 17.
 
 ## Call by call, newest first
+
+### Dec 17 — ACDE #251: the Hegotá execution scope
+
+*From my own machine transcript of the [recording](https://youtube.com/watch?v=5zvvIdZe5fw) (`sources/calls/acde/2026-12-17_251/`). No speaker labels. Check against Forkcast when it publishes. Full detail: [Hegotá scope](hegota-scope.md).*
+
+- **Glamsterdam mainnet Jan 26** confirmed.
+- **Justin Drake:** the cryptanalysis changes "on a day by day basis". Seven cryptanalysts work on it; some results "beat the public state of the art". Ethereum may need to "prioritize the CL over the EL". More clarity hoped for by the end of the week. Potuz: the two forks are separate work. No decision.
+- **Scheduled:** EIP-7851 (from declined), EIP-8151, EIP-8163. EIP-8141 and EIP-8483 stay.
+- **Declined:** 20 EIPs in one batch, plus RESERVOIR, CALLSTATUS and EIP-8148 (expected back in Izar).
+- **Left as proposed:** SLH-DSA, ML-DSA and P-384/521 verifiers (default out), a Keccak-f[1600] opcode (default in, needs an EIP), EIP-4758 and EIP-8116.
+- **Circle** asked for ML-DSA-65 and said HSMs take three to five years to support leanSPHINCS. **Vitalik** argued against any built-in second scheme: aggregation (EIP-8288) is months away and covers every scheme.
+- **SELFDESTRUCT reverts inside frame transactions.** It is part of EIP-8141. Jochem and Maria objected to how fast that was decided.
+- **Interop log (lightclient):** the default account is a simple account for everyone and supports ERC-1271. Signature bytes to cost 48 or 50 gas, about 300K gas per PQ send. The signing hash is 40 bytes and becomes the ID users see. RLP or SSZ is decided at the next ACDE.
+- **hegota-devnet-1** on Dec 21 with the 160-bit sets.
+- **Attester slashing limit (EIP-8560):** no agreement. Some want slashing off altogether. Goes to PQ-CL #11.
+- **Next ACDE** is Tuesday Dec 29. Spec freeze is the aim.
 
 ### Dec 16 — P2P #13
 
@@ -261,7 +279,8 @@ Not PQ, but it sets the Hegotá clock.
 | Dec 14 | ACDT #107 ([pm #2342](https://github.com/ethereum/pm/issues/2342)) | Done. See above. |
 | Dec 15 | PQAI Community Call: App and Wallet Impact | 14:00 UTC. Done; see above. Posted Dec 10 ([pm #2343](https://github.com/ethereum/pm/issues/2343)). More calls in the series are planned. Overview of the migration EIPs, EIP-8151 breaking changes, frames' ecosystem impact, Q&A. No PQ-EL #2 agenda is posted as of Dec 10. Glamsterdam on Hoodi the same day. |
 | Dec 15 | PQ-EL #2 | Set at PQ-EL #1 for this Tuesday. No agenda posted as of Dec 10. |
-| Dec 17 | ACDE #251 | **Final Hegotá scope.** Held; record not on Forkcast yet as of Dec 17 16:30 UTC. |
+| Dec 21 | hegota-devnet-1 | 160-bit sets |
+| Dec 29 | Next ACDE | Spec freeze aimed. RLP or SSZ. |
 | Dec 18 | PQ-CL #11 ([pm #2351](https://github.com/ethereum/pm/issues/2351)) | |
 | Dec 21 | ACDT #108 ([pm #2348](https://github.com/ethereum/pm/issues/2348)) | |
 | Dec 22 | ACDC #194 ([pm #2346](https://github.com/ethereum/pm/issues/2346)) | Slashing cap. The Izar headliner is not expected here; that is January. |

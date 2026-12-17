@@ -13,13 +13,14 @@ Newest first. Add a line whenever something changes.
 | ~Dec 19, 2026 | Core devs pick the fork path for PQ accounts (Q1, Q2 or Q3) |
 | Dec 21, 2026 | ACDT #108 ([pm #2348](https://github.com/ethereum/pm/issues/2348)) |
 | Dec 18, 2026 | PQ-CL #11 ([pm #2351](https://github.com/ethereum/pm/issues/2351)) |
-| Dec 18, 2026 | hegota-devnet-1 aimed for this day, with the 160-bit signature sets (ACDT #107) |
+| Dec 29, 2026 | Next ACDE, moved from Dec 31. Hegotá spec freeze aimed (ACDE #251) |
+| Dec 21, 2026 | hegota-devnet-1, with the 160-bit signature sets (ACDE #251; was Dec 18) |
 
 ## December 2026
 
 | Date | What |
 |---|---|
-| Dec 17 | ACDE #251 held. Its record is not on Forkcast yet, so the Hegotá scope here is still the Dec 14 picture. |
+| Dec 17 | **ACDE #251 sets the Hegotá execution scope.** Scheduled: EIP-7851 (reversed from declined), EIP-8151, EIP-8163. Declined: 20 EIPs, plus EIP-8148, RESERVOIR, CALLSTATUS. Open until next week: SLH-DSA / ML-DSA / P-384 verifiers and a Keccak-f[1600] opcode. Circle asks for ML-DSA-65. Justin Drake says the consensus layer may have to go first. devnet-1 moves to Dec 21. Spec freeze aimed for Dec 29. From my own transcript of the [recording](https://youtube.com/watch?v=5zvvIdZe5fw); Forkcast's record is not out. See [scope](hegota-scope.md). |
 | Dec 17 | leanSPHINCS repo replaces its Solidity verifier with Geas assembly: about 80,900 gas to run, 469,912-gas data floor ([lean-sphincs #120](https://github.com/ethereum/lean-sphincs)). New EIP drafts opened: SLH-DSA verifiers for proof frames ([EIPs #12945](https://github.com/ethereum/EIPs/pull/12945), Dec 16) and P-384/P-521 verifiers ([#12955](https://github.com/ethereum/EIPs/pull/12955)). Proposed, not merged. |
 | Dec 15 | **EIP-8151 gas lowered** ([EIPs #12854](https://github.com/ethereum/EIPs/pull/12854) merged): 3,000 warm, 5,900 cold. A relayer's test on hegota-devnet-0 shows relayed `permit` reverting for a migrated payer. See [what the change breaks](ecrecover-impact.md). |
 | Dec 15 | **First PQAI community call**, about 300 people, no decisions. Toni presents the Hegotá execution scope as EIP-8141, 7851, 8151. Ansgar: the L1 will not accelerate ML-DSA, and wallets should wait for the wallet standard before shipping. See [calls](calls.md). |

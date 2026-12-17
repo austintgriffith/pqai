@@ -1,148 +1,140 @@
-# Hegotá final scope: what gets decided on Dec 17
+# Hegotá scope after ACDE #251
 
-*Written 2026-12-10. **ACDE #251 has not happened yet.** It is on Thursday Dec 17, 14:00 UTC ([agenda](https://github.com/ethereum/pm/issues/2336), [stream](https://youtube.com/watch?v=5zvvIdZe5fw)). This page is the state going in. I will rewrite it from the transcript after the call.*
+*As of 2026-12-17. ACDE #251 met on Dec 17 and settled most of the execution scope ([agenda](https://github.com/ethereum/pm/issues/2336), [recording](https://youtube.com/watch?v=5zvvIdZe5fw)).*
 
-*Sources: all 29 stored calls (`sources/calls/`, synced Dec 10, nothing newer exists), [Forkcast's EIP data](https://forkcast.org/api/eips.json), the [hegota-devnet-0 spec](https://notes.ethereum.org/@ethpandaops/hegota-devnet-0), and the EIPs repo.*
+*Source note: Forkcast had not published the call when this was written. Everything here is from my own machine transcript of the recording (`sources/calls/acde/2026-12-17_251/`). It has no speaker labels and mishears some words. Names are given only where the chair called on the person. Times in brackets point into the recording. Check against Forkcast's record once it is out.*
 
 ## Short version
 
-- The consensus side is settled (ACDC #193, Dec 10). The execution side is not.
-- ACDE #250 set the rule: on Dec 17 every EIP still "considered" is looked at one by one, and **the default is to drop it**.
-- Going in: 4 EIPs scheduled, 19 considered, 3 proposed, 1 that must be un-declined (EIP-7851).
-- The real fights are EIP-8151 (`ecRecover`) and timing.
+- **In:** frames (EIP-8141), key registration (EIP-8483), retire-the-old-key (EIP-7851), the `ecRecover` change (EIP-8151), and a reserved opcode (EIP-8163).
+- **Out:** 20 EIPs declined in one batch, plus RESERVOIR, CALLSTATUS and EIP-8148.
+- **Left for next week:** whether to add any signature scheme next to leanSPHINCS, a Keccak-f[1600] opcode, and SELFDESTRUCT.
+- **Spec freeze** is the aim for the next ACDE, Tuesday Dec 29. No mainnet date was set.
 
-## How a decision gets made
+## Scheduled
 
-| Term on calls | Forkcast word | Meaning |
+| EIP | What | Decision on Dec 17 |
 |---|---|---|
-| PFI | Proposed | Someone asked |
-| CFI | Considered | Clients will look at it |
-| SFI | Scheduled | In the fork unless something breaks |
-| DFI | Declined | Out of this fork |
+| 8141 | Frame transactions, leanSPHINCS in PROOF frames | Stays scheduled. Headliner. |
+| 8483 | Register a PQ validator key | Stays scheduled |
+| 7851 | SETSELFDELEGATE, retire the old key | **Moved from declined straight to scheduled.** The champion of the rival EIP-8298 supported it. [0:37] |
+| 8151 | `ecRecover` stops working for migrated accounts | **Scheduled**, no objection. The chair: start here if you want to know how the fork affects your app. [0:38] |
+| 8163 | Reserve the EXTENSION opcode | Scheduled. Informational; nothing to implement. [0:39] |
 
-- ACDC #193 agreed that ACDE and ACDC "may each take cross-layer decisions". So Dec 17 can settle both layers.
-- Ben Edgington (ACDC #193): "I don't think we resurrect things from DFI." EIP-7851 needs exactly that.
-- The official list, meta-EIP [8081](https://eips.ethereum.org/EIPS/eip-8081), is out of date. It still shows FOCIL scheduled. Use Forkcast.
+The consensus side was settled at ACDC #193: EIP-8365 and EIP-8015 are scheduled too.
 
-## Settled: consensus side (ACDC #193)
+## Declined
 
-| EIP | What | Status |
+All in one batch at the end of the call [1:21–1:41].
+
+| EIP | What |
+|---|---|
+| 8250 | Keyed nonces |
+| 8272 | Recent roots |
+| 7906 | Transaction assertions |
+| 8298 | SETCODEFROM |
+| 8360 | TCREATE |
+| 3298 | Remove storage-clear refund |
+| 5920 | PAY opcode |
+| 7668 | Remove bloom filters |
+| 7709 | BLOCKHASH from storage |
+| 7979 | Call and return opcodes |
+| 8077 | Announce transactions with nonce |
+| 8131 | Transaction content floor |
+| 8253 | Bump nonce of zero-nonce accounts |
+| 8279 | Block access list byte floor |
+| 1930 | Gas-guaranteed call variants |
+| 7907 | Meter contract code size |
+| 8173 | EVM control flow |
+| 8368 | Recalibration (title unclear in the audio) |
+| 8372 | Normalized state gas limit |
+| 8555 | State gas refill on SELFDESTRUCT |
+
+Also declined:
+
+- **EIP-8455 RESERVOIR and EIP-8456 CALLSTATUS.** To be looked at again for Izar. [1:19]
+- **EIP-8148 custom sweep threshold.** Expected back in Izar, maybe in a cut-down form: set the threshold when registering PQ material or creating a validator. [0:18–0:21]
+
+Keyed nonces and recent roots got no promise for later. The chair said many of these EIPs will "most likely" come in the fork after, through a separate scoping process.
+
+## Left open
+
+Marked "proposed", with the default stated for each.
+
+| Item | Default | What is open |
 |---|---|---|
-| 8483 | Register a PQ validator key | Scheduled, straight from proposed |
-| 8365 | No new `0x00` validators; such deposits are burned | Scheduled |
-| 8015 | Remove old deposit fields | Scheduled |
-| 8148 | Custom sweep threshold | Parked as considered. Greg K: "99.9%" not in Hegotá. Waits on what happens to `0x01` validators. |
-| 7805, 8334, 8383, 8411 | FOCIL and three others | Declined |
-| 8433 | Exit remaining `0x00` validators | Not taken further at ACDC #193. Its text targets Izar. |
+| SLH-DSA verifier ([EIPs #12945](https://github.com/ethereum/EIPs/pull/12945)) | Out | Decide early next week |
+| ML-DSA verifier | Out | Decide early next week |
+| P-384 / P-521 verifier ([EIPs #12955](https://github.com/ethereum/EIPs/pull/12955)) | Out | Decide early next week |
+| Keccak-f[1600] opcode | In | Needs an EIP. Not in devnet-1. |
+| 4758 Deactivate SELFDESTRUCT | Out | Kept as a fallback, see below |
+| 8116 Replace cumulative receipt fields | Out | Frames may need a receipt change anyway |
 
-Still loose on this side: whether to block new `0x01` deposits, a credential-change contract, and the consolidation speed-up. All were sent to ACDC #193. None appears in that call's recorded decisions.
+### Other signature schemes
 
-## To decide: execution side
+The question: should the protocol check any scheme other than leanSPHINCS natively, so it is cheaper? Any scheme already works as a contract verifier. This is only about gas. [0:40–1:18]
 
-**The core set.** This is what hegota-devnet-0 runs.
+- **Matt (lightclient), for:** wants at least one NIST scheme for institutional users.
+- **Circle (Mira), for:** needs ML-DSA-65 for regulatory reasons. HSMs take "three to five years" to support a new scheme, so only SLH-DSA or ML-DSA are realistic for them soon. If nothing is built in, they want at least an audited SLH-DSA contract. [0:49, 1:01]
+- **Vitalik, against:** a built-in verifier stays forever, and the benefit is short. Aggregation (EIP-8288) is "months" away and supports every scheme with no signature bytes on chain. Users would migrate twice. He prefers a Keccak-f[1600] opcode, which makes any Keccak-based scheme cheap in the EVM. [0:46, 0:58]
+- **Nico, against:** an SLH-DSA contract verifier is about 300K gas. That is two to three times a leanSPHINCS send. HSM owners can pay that. HSMs will not support leanSPHINCS, but hardware wallets should. [1:05–1:09]
+- **Antonio, against lattice for now:** wait until the cryptanalysis settles. [1:10]
+- **The chair:** Ethereum still recommends caution on ML-DSA. The question is only whether to help users who already chose it. [1:11]
 
-| EIP | What | Status going in | What has to happen |
-|---|---|---|---|
-| 8141 | Frame transactions, leanSPHINCS in PROOF frames | Scheduled, headliner | Stays. Sub-decisions below. |
-| 7851 | SETSELFDELEGATE, retire the old key | **Declined** (ACDE #245, Sept 10) | Reverse the decline and schedule it. Picked at PQ-EL #1 with no veto. |
-| 8151 | `ecRecover` stops working for migrated accounts | Considered | **Contested.** On the devnet "to be tried", which is not a decision for the fork. |
-| 8298 | SETCODEFROM | Considered | Expected to be dropped. It lost to 7851 at PQ-EL #1. |
+Outcome: all three verifiers default out, the opcode defaults in, and the call asked for cost numbers before next week. Anyone who needs one of these was asked to say so now.
 
-**Frame add-ons.** Not needed for PQ. Marc (ACDE #250 chat): they "shouldn't be prioritised over the others being DFI'd, since they are not needed for pq".
+### SELFDESTRUCT
 
-| EIP | What | Going in |
-|---|---|---|
-| 8250 | Keyed nonces | Out of the devnet. An empty `nonce_keys` field is kept in the transaction so it can be added later without a new format. |
-| 8272 | Recent roots | Out of the devnet |
-| 7906 | Transaction assertions | Out of the devnet |
+- The frames spec makes SELFDESTRUCT **revert inside a frame transaction**. Old-style transactions are unchanged. The reason given is replay attacks in frames. [1:27]
+- Jochem: making an opcode revert has never been done and is "very destructive". He would sooner deactivate it for all transactions. Maria: the decision felt rushed. [1:30, 1:37]
+- The chair wanted this pulled into its own EIP so app developers see it. No support. It stays inside EIP-8141.
+- EIP-4758 stays "proposed" as a fallback until everyone agrees the frames behaviour is safe.
 
-Both 8250 and 8272 matter to privacy apps. Dropping them is a cost to that group ([forks](forks.md)).
+## Decisions from the Berlin interop
 
-**Everything else considered.** Default is drop.
+Matt (lightclient) read a decision log from three days of in-person work. Pull requests are still landing. [0:23–0:28]
 
-| EIP | What | Note |
-|---|---|---|
-| 4758 | Deactivate SELFDESTRUCT | Was in earlier devnets, now removed |
-| 8360 | TCREATE | Paired with 4758. Out of devnet-0; clients to look at it for devnet-1 (PQ-EL #1). |
-| 8163 | Reserve EXTENSION opcode | Champion asked to be spared: it is a no-op for clients. Sent to ACDE. |
-| 7709 | BLOCKHASH from storage | Withdrawal requested at ACDT #106 |
-| 8253 | Bump nonce of zero-nonce storage accounts | |
-| 7979 | Call and return opcodes | |
-| 5920 | PAY opcode | |
-| 3298 | Remove storage-clear refund | |
-| 7668 | Remove bloom filters | |
-| 8077 | Announce transactions with nonce | |
-| 8116 | Replace cumulative receipt fields | |
-| 8131 | Unified transaction content floor | |
-| 8279 | Block access list byte floor | |
+| Topic | Decision |
+|---|---|
+| Default account | A real, simple account for all users, not only a migration step. Users can delegate to it to turn off their ECDSA key. |
+| ERC-1271 | The default account will support it |
+| Proof frame | Usable with the default account |
+| Keystore | Used in the public mempool if all teams support it. Whether the default account uses it is open. |
+| Signature bytes | Lower the floor to 48 or 50 gas per byte. A leanSPHINCS send drops from about 450K gas to about 300K. |
+| Base cost | 9,000 gas proposed for a frame transaction. Needs benchmarks. |
+| Signing hash | 40 bytes, to match 160-bit security |
+| Transaction ID | The signing hash becomes the ID users see. The witness can be altered without changing the transaction. |
+| Encoding | devnet-1 uses SHAKE256 with 40-byte output over RLP. RLP or SSZ is decided at the next ACDE. |
 
-**Proposed at ACDE #250, from Glamsterdam feedback:** 1930 (strict-gas calls), 8455 (RESERVOIR), 8456 (CALLSTATUS). Also new on Dec 10: a pull request to propose a state-gas refill on SELFDESTRUCT ([EIPs #12894](https://github.com/ethereum/EIPs/pull/12894)), after a report of about 3,000 short-lived contracts a day self-destructing on mainnet.
+A worry raised: the 40-byte hash may break tools. Matt's answer: only wallets use the signing hash, and the RPC hash stays 32 bytes. Outreach is still needed. [0:29–0:31]
 
-**Open question nobody has answered:** do dropped EIPs start again from zero for the next fork, or carry over? Greg Colvin objected to starting over. Ansgar Dietrichs called auto-carry "a plausible proposal" and took no side (ACDE #250).
+## Devnets
 
-## Sub-decisions inside the core set
-
-| Question | State on Dec 10 | Source |
-|---|---|---|
-| Which leanSPHINCS | Open again. EIP-8141 has the 5,646-byte set (Dec 11). The repo moved to 160-bit, 6,772 bytes on Dec 14. | EIPs #12912, lean-sphincs #90 |
-| Transaction encoding | Switch frames to SSZ with tree hashes? Open. Besu skeptical; Nethermind and ethrex in favour. Was due as an async decision on Dec 9; not decided. | [EIPs #12845](https://github.com/ethereum/EIPs/pull/12845), PQ-EL #1 |
-| `ecRecover` gas | Lower the new cost so contracts that hardcode gas keep working? Draft, undecided. | [EIPs #12854](https://github.com/ethereum/EIPs/pull/12854) |
-| `ecRecover` vouching | A migrated account can approve one old-style signature per transaction. **Merged Dec 9.** | [EIPs #12862](https://github.com/ethereum/EIPs/pull/12862) |
-| DELEGATECALL into SETSELFDELEGATE | A ban was proposed, declined for devnet-0, and the pull request is now closed. "Revisit for devnet-1." | EIPs #12858 |
-| Migration in the default account | Add a set-delegate step to the code every plain account gets. Draft. | EIPs #12853 |
-| Code check in `HASCLAIM` | Draft. | EIPs #12860 |
-| Verify gas cap | Stays 100,000. Raising to 200–300K waits on worst-case mempool tests. | PQ-EL #1 |
-| Opcode number | 7851 uses `0xA7` "provisional". 8298 claims the same one. | devnet spec |
-
-## The EIP-8151 fight
-
-*The numbers behind both sides: [what the `ecRecover` change breaks](ecrecover-impact.md).*
-
-- **Against shipping it now:** it breaks contracts that can't be upgraded. Hardcoded gas on `ecrecover` calls fails. About 1,000 multisigs could lock funds if a signer migrates. Fault proofs can disagree between L1 and L2. "Too last-minute for March" (CPerezz and Maria, ACDE #250). Findings: [pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis).
-- **For:** without it, a migrated account's old key still works everywhere a contract calls `ecrecover`: 359 of 406 permit tokens ([census](https://ethresear.ch/t/in-place-account-migration-leaves-ecdsa-authority-alive-in-tokens-seaport-and-safe-a-behavioral-census/26358)). Nico and Mislav pushed back on dropping it.
-- **Middle paths on the table:** the vouching fix (merged), a lower gas cost (draft), an opt-in variant (raised at ACDE #250).
-- The Dec 15 community call is where apps and wallets get to say what breaks ([agenda](https://github.com/ethereum/pm/issues/2343)). Its outcome feeds Dec 17.
+- **hegota-devnet-1:** Dec 21. 160-bit leanSPHINCS and leanXMSS, so validator keys are regenerated. Small changes to SETSELFDELEGATE and to EIP-8151's gas. [0:23, 0:34]
+- **hegota-devnet-2:** would take any verifier or opcode approved next week.
 
 ## Timing
 
-No agreement. Positions as stated on calls:
+- **Spec freeze:** aimed for the next ACDE, moved to Tuesday Dec 29. "This cannot be guaranteed." [1:37]
+- **Mainnet:** no date or month set on this call.
+- **Justin Drake** opened with a warning: the cryptanalysis is moving daily, and it may make sense to put the consensus layer ahead of the execution layer. He hoped for more clarity by the end of the week. Asked if Hegotá might ship without frames, he said swapping the order is "one possible outcome". Potuz disagreed: the two are separate work, and the consensus fork needs Hegotá's key registration first. No decision. [0:04–0:09]
 
-| Who | View | Call |
-|---|---|---|
-| ethrex; Nethermind if the fork is minimal | End of Q1 2027 | ACDE #250 |
-| Potuz | Aim for March testnets so mainnet is April | ACDT #106 |
-| Kev | April is reasonable | ACDT #106 |
-| Ansgar Dietrichs | End of Q1 only with 2–3 tiny EIPs; otherwise May–June | ACDT #106 |
-| lightclient, Erigon | May or June | ACDE #250 |
-| Forkcast | June 16, 2027 (its own planning estimate, not a date anyone announced) | upgrades.json |
+## The checklist from before the call
 
-Scope and date are one decision. Every EIP kept beyond the core set moves the date right.
+1. **Each EIP:** see the tables above.
+2. **Was the EIP-7851 decline reversed?** Yes, in one step, with no objection. Later in the call people said this should stay rare.
+3. **EIP-8151:** scheduled. Gas changes come with devnet-1.
+4. **Date:** none.
+5. **Do dropped EIPs carry over?** Not answered. A decline now means: only revived for a strong reason.
+6. **Keyed nonces and recent roots:** declined, no promise.
+7. **Forkcast stage changes:** not updated as of Dec 17, 17:00 UTC.
 
-## What I expect (my guess, not a source)
+## Next
 
-- Scheduled: 8141, 7851 (after reversing the decline), 8483, 8365, 8015.
-- Dropped: almost everything in the "everything else" table, plus 8298.
-- Undecided on the day or shipped with changes: 8151.
-- Possible survivors because they cost nothing: 8163.
-- No mainnet date set. Maybe a target month.
-
-## Between now and then
-
-| Date | What | Why it matters for Dec 17 |
-|---|---|---|
-| Dec 11 | PQ-CL #9. hegota-devnet-0 launches. | First joint test of the core set |
-| Dec 14 | ACDT #107 | Devnet results, client readiness |
-| Dec 15 | Glamsterdam on Hoodi | A bad fork eats attention and time |
-| Dec 15 | PQAI Community Call | App and wallet objections to 8151 and frames |
-| Dec 17 | **ACDE #251** | Final scope |
-| Dec 22 | ACDC #194 | Consensus follow-ups, cross-layer leftovers |
-
-## After the call: what to check
-
-1. Each row of the tables above: scheduled, dropped, or left open.
-2. Was the 7851 decline reversed, and how did they handle the process?
-3. What happened to 8151, and with which changes.
-4. Any date or target month.
-5. Do dropped EIPs carry to the next fork.
-6. Whether keyed nonces and recent roots got a promise for later.
-7. Forkcast's stage changes: `https://forkcast.org/api/eip-stage-changes.json`.
+| Date | What |
+|---|---|
+| Dec 18 | PQ-CL #11. Also takes the attester slashing limit (EIP-8560), which got no agreement on this call. |
+| Dec 21 | hegota-devnet-1 |
+| Dec 21–22 | Decision on the extra verifiers and the Keccak-f opcode |
+| Dec 22 | ACDC #194 |
+| Dec 29 | Next ACDE. Spec freeze aimed. RLP or SSZ. |

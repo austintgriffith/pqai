@@ -32,6 +32,8 @@
 
 **Circle wants NIST schemes.** At the [community call](calls.md), Dec 15, Mira Belenkiy said ML-DSA or SLH-DSA with the standard hash functions are "pretty much required for us" for the next 3 to 5 years. Ansgar's answer: the L1 will not ship acceleration for ML-DSA, on purpose; contract verifiers remain possible. An EIP draft for SLH-DSA verifiers in proof frames was opened the next day ([EIPs #12945](https://github.com/ethereum/EIPs/pull/12945), open).
 
+**Update Dec 17 (ACDE #251):** Circle repeated the ask to core devs and named ML-DSA-65. The reason given: an HSM takes three to five years to support a new scheme such as leanSPHINCS. Built-in SLH-DSA, ML-DSA and P-384/521 verifiers were left as proposed, default out, with a decision due in the week of Dec 21. If none ships, Circle asked for an audited SLH-DSA contract verifier; the chair said the protocol side would supply at least that. From my own transcript of the [recording](https://youtube.com/watch?v=5zvvIdZe5fw); see [scope](hegota-scope.md).
+
 **Circle is the only one with a design** ([whitepaper](https://6778953.fs1.hubspotusercontent-na1.net/hubfs/6778953/PDFs/quantum_paper.pdf), May 2026, proposed, no dates):
 
 - USDC will "operate in a dual mode, supporting both classical and post-quantum signatures", with a switch to turn classical off.

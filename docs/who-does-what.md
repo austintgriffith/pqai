@@ -19,7 +19,7 @@ Two voices disagree on urgency. The EF site says plan around H1 2027 ([for-you](
 | L2s | Pick a scheme. Plan for bigger signatures. | Decide on frames and EIP-8151. | Blobs and light clients change. |
 | Bridges | If you use sync committees or BN254, start replacing them. | — | Sync-committee light clients stop. |
 | Privacy apps | Tell users what to do. Tornado Cash users: withdraw. | — | Cheap hash-based proofs (if EIP-8288 and leanPCS ship). |
-| Core devs | Devnets. Final scope Dec 17. | — | Choose pq-gasper or pq-orbit. |
+| Core devs | Devnets. Execution scope mostly set Dec 17; spec freeze aimed for Dec 29. | — | Choose pq-gasper or pq-orbit. |
 
 ## Regular users
 
@@ -173,7 +173,7 @@ Two voices disagree on urgency. The EF site says plan around H1 2027 ([for-you](
 
 - EF: PQ is "the first priority for everyone at the EF."
 - Hegotá is PQ only. FOCIL and Quick Slots are out.
-- Dec 11: hegota-devnet-0. Dec 17: final scope at ACDE #251.
+- Dec 11: hegota-devnet-0. Dec 17: ACDE #251 set most of the execution scope ([scope](hegota-scope.md)).
 - Open in Hegotá: whether EIP-8151 ships, EIP-7851 ratification, the `0xA7` opcode clash, timing (EF wants Q1 2027; core devs say March to June).
 - Open for Izar: pq-gasper or pq-orbit. Headliner decided in January.
 - Proposals to cap or disable attester slashing during the transition.
