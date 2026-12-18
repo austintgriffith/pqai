@@ -107,6 +107,8 @@ Matt (lightclient) read a decision log from three days of in-person work. Pull r
 | Transaction ID | The signing hash becomes the ID users see. The witness can be altered without changing the transaction. |
 | Encoding | devnet-1 uses SHAKE256 with 40-byte output over RLP. RLP or SSZ is decided at the next ACDE. |
 
+**Update Dec 18:** Derek Chiang (Ethlabs) [describes the default account](../sources/tweets/2026-12-18-decentrek-default-account-custodians.md) as the logic an account with no code runs when it sends a frame transaction. It checks signatures with whatever schemes the chain supports, so leanSPHINCS with no contract code. Accounts can be existing EOAs (after EIP-7851) or new "empty accounts" made through CREATE2 factories, so no ECDSA key at all. It supports SETSELFDELEGATE, so a user can move to a full smart account later. The same address on chains without frames is unsolved; a cross-chain wrapper is being built. His reading, not the EIP text yet.
+
 A worry raised: the 40-byte hash may break tools. Matt's answer: only wallets use the signing hash, and the RPC hash stays 32 bytes. Outreach is still needed. [0:29–0:31]
 
 ## Devnets
