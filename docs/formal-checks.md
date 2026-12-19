@@ -4,7 +4,7 @@ As of Dec 19, 2026. What a model checker found in wedgie.dev and Instant Wallet'
 
 ## Result
 
-Three problems. None fixed yet.
+Three problems. 1 and 2 fixed Dec 19; the models pass with the fixes. 3 is open.
 
 | # | Where | Problem | How bad |
 |---|---|---|---|
@@ -47,7 +47,7 @@ In the code (`src/pages/safe.ts`):
 - Line 849 offers the button whenever the one-key owner is an owner. No check of the threshold or other owners.
 - Line 1731: `addOwnerData(both, 1)`. Line 1733: `removeOwnerData(..., old, 1)`. The 1 is hard-coded.
 
-Fix: pass the Safe's current threshold in both steps.
+**Fixed Dec 19** in wedgie-dev [`a3bc3cb4`](https://github.com/clawdbotatg/wedgie-dev/commit/a3bc3cb4): both steps keep the Safe's threshold. Not tried on a wedgie yet.
 
 ## 2. Instant Wallet: green ignores allowances
 
@@ -66,7 +66,7 @@ In the code:
 
 With allowances turned off in the model, it passes: 58 states, no break. The daily limit is fine: after the upgrade it is given to the both-keys signer (`Keys.tsx:105`, `onChain`), and a wallet that already has one can't upgrade (`fits`).
 
-Fix: yellow when `st.allowances` is on. Also add it to `docs/PQ.md` under "Still not post-quantum after an upgrade". Recovery addresses are already listed there and were left out of the model.
+**Fixed Dec 19** in instant-wallet `pq` [`cd14f31`](https://github.com/clawdbotatg/instant-wallet/commit/cd14f31): allowances on makes it Partly (yellow), and `docs/PQ.md` lists it. Recovery addresses were already listed there and were left out of the model.
 
 ## 3. Instant Wallet relay: same nonce twice
 
