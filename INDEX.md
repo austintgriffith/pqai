@@ -64,6 +64,7 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | `docs/tech.md` | Schemes, EIP table, seed phrase to PQ key, glossary |
 | `tools/check_docs.py` | Flags broken links and old values listed in `FACTS.md` |
 | `docs/implementations.md` | leanSPHINCS repo, Bunker Mode Account, Austin's builds |
+| `docs/formal-checks.md` | TLA-ts model checks of wedgie.dev and Instant Wallet PQ code: 3 problems found, how. Models in `tools/tla/`. |
 | `docs/bn254.md` | Curve status, exposed apps, what replaces it |
 | `docs/sign-in.md` | Sign-In with Ethereum after PQ: why offline checks break, how a PQ signature gets checked, what is open |
 | `docs/wallets.md` | Seed-phrase standards, wallet RPC gaps, hardware and software wallet status |

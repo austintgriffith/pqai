@@ -167,6 +167,8 @@ The leanSPHINCS numbers are from an emulated chip, not a real device.
 - The scheme changed twice in a week (SLH-DSA, then leanSphincs-f on Dec 8, then leanSPHINCS on Dec 10). On the wedgie each change meant a new key and new Safes. The verifier was also rebuilt once; that only needs an owner swap, same address and keys.
 - Before Hegotá, a post-quantum send costs roughly 400K gas.
 
+**Checked with a model checker (Dec 19).** Three problems in the app logic, none in the crypto: [formal-checks.md](formal-checks.md).
+
 ## Aseity — `unattended-backpack/aseity`
 
 **An edge case, listed as interesting, not as a likely path.** The implementations above are the ones people are more likely to use (Austin's view, Dec 14).

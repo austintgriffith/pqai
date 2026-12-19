@@ -77,6 +77,8 @@ Smaller trackers, not checked closely: [cryptoquantum.info](https://cryptoquantu
 - [ethereum/EthLib](https://github.com/ethereum/EthLib) — formal spec in Lean 4
 - [lambdaclass/ethrex](https://github.com/lambdaclass/ethrex), [lambdaclass/ethlambda](https://github.com/lambdaclass/ethlambda) — client implementations
 
+- [aidenybai/tla-ts](https://github.com/aidenybai/tla-ts) — Dec 18, 2026. Model checker for TypeScript (TypeScript to TLA+). Good for wallet and relay logic: races, state, owner changes. Not crypto. Used in [docs/formal-checks.md](docs/formal-checks.md).
+
 ## People to follow on X
 
 | Who | Why |
