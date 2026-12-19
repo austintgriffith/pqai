@@ -42,6 +42,8 @@ Summary of the last month: [docs/calls.md](docs/calls.md).
 |---|---|
 | [dora.pq-devnet-2.ethpandaops.io](https://dora.pq-devnet-2.ethpandaops.io) | Live explorer for the post-quantum consensus devnet |
 | [pq-devnet-2 spec](https://notes.ethereum.org/@ethpandaops/pq-devnet-2) · [hegota-devnet-0 spec](https://notes.ethereum.org/@ethpandaops/hegota-devnet-0) | What each devnet tests |
+| [hegota-devnet-1 spec](https://notes.ethereum.org/@ethpandaops/hegota-devnet-1) | Draft, read Dec 19. The best single list of which EIP pull requests are in the next devnet, merged or not, with the 160-bit sizes and contract addresses. |
+| [dora.orb-devnet-0.ethpandaops.io](https://dora.orb-devnet-0.ethpandaops.io/) | Explorer for the pq-orbit devnet, live since Dec 17 |
 | [daisugi.fyi](https://daisugi.fyi/) | First devnet with quantum-safe user transactions |
 | [sphincs.art](http://sphincs.art) | The leanSPHINCS scheme page |
 
@@ -114,6 +116,10 @@ Smaller trackers, not checked closely: [cryptoquantum.info](https://cryptoquantu
 - [Derek Chiang: the default account, for custodians](https://x.com/decentrek/status/2133929780953366698) — Dec 18, 2026. Best plain explanation of the default account and why custodians want no contract code. [Text saved](sources/tweets/2026-12-18-decentrek-default-account-custodians.md).
 - [Ryan McOso (MetaMask): wants a real leanSPHINCS EOA](https://x.com/mcoso_/status/2134285373408792871) — Dec 19, 2026. The case against the default account as specced: no PQ-key address. [Text saved](sources/tweets/2026-12-19-mcoso_-leansphincs-eoa-address.md).
 - [Eisblume decision log](https://hackmd.io/@matt/eisblume-decision-log) — Matt (lightclient), Berlin interop, updated Dec 17. The written decisions behind EIP-8141's changes: default account, keystore bar, mempool v1, working timeline. [Copy](sources/interop/eisblume-decision-log.md).
+- [EF PQ calendar](https://pq.ethereum.org/calendar/) — new Dec 18. Every PQ call and milestone on one page, with the EF's target months (Hegotá Q1 2027; Izar April or August 2027 by path).
+- [EIP-8565: VOUCH](https://eips.ethereum.org/EIPS/eip-8565) — Dec 17. The vouch for `ecRecover` as its own instruction. Short and readable.
+- [EIP-8560: temporarily disable attester slashings](https://eips.ethereum.org/EIPS/eip-8560) — rewritten Dec 18 after PQ-CL #11. Good on why one broken BLS key could slash 131,072 validators.
+- [Forkcast PQAI view per audience](https://forkcast.org/pqai/) — updated Dec 18. What each Hegotá EIP means for wallets, apps, L2s, stakers, tooling. Its wallet page links an experimental draft of the canonical PQ account ([kassandraoftroy/lean-account](https://github.com/kassandraoftroy/lean-account)).
 - [lean-sphincs #117: seed phrase to key](https://github.com/ethereum/lean-sphincs/pull/117) — merged Dec 18. The leanSPHINCS derivation path, with test vectors.
 - [Ethlabs: pq-orbit in ten slides](https://x.com/ethlabs_org/status/2131100134620434789) — Dec 10, 2026. The plain-language version, with the three-path comparison table. Text saved in `sources/tweets/`.
 - [fradamt: Road to pqai Ethereum, Day 6](https://x.com/fradamt/status/2131170183687401652) — Dec 10, 2026. An author's short case for pq-orbit: why a fixed core is acceptable and what small stakers are for.
@@ -155,6 +161,9 @@ Custody and issuers:
 Wallets:
 - [ERC-8499](https://github.com/ethereum/ERCs/blob/master/ERCS/erc-8499.md) and its [thread](https://ethereum-magicians.org/t/erc-8499-hash-based-key-derivation-from-bip-39/30375) — seed phrase to hash-based user key. The place to ask about a leanSPHINCS key type.
 - [SLIP-0027](https://github.com/satoshilabs/slips/blob/master/slip-0027.md) — SatoshiLabs' competing approach. Shows what Trezor will build.
+- [SLIP-0028 draft](https://github.com/satoshilabs/slips/pull/2136) and the [ERC-8499 rewrite on top of it](https://github.com/ethereum/ERCs/pull/2391) — Dec 17. One path layout across chains; ERC-8499 shrinks to Ethereum account types and recovery. Both drafts, asking wallets for feedback.
+- [andreolf/mldsa-gas-bench](https://github.com/andreolf/mldsa-gas-bench) — reproducible timings for ML-DSA, SLH-DSA and leanSPHINCS against `ecrecover`, with worst-case vectors. One MetaMask engineer's own work. Best numbers for the Dec 29 verifier decision.
+- [andreolf/7702-delegation-census](https://github.com/andreolf/7702-delegation-census) — how many EIP-7702 accounts exist and what they hold (14.4M delegated, about 489,000 funded, Dec 17).
 - [lean-sphincs-HW-PoC](https://github.com/nconsigny/lean-sphincs-HW-PoC) — the only leanSPHINCS hardware numbers; labels modelled vs measured.
 - [Blockstream hardware benchmarks](https://blog.blockstream.com/hardware-wallets-post-quantum-signatures) — hash-signature times across devices.
 - [Ledger roadmap](https://www.ledger.com/blog-preparing-post-quantum-cryptography) · [Trezor Safe 7 FAQ](https://trezor.io/guides/trezor-devices/trezor-safe-7/trezor-safe-7-faqs) — what each vendor actually covers.

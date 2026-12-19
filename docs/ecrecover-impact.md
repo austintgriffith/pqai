@@ -1,6 +1,6 @@
 # What the `ecRecover` change breaks
 
-*As of 2026-12-10; the "two kinds of permit" section added 2026-12-14; "Since Dec 15" added 2026-12-17. From [ethereum/pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis): its [census report](https://github.com/ethereum/pq-chain-analysis/blob/main/REPORT.md) (November, by Kevaundray Wedderburn's fork) and its [EIP-8151 study](https://github.com/ethereum/pq-chain-analysis/tree/main/studies/eip-8151-impact) (CPerezz, still running). The counts below are mine, from the repo's 15,901 finding files on Dec 10. Much of the classification was done by agents; the repo says which cards no person or agent read.*
+*As of 2026-12-10; the "two kinds of permit" section added 2026-12-14; "Since Dec 15" added 2026-12-17; "Since Dec 17" added 2026-12-19. From [ethereum/pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis): its [census report](https://github.com/ethereum/pq-chain-analysis/blob/main/REPORT.md) (November, by Kevaundray Wedderburn's fork) and its [EIP-8151 study](https://github.com/ethereum/pq-chain-analysis/tree/main/studies/eip-8151-impact) (CPerezz, still running). The counts below are mine, from the repo's 15,901 finding files on Dec 10. Much of the classification was done by agents; the repo says which cards no person or agent read.*
 
 This is the evidence behind the biggest open fight in [Hegotá scope](hegota-scope.md).
 
@@ -62,8 +62,8 @@ Notable ones:
 - The breakage on day one is real but small in money. The repo's own rule is that value never lowers a rating, so "critical" here means "certain to break", not "large".
 - The exposure without the change is large: tens of billions in tokens whose code can't be fixed.
 - The biggest group by far is not breakage at all. It is 14,257 notices that say "do this before you migrate".
-- The fix that went in on Dec 9 (a migrated account can "vouch" for one old-style signature per transaction) is aimed at that group and at `permit` flows.
-- The lower-gas proposal ([EIPs #12854](https://github.com/ethereum/EIPs/pull/12854), draft) is aimed at the day-one group.
+- The fix that went in on Dec 9 (a migrated account can "vouch" for one old-style signature per transaction) is aimed at that group and at `permit` flows. Since Dec 18 it is the VOUCH instruction (below).
+- The lower gas ([EIPs #12854](https://github.com/ethereum/EIPs/pull/12854), merged Dec 15) is aimed at the day-one group.
 
 ## Since Dec 15
 
@@ -82,7 +82,15 @@ Notable ones:
 
 - What he draws from it: gasless approval through `ecrecover`-only tokens is gone for a migrated payer, because in a relayed call the payer's code never runs and so cannot vouch. Wallets must change their ERC-1271 logic when they turn ECDSA off. One person's test, run with `eth_call` and state overrides; I did not rerun it.
 - **Two fixes proposed for the relayed case, neither merged:** a draft ERC for a standard `vouch` entrypoint a relayer can call ([thread](https://ethereum-magicians.org/t/30788), [repo](https://github.com/mortezashojaei/relayable-vouches)), and a `VOUCH` precompile in place of transient storage ([EIPs #12949](https://github.com/ethereum/EIPs/pull/12949), open). Circle asked for vouching through verified claims at the community call; Toni took it offline.
-- A wallet and app migration note for the EIP is open as [EIPs #12960](https://github.com/ethereum/EIPs/pull/12960) (Dec 17).
+- A wallet and app migration note was added to the EIP ([EIPs #12960](https://github.com/ethereum/EIPs/pull/12960), merged Dec 18). It says signatures made before migration, such as outstanding permits, may still check out off chain but fail on chain unless the account vouches.
+
+## Since Dec 17
+
+- **The vouch is now its own instruction**, VOUCH (`0xa5`, 100 gas), in [EIP-8565](https://eips.ethereum.org/EIPS/eip-8565) (merged Dec 18, [EIPs #12965](https://github.com/ethereum/EIPs/pull/12965)). It replaces the transient-storage slot and the precompile idea (#12949). Two reasons in the text: transient storage is wiped between frames, and any library the account runs through `DELEGATECALL` could have vouched. The vouch now lasts the whole transaction. It is in the devnet-1 draft. A cleanup that moves the vouch text out of EIP-8151 is open ([EIPs #12983](https://github.com/ethereum/EIPs/pull/12983)).
+- **The relayed case is still not fixed.** VOUCH still needs the payer's own code to run in the transaction.
+- **Mempool rule simplified** ([EIPs #12967](https://github.com/ethereum/EIPs/pull/12967), merged Dec 17): one limit on pending transactions per recovered address, in place of the two-part split. The EIP now works an example: with a limit of 16, one key switch costs about 2,760 gas per invalidated transaction ([EIPs #12980](https://github.com/ethereum/EIPs/pull/12980)).
+- **7702 delegations, counted.** A MetaMask engineer scanned every type-4 transaction: 14.4M accounts hold a live EIP-7702 delegation, but 86% hold no ETH. About 489,000 hold at least 0.001 ETH, with about 286,000 ETH between them; 20 delegate contracts cover 97% of that ETH ([ethresear.ch](https://ethresear.ch/t/26356), Dec 18, his own measurement). These are the accounts that would need an extra step to move under a set-key design.
+- **EF checker.** The EF plan page now links a [one-address checker](https://ethereum.github.io/pq-chain-analysis/) for these findings, "best effort" (Dec 18).
 
 ## Wider census (not only `ecrecover`)
 

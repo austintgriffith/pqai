@@ -56,7 +56,7 @@ Apps check contract signatures by calling `isValidSignature` with `eth_call`. Th
 
 - The protocol's leanSPHINCS verifier is "claim-only, not a precompile". Contract code cannot call it. It runs only for a proof frame inside a transaction (EIP-8141).
 - So a wallet that answers only with `HASCLAIM` cannot sign in to anything. pq-frames found the same for order books: `eth_call` halts.
-- A wallet that also carries an in-EVM verifier works with today's ERC-1271 flow. The app's call passes the whole signature and the account checks it. The leanSPHINCS repo has such a verifier, about 80,900 gas to run ([timeline](timeline.md), Dec 17), free in `eth_call`.
+- A wallet that also carries an in-EVM verifier works with today's ERC-1271 flow. The app's call passes the whole signature and the account checks it. The leanSPHINCS repo has such a verifier, about 80,800 gas to run (repo README, Dec 18), free in `eth_call`.
 - Third option: the app checks leanSPHINCS itself. It reads the account's key from the chain and runs a verifier library. That needs a standard place to find the key. A shared keystore is proposed, not agreed ([wallets](wallets.md)).
 
 Which of these the default account does is not written down. "Supports ERC-1271" was said on Dec 17 with no detail.

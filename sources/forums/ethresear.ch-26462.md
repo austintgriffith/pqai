@@ -1,8 +1,10 @@
 # The GF(2^192) 160-Bit Soundness Wall in leanVM and leanPCS (MULFIELD)
 
-https://ethresear.ch/t/26462 , fetched 2026-12-17, 1 posts
+https://ethresear.ch/t/26462 , fetched 2026-12-19, 3 posts
 
-CruzMolina | 2026-12-17 16:12:03 UTC | #1
+CruzMolina | 2026-12-19 05:06:34 UTC | #1
+
+> **Update (Dec 19, 2026):** `MULFIELD` should stay on `GF(2^192)`. After this was posted against `leanVM#1179`'s `[BCHKS25]` searcher (`72bc6402`), [`f3e694d1`](https://github.com/leanEthereum/leanVM/commit/f3e694d1) ported [DKT26 Thm 4.4](https://eprint.iacr.org/2026/2056) (`0-16` bits per-level fold grinding) and [`f60bae83`](https://github.com/leanEthereum/leanVM/commit/f60bae83) dropped `leanPCS` back to 1 OOD answer (`40 B` `SHAKE256-320` root + `24 B` OOD = `64 B`, exact `2` EVM slots). PCS-layer changes like affine combiners can trim the remaining grinding; see Posts #2-#3 below.
 
 **TL;DR**
 - `leanVM` (`#1160`), `soispoke/leanPCS` (`eip-field-192`), and `leanVM#1179` (`ZOOK` + WHIR) aligned on **`GF(2^192)`** (`K[X]/(X^3 + X + 1)`) for the proposed **`MULFIELD` (`0x1f`)** opcode, noting *"The field cannot change, but the PCS can."* Yet **all three still run at `SECURITY_BITS = 128`**.
@@ -105,6 +107,25 @@ Two secondary security and EVM-ergonomics wins come for free with `GF(2^256)`:
 - **Formally proved in Lean 4 (`LeanPcsField/BchksWall.lean`, `LeanPcsField/Tower256.lean`, Lean 4.36.0, zero `sorry`, zero floats):** Exact `[BCHKS25]` Thm 4.6 squared fold-impossibility for all $\theta \ge 3$ at `n = 20, 24, 28..32` (plain and ZOOK-WHIR), `+7` squared-exponent drift per WHIR level, `>= 12 / 20 / 27`-bit fold-grinding lower bounds, `GF(2^256)` sufficiency certificates through `n = 32`, and kernel-checked `Tr_{K/F2}(Y^{-1}) = 1` tower irreducibility.
 - **Externally cited / modelled in Rust:** `[BCHKS25]` Thm 4.6 itself, ZOOK Construction 11.1 (`ePrint 2026/391`), and expected pruned-Merkle sibling/internal-node counts.
 - **Code (Lean 4, Rust, chart):** [CruzMolina/leanpcs-field-bench](https://github.com/CruzMolina/leanpcs-field-bench)
+
+-------------------------
+
+quangvdao | 2026-12-19 04:30:16 UTC | #2
+
+I don’t think I understand why this is a limitation. First, the analysis in Reed-Solomon codes beyond Johnson (DKT26) is tighter. Second, leanVM don’t use such a large n. Third, there are many protocol changes such as affine combiners that go around this issue. Have you considered any of these before proposing what is even a worse efficiency hit, again for no good reason?
+
+-------------------------
+
+CruzMolina | 2026-12-19 05:01:18 UTC | #3
+
+Fair pushback @quangvdao: I missed [DKT26](https://eprint.iacr.org/2026/2056) and affine combiners when writing this against `leanVM#1179`'s Dec 16 `[BCHKS25]` searcher (`72bc6402`), and I now agree `MULFIELD` should stay on `GF(2^192)`.
+
+Two commits on [`leanEthereum/leanVM#1179`](https://github.com/leanEthereum/leanVM/pull/1179) right after I posted already swung the verdict back:
+
+1. **[`f3e694d1`](https://github.com/leanEthereum/leanVM/commit/f3e694d1) (`#1225`, `@han0110`):** Porting `DKT26` Thm 4.4 into `lean_pcs` replaces the `[BCHKS25]` failure (which hit `n >= 20` without grinding, inside `leanVM`'s range) with `0-16` bits of per-level fold grinding and rate-`1/2` queries within `0.2%-1.2%` of `GF(2^256)` at `n = 24..32` (`463 / 476 / 495`).
+2. **[`f60bae83`](https://github.com/leanEthereum/leanVM/commit/f60bae83):** Dropping `leanPCS` back to 1 OOD answer (`24 B`, valid at 160 bits up to `L <= 2^14` at `n = 32`) lets a `GF(2^192)` commitment with `40 B` `SHAKE256-320` roots pack into `40 + 24 = 64 B` (exact `2` EVM slots once `eip-field-192` matches it), whereas `GF(2^256)` spills to `3` slots (`72 B`) on top of the mul cost.
+
+Affine combiners can cut the remaining fold grinding at the PCS layer without touching `MULFIELD`. I'll add an update note to Post #1 so readers see the reversed verdict up front.
 
 -------------------------
 

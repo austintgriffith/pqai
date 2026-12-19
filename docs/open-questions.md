@@ -1,6 +1,6 @@
 # Open questions
 
-*As of 2026-12-10.*
+*As of 2026-12-10; marked answers and the Dec 19 additions are later.*
 
 ## Undecided in the protocol
 
@@ -8,7 +8,7 @@
 2. **Final Hegotá scope.** Mostly settled at ACDE #251 (Dec 17). Still open: a second signature scheme, a Keccak-f[1600] opcode, SELFDESTRUCT in frames, RLP or SSZ. I have only my own transcript; check Forkcast's record.
 3. **Which consensus path.** pq-orbit (no aggregation, Q1), pq-gasper (leanVM, H1), or decoupled consensus (H2). And which fork it rides in.
 4. **Is pq-orbit's security cut acceptable?** 60–80% of today's economic security until stake consolidates (60–90% in the post's own table). The post's own finality numbers don't agree with each other (8.8M ETH in the text, ~4M in the table).
-5. **How old accounts lose their ECDSA key.** SETSELFDELEGATE is the candidate. EIP-8151 (ecRecover) is contested and may fall out.
+5. **How old accounts lose their ECDSA key.** SETSELFDELEGATE is the candidate. EIP-8151 (ecRecover) is contested and may fall out. **Answered Dec 17:** both scheduled (ACDE #251).
 6. **Parameters.** leanSPHINCS and leanXMSS freeze was promised "in the coming days" on Dec 8.
 7. **leanVM.** One implementation. Everything in I\* depends on it.
 8. **Lost PQ keys.** No recovery path yet.
@@ -23,7 +23,7 @@
 
 16. **What is the threat model for consensus?** Ben Edgington: nobody has weighed how bad a BLS break actually is. It may be much less urgent than accounts.
 17. **Will big stakers consolidate?** The fast consensus path depends on it.
-18. **Does EIP-8151 break old contracts?** Contracts that forward exactly 3,000 gas to `ecrecover` would fail. A gas fix (PR 12854) is undecided.
+18. **Does EIP-8151 break old contracts?** Contracts that forward exactly 3,000 gas to `ecrecover` would fail. A gas fix (PR 12854) is undecided. **Answered Dec 15:** merged; a warm signer costs 3,000 again.
 19. **Network cost.** 5.6 KB on every transaction until aggregation ships.
 
 20. ~~0x02-only registration.~~ The draft now lets `0x01` register (Dec 14, EIPs #12861).
@@ -75,6 +75,14 @@ This first pass came from web search and page summaries on Dec 10, 2026. Weak sp
 
 - What he hears about how real the H1 2027 date is.
 - Anything on what the AI labs actually found.
+
+## Added Dec 19
+
+- **Which hash is the transaction ID?** The interop log and the devnet-1 draft say the 32-byte signing hash. The EIP text still mixes in the signatures, and the pull request to change it ([EIPs #12974](https://github.com/ethereum/EIPs/pull/12974)) was closed unmerged.
+- **SHAKE256 breaks tools.** Since Dec 17 the signing hash is SHAKE256, and its first 32 bytes are not the Keccak hash. Which wallets, signers and explorers rebuild it today?
+- **Does slashing come back on time?** Attester slashings are off from Glamsterdam until Izar (PQ-CL #11). If Izar slips, they stay off. Nothing says what happens then.
+- **Does the Izar deposit contract hold up Hegotá?** Feeding Hegotá's registered keys into it (EIP-8394) was opposed by Potuz on Dec 18. Lido says a partial registry is not safe for delegated stakers.
+- **Two seed-phrase roads.** The lean-sphincs recipe (SLIP-0010) and the ERC-8499 rewrite (SLIP-0027/0028) are both live drafts. Which will wallets take?
 
 ## Added Dec 14
 

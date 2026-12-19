@@ -1,6 +1,6 @@
 # The core dev calls
 
-*As of 2026-12-17. Covers Nov 16 – Dec 17, 2026. Older calls are stale. ACDE #251 (Dec 17) was written from my own transcript of the recording and then checked against Forkcast's.*
+*As of 2026-12-19. Covers Nov 16 – Dec 18, 2026. Older calls are stale. ACDE #251 (Dec 17) was written from my own transcript of the recording and then checked against Forkcast's. PQ-CL #11 (Dec 18) was written from Forkcast's transcript and chat.*
 
 Ethereum decides things on public calls. Every call gets an official transcript, chat log and AI-written summary within hours. This doc is the last month of those calls, boiled down to what matters for PQAI.
 
@@ -33,6 +33,7 @@ Breakouts work things out. ACDE and ACDC make it official.
 **Agreed in a breakout or testing call, not ratified:**
 
 - The PQ signature rides in a **PROOF frame**. Four designs were compared; the call converged on this one and froze it for the next devnet. (ACDT #105)
+- **Attester slashings off from Glamsterdam until Izar; proposer slashings stay.** A node rule, no state change. To be said everywhere as "temporary". Ratified "next week". (PQ-CL #11, EIP-8560)
 - No signature aggregation in the first PQ devnets. "Let's go for no aggregation, and let's do some benchmark." (PQTS #19)
 - Validators register PQ keys using their **withdrawal credentials**. People spoke for it at PQ-CL #1; nobody called a decision. It is how EIP-8483 works.
 - Validators that don't register are **exited at the PQ fork**, with a 16,384-epoch (about 73 days) withdrawal delay. In the spec; "we can discuss this more later". (PQ-CL #2)
@@ -45,7 +46,7 @@ Breakouts work things out. ACDE and ACDC make it official.
 
 - **Hegotá date.** March, April, or May–June. No agreement. (ACDT #106)
 - **A second signature scheme in Hegotá.** SLH-DSA, ML-DSA, P-384/521 verifiers and a Keccak-f[1600] opcode. Final round Dec 29. (ACDE #251)
-- **SELFDESTRUCT inside frame transactions.** The spec makes it revert; some want another look. (ACDE #251)
+- **SELFDESTRUCT inside frame transactions.** The spec makes it revert (in the EIP text since Dec 17); some want another look. (ACDE #251)
 - **Order of the forks.** Justin Drake: the consensus layer may have to come first. (ACDE #251)
 - **How validators go post-quantum:** pq-gasper or pq-orbit (was "FastPath"). The Izar headliner is decided in January. (ACDC #193)
 - **Who can register a PQ validator key.** Only 0x02 validators, or everyone.
@@ -64,7 +65,7 @@ Source: [Forkcast](https://forkcast.org/artifacts/acdc/2026-12-10_193/tldr.json)
 
 **Agreed in principle**
 
-- Limit or disable attester slashings, shipped with Glamsterdam as a soft fork. The cap (0, 512 or other) is not set; it should be "before the end of the year". An EIP still has to be written.
+- Limit or disable attester slashings, shipped with Glamsterdam as a soft fork. The cap (0, 512 or other) is not set; it should be "before the end of the year". An EIP still has to be written. **Update:** PQ-CL #11 (Dec 18) chose to turn attester slashings off entirely; see below.
 
 **Not decided**
 
@@ -84,6 +85,27 @@ Source: [Forkcast](https://forkcast.org/artifacts/acdc/2026-12-10_193/tldr.json)
 **Not on this call:** EIP-7851 (SETSELFDELEGATE). It is not in the transcript or chat. That is an execution-layer item; watch ACDE #251 on Dec 17.
 
 ## Call by call, newest first
+
+### Dec 18 — PQ-CL #11: attester slashings off until Izar
+
+*From Forkcast's transcript and chat (`sources/calls/pqcl/2026-12-18_011/`), read in full on Dec 19. [Recording](https://www.youtube.com/watch?v=_dGCrhgG_Mc), [agenda](https://github.com/ethereum/pm/issues/2351).*
+
+**Slashing, for Glamsterdam (EIP-8560).** Four options: do nothing, cap attester slashings at one validator each (the EIP as it stood), turn all slashings off, or turn only attester slashings off.
+
+- Pawan (Lighthouse): the cap of one is "security theater". An attacker adds one more validator to an aggregate and the Lighthouse slasher keeps the bigger one. Supporting the cap would make the slasher database "almost 5x" bigger.
+- Potuz: keep proposer slashings. Cheap equivocating blocks would open games with builders and MEV. Between 0 and 1 for attesters he "doesn't care much".
+- Enrico (Teku) and Ben Edgington preferred the cap of one for how it looks: "limited", not "disabled". Caspar wanted all slashing off. Jordan (Coinbase): a database change is a burden for every operator.
+- In chat, Caspar's estimate if keys break in minutes to hours: about 1,000 stockpiled keys could burn about 350K ETH; about 5,900 could halt finality. His numbers, not checked.
+- **Decided, to be ratified on the next call:** proposer slashings stay; attester slashings are **off** from Glamsterdam until Izar. The slasher software stays on to collect evidence. Ben: "We should... must use the word temporary in all communications." Potuz: "we can commit right now to enable it back on Izar." Evidence stays on chain, so offenders could be slashed later.
+- EIP-8560 now says this ([EIPs #12982](https://github.com/ethereum/EIPs/pull/12982), merged Dec 18): from Gloas (Glamsterdam's consensus half) until Izar, a block with an attester slashing is invalid. Title: "Temporarily Disable Attester Slashings".
+
+**Consolidations at the fork.** Mark (ethDreamer) will open a spec pull request to process regular consolidations before PQ ones. No decision.
+
+**EIP-8559, moving a leanXMSS key between signers (Manu).** Extends the slashing-protection file (EIP-3076) with lists of used leaf ranges. Lido supports it: its TEE signer may pick leaves from timestamps, not in order. Potuz wants the spec to say how a normal client uses leaves, since operators also sign with other tools. Coinbase: it will use leaves in order. No decision.
+
+**New deposit contract for Izar (EIP-8394, Francesco "Tau").** A registry of PQ keys (unused / used / pre-registered) lets a staking pool's operator commit a proof of possession first, so it cannot front-run the pool. The plan forwards keys registered under EIP-8483 into the registry from Hegotá's consensus fork (Heze). Potuz is strongly against: it ties Heze to the Izar contract and "is going to delay Heze". He said Heze is otherwise simple and could ship "in a week" if frames were not ready. Lido: fine to fill the registry later, but it must hold every used key. Moved to Discord.
+
+**EIP-8483 registration fee (Maria Silva).** Her model puts the best fixed fee at 0.003 ETH with a 14-day window, against 0.0005 ETH and 30 days now. Lido: 0.003 is 3 ETH per 1,000 validators, and the attacker budgets are too high. Potuz: such an attack is visible and can be handled socially. **Kept at 0.0005 ETH**; may come back briefly on Tuesday Dec 22.
 
 ### Dec 17 — ACDE #251: the Hegotá execution scope
 
@@ -280,11 +302,12 @@ Not PQ, but it sets the Hegotá clock.
 | Dec 14 | ACDT #107 ([pm #2342](https://github.com/ethereum/pm/issues/2342)) | Done. See above. |
 | Dec 15 | PQAI Community Call: App and Wallet Impact | 14:00 UTC. Done; see above. Posted Dec 10 ([pm #2343](https://github.com/ethereum/pm/issues/2343)). More calls in the series are planned. Overview of the migration EIPs, EIP-8151 breaking changes, frames' ecosystem impact, Q&A. No PQ-EL #2 agenda is posted as of Dec 10. Glamsterdam on Hoodi the same day. |
 | Dec 15 | PQ-EL #2 | Set at PQ-EL #1 for this Tuesday. No agenda posted as of Dec 10. |
-| Dec 21 | hegota-devnet-1 | 160-bit sets |
-| Dec 29 | Next ACDE | Spec freeze aimed. RLP or SSZ. |
-| Dec 18 | PQ-CL #11 ([pm #2351](https://github.com/ethereum/pm/issues/2351)) | |
+| Dec 18 | PQ-CL #11 ([pm #2351](https://github.com/ethereum/pm/issues/2351)) | Done. See above. |
 | Dec 21 | ACDT #108 ([pm #2348](https://github.com/ethereum/pm/issues/2348)) | |
-| Dec 22 | ACDC #194 ([pm #2346](https://github.com/ethereum/pm/issues/2346)) | Slashing cap. The Izar headliner is not expected here; that is January. |
+| Dec 21–23 | hegota-devnet-1 | 160-bit sets. Cut Dec 21. |
+| Dec 22 | ACDC #194 ([pm #2346](https://github.com/ethereum/pm/issues/2346)) | Ratify attester slashings off. Public Q&A on pq-orbit vs pq-gasper. The Izar headliner is not expected here; that is January. |
+| Dec 22 | PQ-CL #12 ([pm #2352](https://github.com/ethereum/pm/issues/2352)) | Same day and hour as ACDC #194 on the agenda. Working session; maybe the registration fee. |
+| Dec 29 | ACDE #252 ([pm #2353](https://github.com/ethereum/pm/issues/2353)) | Spec freeze aimed. RLP or SSZ. Extra verifiers and EIP-8563. |
 
 ## How to refresh this
 

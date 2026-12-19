@@ -26,10 +26,11 @@ REPOS = [
     "clawdbotatg/wedgie-pq",
     "clawdbotatg/wedgie-pqsafe",
 ]
-EIP_PRS = [12862, 12845, 12854, 12858, 12853, 12860, 12894, 12892, 12604]
+EIP_PRS = [12862, 12845, 12854, 12858, 12853, 12860, 12894, 12892, 12604, 12932, 12975, 12991, 12882, 12983]
 PAGES = {
     "ef-plan.txt": "https://pq.ethereum.org/llms-full.txt",
     "hegota-devnet-0.md": "https://notes.ethereum.org/@ethpandaops/hegota-devnet-0/download",
+    "hegota-devnet-1.md": "https://notes.ethereum.org/@ethpandaops/hegota-devnet-1/download",
     "forkcast-pqai.json": "https://forkcast.org/api/pqai.json",
     "lean-sphincs-README.md": "https://raw.githubusercontent.com/ethereum/lean-sphincs/main/README.md",
 }

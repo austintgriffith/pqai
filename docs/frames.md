@@ -1,6 +1,6 @@
 # Frames, explained simply
 
-*As of 2026-12-10. From [EIP-8141](https://eips.ethereum.org/EIPS/eip-8141) (a Draft, scheduled for Hegotá; copy in `sources/eips/`). Details will move. The exact version with all the numbers is in [tech](tech.md#frame-transactions-eip-8141).*
+*As of 2026-12-10, with the Dec 17–19 text changes added. From [EIP-8141](https://eips.ethereum.org/EIPS/eip-8141) (a Draft, scheduled for Hegotá; copy in `sources/eips/`). Details will move. The exact version with all the numbers is in [tech](tech.md#frame-transactions-eip-8141).*
 
 ## One sentence
 
@@ -91,7 +91,7 @@ A plain account with no code still works. The protocol gives it **default code**
 
 Two options:
 
-- **Built-in verifiers.** Three of them: ECDSA, P-256 (passkeys), leanSPHINCS. Cheap. Only PROOF frames can use them; a contract cannot call them.
+- **Built-in verifiers.** Two of them: ECDSA and leanSPHINCS (P-256 was dropped Dec 11). Cheap. Only PROOF frames can use them; a contract cannot call them. Their signature bytes are also cheaper: 48 gas a byte instead of 64, since Dec 19.
 - **Any contract**, if it is "pure": it only computes, reads no storage, calls nothing but precompiles. This is how other schemes (Falcon, a STARK) work without a fork. It costs full EVM gas.
 
 ## What this gives you
@@ -106,7 +106,8 @@ Two options:
 
 - **It does not make you quantum-safe by itself.** It lets you choose a new scheme. It does not choose one for you or move anyone.
 - **It does not turn off your old key.** That is EIP-7851, and EIP-8151 for contracts that check signatures themselves.
-- **It does not make PQ cheap.** A PQ send is about 384K gas in Hegotá (456K on the Dec 14 parameters) because the signature is big. Cheap comes with aggregation, which is a later fork.
+- **It does not make PQ cheap.** A PQ send is about 290K gas under the Dec 19 text (about 345K on the Dec 14 parameters) because the signature is big. Cheap comes with aggregation, which is a later fork.
+- **No SELFDESTRUCT.** Inside a frame transaction, SELFDESTRUCT reverts, at any depth, even when it is only used to send ETH. Other transaction types are unchanged. In the text since Dec 17 ([EIPs #12946](https://github.com/ethereum/EIPs/pull/12946)); the reason is a replay that could charge a payer twice.
 
 ## Things that trip people up
 
@@ -116,6 +117,7 @@ Two options:
 | "My account becomes a smart contract." | Only if you migrate. A plain account uses default code. |
 | "PROOF frames run my wallet's code." | No. PROOF only checks a signature and leaves a claim. VERIFY runs your code. |
 | "The built-in verifiers are precompiles." | No. Contracts can't call them. Only PROOF frames can. |
+| "What I sign is a Keccak hash." | Not any more. Since Dec 17 the signing hash is 40 bytes of SHAKE256. Its first 32 bytes are not the old Keccak hash. Wallets and tools that rebuild the hash must change. |
 | "The signature is part of what I sign." | No. You sign the claim and the signature's length, not its bytes. Someone relaying it can swap in another valid signature, so code must trust claims, never signature bytes. |
 | "This is ERC-4337." | Same goal, different layer. 4337 does it with contracts and a separate mempool. Frames put it in the protocol. 4337 accounts need a second migration to use frames. |
 | "`tx.origin` is the user." | Not reliably. In VERIFY and DEFAULT frames it is the protocol's address. |
@@ -139,11 +141,12 @@ Two options:
 | Paymaster | An account that approves payment for someone else's transaction |
 | Atomic batch | Frames that all succeed or all fail |
 
-## Still open (Dec 10)
+## Still open (Dec 19)
 
-- Settled Dec 11: the EIP uses the 5,646-byte leanSPHINCS set. Open again Dec 14: the repo moved to 6,772 bytes.
+- Settled Dec 11: the EIP uses the 5,646-byte leanSPHINCS set. Open again Dec 14: the repo moved to 6,772 bytes; the change to the EIP is an open pull request ([EIPs #12932](https://github.com/ethereum/EIPs/pull/12932)).
+- Which hash users see as the transaction ID. The interop log says the 32-byte signing hash; the EIP text still hashes in the signatures too. The change was closed unmerged ([EIPs #12974](https://github.com/ethereum/EIPs/pull/12974)); the devnet-1 draft still lists it.
 - Whether the transaction format switches to SSZ.
-- Keyed nonces and recent roots (wanted by privacy apps) are out of the first devnet.
+- Keyed nonces and recent roots (wanted by privacy apps) were declined for Hegotá on Dec 17.
 - Whether the 100,000 gas cap goes up.
 
 All of these are in [Hegotá scope](hegota-scope.md).

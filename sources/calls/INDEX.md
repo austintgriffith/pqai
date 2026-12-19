@@ -3,6 +3,41 @@
 Built by `tools/sync_calls.py` from forkcast.org. Do not edit by hand.
 Summaries are AI-written by Forkcast. Check the transcript before stating something as fact.
 
+## 2026-12-18 — PQ-CL Breakout #11 - December 18, 2026
+
+Folder: `sources/calls/pqcl/2026-12-18_011/` — transcript: yes, summary: yes
+
+Decisions:
+- [00:26:50] Fully disable attester slashings in Glamsterdam; keep proposer slashings; commit to re-enabling attester slashings at Izar. Communicate it as a temporary removal of automated slashing. To be ratified formally on next week's call.
+- [01:57:51] EIP-8483 PQ registration fee kept at current value (0.0005 ETH) as the status quo; may be revisited briefly on Tuesday (Dec 22) if a strong consensus for a change emerges
+
+Highlights:
+- [00:02:42] Three options debated: do nothing, limit attester slashing to 1, or disable attester/all slashings
+- [00:05:57] Pawan (Lighthouse): limiting to 1 attester slash is security theater; a motivated adversary sends aggregates with extra validators to avoid it; slasher DB would grow 5x to support it
+- [00:09:56] Potuz: keep proposer slashings to prevent equivocating-block MEV games; attester slashing limit (0 vs 1) is secondary concern
+- [00:23:50] Rough consensus: fully disable attester slashings, keep proposer slashings; framed as temporary until PQ sigs land in Izar; slasher machinery retained to gather data
+- [00:31:14] EIP-8559: extends EIP-3076 slashing-protection interchange format to add used-leaf ranges for XMSS; version bump 5→6, JSON format
+- [00:34:07] Potuz: the spec should define how vanilla clients use leaves, since operators also sign off-protocol with external tools (deposit CLI, builder auth); the interchange format may need to follow that scheme
+- [00:38:17] Lido (Dima): supports EIP-8559; TE Signer may derive leaves from timestamps (non-sequential), making range-based interchange necessary
+- [00:42:16] New deposit contract (EIP-8394) redesign: registry maps PQ pubkeys to state (unoccupied/occupied/pre-registered hash); pre-registration flow lets operator commit PoP on-chain before pool finalizes deposit, eliminating front-running
+- [00:48:23] From the H-star (Heze) fork, the end-of-block system call forwards PQ pubkeys drained from the EIP-8483 queue to the deposit contract registry as 'spent' nullifiers before sending the requests to the CL; spent keys cannot be re-registered
+- [01:01:38] Potuz: forwarding EIP-8483 keys into the new registry makes Heze dependent on the Izar deposit contract design, which will delay Heze; strongly opposed
+- [01:02:28] Potuz alternative: upload existing keys into the registry when the Izar contract is deployed (possibly with a deposit pause until then), or let pools hard-code the finite set of pre-existing keys; avoids the Heze dependency
+- [01:04:42] Dima: open to populating it at Izar, but the registry must be fully consistent (all CL-active keys marked spent); partial registry breaks pre-registration guarantees for all delegated stakers, not just Lido
+- [01:11:35] Chat side-thread: Oisín (Obol) asked for EVM access to beacon state; Potuz sketched a CL→EL request/reply over execution requests (not for Heze); Mikhail unsure it belongs in the core protocol
+- [01:24:05] Maria's analysis: dynamic fee mostly better but the complexity doesn't pay off; moving to a constant fee was a good change
+- [01:25:43] Optimal fee is 0.003 ETH ("an order of magnitude above" the current 0.0005 ETH); shorter pre-registration window (14 days vs 30) halves attacker exposure window; together they approximate dynamic-fee protection
+- [01:31:20] Pushback: 0.003 ETH = 3 ETH per 1,000 validators (Dima); attacker budgets of 10K–1M ETH deemed unrealistically high; Potuz argues attack is censorable/attributable and can be handled socially
+- [01:59:33] Rough consensus: keep current fee (0.0005 ETH) unchanged; Ben will revisit briefly on Tuesday (Dec 22) if a strong consensus for a change emerges
+
+Action items:
+- Open spec PR to apply regular consolidations before PQ consolidations at fork boundary (ethDreamer (Mark))
+- Continue deposit contract registry design discussion in Discord thread (link posted by Francesco) (Francesco Risitano (Tau) + Lido + CL/EL teams)
+
+Targets:
+- Attester/proposer slashing decision ratified — next week's call
+- Fee decision revisited — Tuesday (Dec 22), only if a strong consensus for a change emerges
+
 ## 2026-12-17 — ACDE #251 - December 17, 2026
 
 Folder: `sources/calls/acde/2026-12-17_251/` — transcript: yes, summary: yes

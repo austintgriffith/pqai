@@ -1,6 +1,6 @@
 # ERC-8499: Hash-Based Key Derivation from BIP-39
 
-https://ethereum-magicians.org/t/30375 , fetched 2026-12-17, 49 posts
+https://ethereum-magicians.org/t/30375 , fetched 2026-12-19, 50 posts
 
 johba | 2026-11-13 11:27:33 UTC | #1
 
@@ -603,6 +603,31 @@ anchupin | 2026-12-16 19:42:33 UTC | #49
 
 Sorry, forgot to attach the nickname.
 @AndrewChupin
+
+-------------------------
+
+johba | 2026-12-17 17:34:51 UTC | #50
+
+A quick update for everyone following this discussion.
+
+Andrew Kozlik from SatoshiLabs has opened [SLIP-0028](https://github.com/satoshilabs/slips/pull/2136), defining a common derivation path hierarchy across chains.
+
+I've opened a [draft PR updating ERC-8499](https://github.com/ethereum/ERCs/pull/2391) accordingly.
+
+The division of responsibilities is now:
+
+* **SLIP-0021** — symmetric key derivation
+* **SLIP-0027** — cryptographic key generation
+* **SLIP-0028** — common hierarchical key paths
+* **ERC-8499** — Ethereum-specific account types, key rotation, discovery, recovery and signer interoperability
+
+This considerably simplifies ERC-8499 and removes the need for Ethereum to maintain its own cryptographic derivation standard.
+
+The draft includes updated reference code and test vectors. It introduces a breaking change to the previous HKDF-based derivation.
+
+To software and hardware wallet developers, smart account implementers and privacy application developers: does the specification give you enough information to implement interoperable wallets and restore accounts across implementations?
+
+The PR will remain a draft while we collect feedback and SLIP-0028 is being finalized.
 
 -------------------------
 

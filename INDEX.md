@@ -1,6 +1,6 @@
 # Index
 
-Read this first, every session. It says what is known and where it lives. Last updated 2026-12-19.
+Read this first, every session. It says what is known and where it lives. Last updated 2026-12-19, after PQ-CL #11 and the Dec 17–19 EIP text changes.
 
 Keep it short. When a fact here changes, change it here and in the doc it points to.
 
@@ -18,18 +18,20 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | Hegotá | PQ only. Execution scope mostly settled Dec 17. Spec freeze aimed for Dec 29. No mainnet date; working plan says end of Q1 2027, client release early February (Eisblume log). Justin Drake warned the consensus layer may have to go first; Vitalik in the call chat: BN254 is most attackable, then BLS12-381, then secp256k1, "CL ASAP". | ACDE #251 | `docs/hegota-scope.md` |
 | Hegotá: in | Frames EIP-8141 with leanSPHINCS, EIP-7851 retire the old key, EIP-8151 ecRecover, EIP-8483 validator key registration, EIP-8163, EIP-8365, EIP-8015. All scheduled. | ACDE #251, ACDC #193 | `docs/hegota-scope.md` |
 | Hegotá: out | 20 EIPs declined Dec 17, including keyed nonces, recent roots, transaction assertions, SETCODEFROM. Also EIP-8148, RESERVOIR, CALLSTATUS. Earlier: FOCIL, EIP-8334, 8383, 8411. | ACDE #251, ACDC #193 | `docs/hegota-scope.md` |
-| Hegotá: open | A second signature scheme (SLH-DSA, ML-DSA, P-384/521): default out, final round Dec 29. Circle asked for ML-DSA-65. A Keccak-f[1600] opcode (EIP-8563): default in. SELFDESTRUCT reverts inside frame transactions; contested. | ACDE #251 | `docs/hegota-scope.md` |
+| Hegotá: open | A second signature scheme (SLH-DSA, ML-DSA, P-384/521): default out, final round Dec 29. Circle asked for ML-DSA-65. A Keccak-f[1600] opcode (EIP-8563): default in. SELFDESTRUCT reverts inside frame transactions: in the EIP text since Dec 17, still contested, EIP-4758 the fallback. Which hash is the transaction ID: the change to the signing hash was closed unmerged. | ACDE #251, EIPs #12946, #12974 | `docs/hegota-scope.md` |
+| EIP-8141 text, Dec 17–19 | Signing hash is 40 bytes of SHAKE256, not Keccak. `TXPARAM` no longer returns it. Base cost 9,000 (was 12,000). Built-in verifier signature bytes 48 gas (was 64). Still on the 5,646-byte set; the 160-bit change is an open PR. | EIPs #12954, #12958, #12966, #12919 | `docs/hegota-scope.md` |
 | Default account | A simple account for all users. Runs no contract code: it delegates to `0x8141` and the protocol checks the key in its storage (EIPs #12975, open). ERC-1271 tentative, left out of the PR. The address is **not** derived from the PQ key (Eisblume log), so it needs an EOA or a factory; MetaMask's McOso says that makes it little use (Dec 19). Same address across chains not solved yet. Signing hash 40 bytes and it becomes the transaction ID users see. RLP or SSZ decided Dec 29. | ACDE #251 (interop log), Ethlabs post | `docs/hegota-scope.md` |
-| `ecRecover` change | EIP-8151 gas lowered Dec 15: 3,000 warm, 5,900 cold. Relayed `permit` reverts for a migrated payer on devnet-0; ERC-1271 paths work. Fixes for the relayed case are drafts. | EIPs #12854, magicians 30787 | `docs/ecrecover-impact.md` |
-| Killing the old key | EIP-7851 SETSELFDELEGATE, scheduled Dec 17. EIP-8298 SETCODEFROM declined. | ACDE #251 | `docs/tech.md` |
-| Izar (was I\*) | Consensus fork. Validators move to leanXMSS. Path not chosen: pq-gasper or pq-orbit. Headliner decided in January. | ACDC #193 | `docs/forks.md` |
-| leanSPHINCS | Repo moved to 160-bit on Dec 14: 6,772-byte signature, 40-byte key, 130,687 signatures per key. EIP-8141 still has the Dec 11 set (5,646 bytes, 21,200 gas to check). Under audit. | `ethereum/lean-sphincs` #90, EIPs #12912 | `docs/implementations.md` |
-| Cost per send | Interop plan (Dec 17): price signature bytes at 48–50 gas, about 300K gas per PQ send. Not in the EIP yet. About 384K gas for a PQ send under today's EIP-8141 text; about 456K if it follows the repo to 6,772 bytes. The signature's bytes are the cost, not the check. Not measured on a devnet yet. | EIP-8141, my arithmetic | `docs/tech.md` |
+| `ecRecover` change | EIP-8151 gas lowered Dec 15: 3,000 warm, 5,900 cold. The vouch is now its own instruction, VOUCH (EIP-8565, Dec 18). Relayed `permit` reverts for a migrated payer on devnet-0; ERC-1271 paths work. Fixes for the relayed case are drafts. | EIPs #12854, #12965, magicians 30787 | `docs/ecrecover-impact.md` |
+| Killing the old key | EIP-7851 SETSELFDELEGATE, scheduled Dec 17. Since Dec 17 a new contract can run it in its constructor, so an account can start with no ECDSA key. EIP-8298 SETCODEFROM declined. | ACDE #251, EIPs #12947 | `docs/tech.md` |
+| Izar (was I\*) | Consensus fork. Validators move to leanXMSS. Path not chosen: pq-gasper or pq-orbit; orb-devnet-0 live since Dec 17. Headliner decided in January. EF calendar: April 2027 if pq-orbit, August if pq-gasper. | ACDC #193, EF plan page | `docs/forks.md` |
+| Slashing | Attester slashings off from Glamsterdam until Izar; proposer slashings stay. Agreed at PQ-CL #11 (Dec 18), to be ratified Dec 22. Registration fee kept at 0.0005 ETH. | PQ-CL #11, EIP-8560 | `docs/calls.md` |
+| leanSPHINCS | Repo moved to 160-bit on Dec 14: 6,772-byte signature, 40-byte key, 130,687 signatures per key. EIP-8141 still has the Dec 11 set (5,646 bytes, 21,200 gas to check); devnet-1 draft proposes 23,500 for the new set. Under audit; scope widened Dec 18 to quantum and multi-user security. | `ethereum/lean-sphincs` #90, EIPs #12912 | `docs/implementations.md` |
+| Cost per send | About 290K gas for a PQ send under the EIP-8141 text of Dec 19 (signature bytes at 48 gas, base 9,000; the EIP's own figure). About 345K if it follows the repo to 6,772 bytes. The signature's bytes are the cost, not the check. Not measured on a devnet yet. | EIP-8141, EIPs #12919, my arithmetic | `docs/tech.md` |
 | Security level | Vitalik proposes 160 bits for all of Ethereum, over time (Dec 14). leanSPHINCS and leanXMSS first, leanVM next (192-bit field). ACDT #106 had picked 144. ACDT #107 (Dec 14): called "the new standard", "tentative soft consensus", no objection, no formal decision. | magicians 30775, ACDT #107 | `docs/tech.md` |
 | leanXMSS | 2,264-byte signatures and 40-byte keys at 160-bit (EIP-8483, Dec 17). Without aggregation, 4K–16K attesters. | EIP-8483, ACDC #193 | `docs/tech.md` |
 | Accounts today | Two no-fork options: a leanSPHINCS smart account, or the Bunker Mode Account. Neither audited. | public repos | `docs/implementations.md` |
 | Threat | Order of attackability stated on Dec 17 (Vitalik, ACDE #251 chat): BN254, BLS12-381, secp256k1. No method public. AI labs say models found weaknesses. EF says treat BN254 as insecure; no break shown. Tornado Cash holds about $399M (Dec 10). | Drake, EF | `docs/threat.md` |
-| Wallets | leanSPHINCS seed-phrase recipe merged Dec 18 (SLIP-0010 path, lean-sphincs #117); no wallet ships it. No wallet RPC, no hardware vendor shipping it. MetaMask promises a roadmap "over the coming months" (Dec 11) and asked for a keystore in EIP-8141 (Dec 15). Ansgar asks wallets to wait for the wallet standard; a canonical PQ account is being built. Safe's backend rejects signatures over 5,000 bytes. | lean-sphincs #117, ERC-8499, Safe issue | `docs/wallets.md` |
+| Wallets | leanSPHINCS seed-phrase recipe merged Dec 18 (SLIP-0010 path, lean-sphincs #117); no wallet ships it. ERC-8499 is being rebuilt on SatoshiLabs' SLIP-0027/0028 (draft, Dec 17); the two still differ. No wallet RPC, no hardware vendor shipping it. MetaMask promises a roadmap "over the coming months" (Dec 11) and asked for a keystore in EIP-8141 (Dec 15). Ansgar asks wallets to wait for the wallet standard; a canonical PQ account is being built. Safe's backend rejects signatures over 5,000 bytes. | lean-sphincs #117, ERC-8499, Safe issue | `docs/wallets.md` |
 | Sign-in (SIWE) | Offline address recovery is wrong after migration: the old key still signs. Apps must check on chain. A wallet that answers ERC-1271 only with `HASCLAIM` cannot sign in; nothing specifies the fix. SIWE library update proposed for end of January. | Jalil Wahdat Dec 17, EIP-8141 | `docs/sign-in.md` |
 | Custody | Nobody has announced PQ signing on Ethereum. MPC can't easily do hash-based signatures. Circle plans to freeze unmigrated USDC accounts at its switch and says it needs a NIST scheme; on Dec 17 Circle asked core devs for ML-DSA-65; built-in ML-DSA is default out, decided next week. | company posts | `docs/custody.md` |
 | L2s | Each picked a different scheme. Sync-committee bridges have no plan. | L2 posts, EIP-8530 | `docs/l2s-bridges.md` |
@@ -40,11 +42,11 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 
 | Date | What |
 |---|---|
-| Dec 18 | PQ-CL #11, 14:00 UTC. Takes the attester slashing limit (EIP-8560). |
-| Dec 21 | hegota-devnet-1, with the 160-bit sets. |
 | Dec 21 | ACDT #108, 14:00 UTC. |
-| Dec 22 | ACDC #194, 14:00 UTC. A Tuesday; moved from Dec 24. A public Q&A on pq-orbit or pq-gasper was asked for here. |
-| Dec 29 | Next ACDE (a Tuesday; moved from Dec 31). Spec freeze aimed. RLP or SSZ. Final round on extra signature verifiers and EIP-8563. |
+| Dec 21–23 | hegota-devnet-1: cut Dec 21, 160-bit sets, SHAKE256 hash, VOUCH. |
+| Dec 22 | ACDC #194, 14:00 UTC. A Tuesday; moved from Dec 24. Ratify attester slashings off. A public Q&A on pq-orbit or pq-gasper was asked for here. |
+| Dec 22 | PQ-CL #12, 14:00 UTC ([pm #2352](https://github.com/ethereum/pm/issues/2352)). Same slot as ACDC #194 on the agendas. Working session; maybe the registration fee. |
+| Dec 29 | ACDE #252, 14:00 UTC ([pm #2353](https://github.com/ethereum/pm/issues/2353)). A Tuesday. Spec freeze aimed. RLP or SSZ. Final round on extra signature verifiers and EIP-8563. |
 | Jan 26, 2027 | Glamsterdam mainnet |
 
 ## Where things live
@@ -78,7 +80,7 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | `docs/open-questions.md` | What is open, what I have not verified |
 | `RESOURCES.md` | Every good source and what it is good for |
 | `sources/calls/INDEX.md` | All 32 calls since Nov 10 with decisions. Transcripts next to it. |
-| `sources/eips/` | Primary EIP texts, fetched Dec 10 |
+| `sources/eips/` | Primary EIP texts, first fetched Dec 10, refreshed by `tools/whats_new.py --save` (last Dec 19; 8560 and 8565 added) |
 | `sources/interop/` | Matt's Berlin (Eisblume) decision log, saved Dec 19 |
 | `sources/forums/` | Full text of PQ forum threads, saved by `tools/whats_new.py` when it finds one |
 | `sources/tweets/` | 26 full tweets and an index of 83 from the X search |

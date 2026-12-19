@@ -1,6 +1,6 @@
 # Hegotá scope after ACDE #251
 
-*As of 2026-12-17. ACDE #251 met on Dec 17 and settled most of the execution scope ([agenda](https://github.com/ethereum/pm/issues/2336), [recording](https://youtube.com/watch?v=5zvvIdZe5fw)).*
+*As of 2026-12-17; EIP text changes to Dec 19 added on Dec 19. ACDE #251 met on Dec 17 and settled most of the execution scope ([agenda](https://github.com/ethereum/pm/issues/2336), [recording](https://youtube.com/watch?v=5zvvIdZe5fw)).*
 
 *Source note: written from my own machine transcript of the recording, then checked on Dec 17 against [Forkcast](https://forkcast.org/calls/acde/251/)'s transcript, chat and decision list (`sources/calls/acde/2026-12-17_251/`). Times in brackets point into the YouTube recording; Forkcast's timestamps run about three minutes later.*
 
@@ -8,7 +8,8 @@
 
 - **In:** frames (EIP-8141), key registration (EIP-8483), retire-the-old-key (EIP-7851), the `ecRecover` change (EIP-8151), and a reserved opcode (EIP-8163).
 - **Out:** 20 EIPs declined in one batch, plus RESERVOIR, CALLSTATUS and EIP-8148.
-- **Left open until Dec 29 at the latest:** whether to add any signature scheme next to leanSPHINCS, a Keccak-f[1600] opcode (EIP-8563), and SELFDESTRUCT.
+- **Left open until Dec 29 at the latest:** whether to add any signature scheme next to leanSPHINCS, a Keccak-f[1600] opcode (EIP-8563), and SELFDESTRUCT. The SELFDESTRUCT ban is in the EIP text since Dec 17; EIP-4758 stays as the fallback.
+- **Since the call (Dec 17–19):** the EIP texts took most of the interop decisions. See [EIP text changes](#eip-text-changes-dec-1719).
 - **The order of attack, from the call chat (Vitalik):** BN254, then BLS12-381, then secp256k1. "CL ASAP is the main conclusion."
 - **Spec freeze** is the aim for the next ACDE, Tuesday Dec 29. No mainnet date was set.
 
@@ -124,9 +125,35 @@ Matt (lightclient) read a decision log from three days of in-person work. Pull r
 
 A worry raised: the 40-byte hash may break tools. Matt's answer: only wallets use the signing hash, and the RPC hash stays 32 bytes. Outreach is still needed. [0:29–0:31]
 
+## EIP text changes, Dec 17–19
+
+*Read from the EIP texts on Dec 19 (copies in `sources/eips/`) and the merged pull requests. All drafts.*
+
+| Change | EIP | Pull request | Status |
+|---|---|---|---|
+| Signing hash is 40 bytes of SHAKE256 (FIPS 202). The 32-byte hash is its first 32 bytes, no longer Keccak-256. | 8141 | [#12954](https://github.com/ethereum/EIPs/pull/12954) | Merged Dec 17 |
+| `TXPARAM` no longer returns the signing hash. Code asks for a signature over this transaction with an all-zero message of 32 or 40 bytes. | 8141 | [#12958](https://github.com/ethereum/EIPs/pull/12958) | Merged Dec 17 |
+| SELFDESTRUCT reverts inside frame transactions, at any depth, even to send ETH | 8141 | [#12946](https://github.com/ethereum/EIPs/pull/12946) | Merged Dec 17 |
+| Base cost 9,000, down from 12,000. The 3,000 for one ECDSA check moves into the proof frame. | 8141 | [#12966](https://github.com/ethereum/EIPs/pull/12966) | Merged Dec 18. To be benchmarked. |
+| Data cost does not count against the 100,000 verify cap | 8141 | [#12617](https://github.com/ethereum/EIPs/pull/12617) | Merged Dec 18 |
+| Signature bytes for the built-in verifiers cost 48 gas a byte, not 64. The EIP's own figure: a leanSPHINCS send drops from about 380,000 to about 290,000 gas. Biggest possible block grows about 3%. | 8141 | [#12919](https://github.com/ethereum/EIPs/pull/12919) | Merged Dec 19 |
+| SETSELFDELEGATE allowed in a constructor: a new account can start with ECDSA off | 7851 | [#12947](https://github.com/ethereum/EIPs/pull/12947) | Merged Dec 17 |
+| VOUCH instruction (`0xa5`) replaces the transient-storage vouch | 8565 (new) | [#12965](https://github.com/ethereum/EIPs/pull/12965) | Merged Dec 18 |
+| Two-part mempool limit and the canonical paymaster rule dropped | 8151 | [#12967](https://github.com/ethereum/EIPs/pull/12967) | Merged Dec 17 |
+| Contract addresses set, verifier split into its own contract | 8483 | [#12962](https://github.com/ethereum/EIPs/pull/12962) | Merged Dec 18 |
+| 160-bit leanSPHINCS (6,772 bytes, 40-byte key and message) | 8141 | [#12932](https://github.com/ethereum/EIPs/pull/12932) | **Open** |
+| Default account with the key in storage | 8141 | [#12975](https://github.com/ethereum/EIPs/pull/12975) | **Open** |
+| Public mempool v1: self-paying senders only | 8141 | [#12991](https://github.com/ethereum/EIPs/pull/12991) | **Open** |
+| The 32-byte signing hash as the transaction ID users see | 8141 | [#12974](https://github.com/ethereum/EIPs/pull/12974) | **Closed unmerged.** The text still hashes the signatures into the ID. An older alternative, [#12882](https://github.com/ethereum/EIPs/pull/12882), is open. The devnet-1 draft still lists it. |
+| SSZ encoding | 8141 | [#12845](https://github.com/ethereum/EIPs/pull/12845) | Open. Decided Dec 29. |
+| A "forward compatibility" list of what later forks may change (gas numbers, frame limit, encodings, default account) | 8141 | [#12984](https://github.com/ethereum/EIPs/pull/12984) | Open |
+| State gas replaced by reservoir gas | 8141 | [#12981](https://github.com/ethereum/EIPs/pull/12981) | Open, "draft draft" (Jochem Brouwer) |
+
+So the "Interop" table above is now mostly in the text. The ID question and the 160-bit set are not.
+
 ## Devnets
 
-- **hegota-devnet-1:** Dec 21. 160-bit leanSPHINCS and leanXMSS, so validator keys are regenerated. Small changes to SETSELFDELEGATE and to EIP-8151's gas. [0:23, 0:34]
+- **hegota-devnet-1:** cut Dec 21, launch Dec 21–23 ([draft spec](https://notes.ethereum.org/@ethpandaops/hegota-devnet-1), read Dec 19). 160-bit leanSPHINCS and leanXMSS, so validator keys are regenerated. It carries all the changes in the table above, including the open pull requests, plus VOUCH and EIP-8163. It proposes 23,500 gas to check a 160-bit leanSPHINCS signature. Not in it: SSZ, the Keccak-f opcode, the keystore. [0:23, 0:34]
 - **hegota-devnet-2:** would take any verifier or opcode approved next week.
 
 ## Timing
@@ -151,7 +178,7 @@ A worry raised: the 40-byte hash may break tools. Matt's answer: only wallets us
 
 | Date | What |
 |---|---|
-| Dec 18 | PQ-CL #11. Also takes the attester slashing limit (EIP-8560), which got no agreement on this call. |
-| Dec 21 | hegota-devnet-1 |
-| Dec 22 | ACDC #194 |
-| Dec 29 | Next ACDE. Spec freeze aimed. RLP or SSZ. Final round on the extra verifiers and EIP-8563. |
+| Dec 18 | PQ-CL #11. Done: attester slashings off until Izar, to be ratified ([calls](calls.md)). |
+| Dec 21–23 | hegota-devnet-1 |
+| Dec 22 | ACDC #194 and PQ-CL #12, both listed at 14:00 UTC |
+| Dec 29 | ACDE #252 ([pm #2353](https://github.com/ethereum/pm/issues/2353)). Spec freeze aimed. RLP or SSZ. Final round on the extra verifiers and EIP-8563. |

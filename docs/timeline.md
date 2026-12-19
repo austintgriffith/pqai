@@ -6,20 +6,26 @@ Newest first. Add a line whenever something changes.
 
 | Date | What |
 |---|---|
-| Jan 26, 2027 | Glamsterdam mainnet, penciled in |
-| Q1 2027 | Hegotá mainnet (EF preference). pq-orbit targets PQ consensus this quarter too. |
-| H1 2027 | I\* target. EF's overall PQ target. Vitalik wants a small I\* (aggregation + leanPCS) by June. |
-| Dec 22, 2026 | ACDC #194, 14:00 UTC, moved from Dec 24 ([pm #2346](https://github.com/ethereum/pm/issues/2346)) |
-| ~Dec 19, 2026 | Core devs pick the fork path for PQ accounts (Q1, Q2 or Q3) |
+| ~Dec 19, 2026 | Core devs were to pick the fork path for PQ accounts (Q1, Q2 or Q3). No public pick seen as of Dec 19. |
 | Dec 21, 2026 | ACDT #108 ([pm #2348](https://github.com/ethereum/pm/issues/2348)) |
-| Dec 18, 2026 | PQ-CL #11 ([pm #2351](https://github.com/ethereum/pm/issues/2351)) |
-| Dec 29, 2026 | Next ACDE, moved from Dec 31. Hegotá spec freeze aimed (ACDE #251) |
-| Dec 21, 2026 | hegota-devnet-1, with the 160-bit signature sets (ACDE #251; was Dec 18) |
+| Dec 21–23, 2026 | hegota-devnet-1: cut Dec 21, 160-bit signature sets, SHAKE256 signing hash, VOUCH ([draft spec](https://notes.ethereum.org/@ethpandaops/hegota-devnet-1); was Dec 18, then Dec 21) |
+| Dec 22, 2026 | ACDC #194, 14:00 UTC, moved from Dec 24 ([pm #2346](https://github.com/ethereum/pm/issues/2346)). Ratify attester slashings off. |
+| Dec 22, 2026 | PQ-CL #12, 14:00 UTC ([pm #2352](https://github.com/ethereum/pm/issues/2352)). Same slot as ACDC #194 on the agendas. |
+| Dec 29, 2026 | ACDE #252, moved from Dec 31 ([pm #2353](https://github.com/ethereum/pm/issues/2353)). Hegotá spec freeze aimed (ACDE #251). RLP or SSZ. Extra verifiers, EIP-8563. |
+| Jan 26, 2027 | Glamsterdam mainnet. Attester slashings go off at the same time, until Izar. |
+| Q1 2027 | Hegotá mainnet (EF preference; EF calendar pencils Mar 31). pq-orbit targets PQ consensus this quarter too. |
+| H1 2027 | I\* target. EF's overall PQ target. Vitalik wants a small I\* (aggregation + leanPCS) by June. EF calendar (Dec 18): Izar April 2027 if pq-orbit, August 2027 if pq-gasper. |
 
 ## December 2026
 
 | Date | What |
 |---|---|
+| Dec 19 | **Signature bytes now cost 48 gas in EIP-8141** ([EIPs #12919](https://github.com/ethereum/EIPs/pull/12919)), for proofs checked by the built-in verifiers; everything else stays at 64. With the base cost cut to 9,000 on Dec 18 ([#12966](https://github.com/ethereum/EIPs/pull/12966)), the EIP puts a leanSPHINCS send at about 290,000 gas. These docs said 384,000 (and 456,000 on the 160-bit set, now about 345,000). The Dec 17 "not in the EIP yet" note is outdated. See [cost per send](tech.md#cost-per-send). |
+| Dec 19 | ERC-8499 is being rewritten on SatoshiLabs' SLIP-0021/0027 and a new SLIP-0028 path draft ([forum](https://ethereum-magicians.org/t/erc-8499-hash-based-key-derivation-from-bip-39/30375), Dec 17). Breaks the old ERC-8499 derivation. Still differs from the lean-sphincs recipe. See [wallets](wallets.md). |
+| Dec 18 | **PQ-CL #11: attester slashings off from Glamsterdam until Izar; proposer slashings stay.** To be ratified on the next call. EIP-8560 changed the same day ([EIPs #12982](https://github.com/ethereum/EIPs/pull/12982)); it was a cap of one validator per slashing. Registration fee kept at 0.0005 ETH (an analysis put the best fee at 0.003). Potuz opposes tying Hegotá's consensus fork to the Izar deposit contract. See [calls](calls.md). |
+| Dec 18 | **VOUCH instruction, EIP-8565** ([EIPs #12965](https://github.com/ethereum/EIPs/pull/12965)): opcode `0xa5`, lasts the whole transaction, replaces the transient-storage vouch in EIP-8151. EIP-8483 gets its contract addresses and a separate leanXMSS verifier ([#12962](https://github.com/ethereum/EIPs/pull/12962)). leanSPHINCS audit scope widened to quantum and multi-user security ([lean-sphincs #135](https://github.com/ethereum/lean-sphincs/pull/135)); the verifier now takes exactly 7,108 bytes of calldata and runs in about 80,800 gas. |
+| Dec 17 | **EIP-8141 signing hash is now SHAKE256** ([EIPs #12954](https://github.com/ethereum/EIPs/pull/12954)): 40 bytes, and the first 32 are no longer the Keccak-256 hash. Was the first 40 bytes of the Keccak sponge (Dec 15). `TXPARAM` stops returning it ([#12958](https://github.com/ethereum/EIPs/pull/12958)). The SELFDESTRUCT ban is in the text ([#12946](https://github.com/ethereum/EIPs/pull/12946)). EIP-7851 allows SETSELFDELEGATE in a constructor ([#12947](https://github.com/ethereum/EIPs/pull/12947)). EIP-8151 drops its two-part mempool limit ([#12967](https://github.com/ethereum/EIPs/pull/12967)). Making the signing hash the transaction ID ([#12974](https://github.com/ethereum/EIPs/pull/12974)) was closed unmerged. See [scope](hegota-scope.md#eip-text-changes-dec-1719). |
+| Dec 17 | orb-devnet-0 launched, testing pq-orbit from genesis, and finalizes (EF plan page). Izar added to the consensus specs on Dec 16 as a shared base for both paths. |
 | Dec 19 | Matt's [Eisblume decision log](https://hackmd.io/@matt/eisblume-decision-log) is public. The default account does **not** derive an address from the PQ key; the key sits in storage. Keystore needs wallets covering ~80% of users, answer in 1–2 weeks. Public mempool v1: self-paying senders only ([EIPs #12991](https://github.com/ethereum/EIPs/pull/12991)). Working timeline: Hegotá end of Q1 2027, client release early February. Ryan McOso (MetaMask) [argues](../sources/tweets/2026-12-19-mcoso_-leansphincs-eoa-address.md) the default account adds little without a PQ-key address. See [scope](hegota-scope.md). |
 | Dec 18 | **leanSPHINCS seed-phrase recipe merged** ([lean-sphincs #117](https://github.com/ethereum/lean-sphincs/pull/117)): SLIP-0010 hardened path `m/44'/1272979177'/account'/0'/index'`, 24 words. Not ERC-8499. See [wallets](wallets.md). |
 | Dec 17 | Default account EIP text opened ([EIPs #12975](https://github.com/ethereum/EIPs/pull/12975)): accounts delegate to `0x8141`, key in storage, set-key step. ERC-1271 left out for now. |

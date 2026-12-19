@@ -1,6 +1,6 @@
 # Quantum Recoverability, Formally Verified in Lean
 
-https://ethresear.ch/t/26324 , fetched 2026-12-17, 12 posts
+https://ethresear.ch/t/26324 , fetched 2026-12-19, 13 posts
 
 dhsorens | 2026-12-03 10:18:12 UTC | #1
 
@@ -236,6 +236,12 @@ thanks @bernalli, rebased on main after #8 and opened it: https://github.com/gla
 make reproduce passes on the rebased branch: 170 vectors, 510 executed, 627 replayed, 393 adapter-declined rows, 0 unexplained disagreements, and a second run leaves every report unchanged. with isolate=true the numbers held: GlauxPure pays 773,235 to 895,170 execution gas on the 30 flips on both prague and osaka, vs 826,860 for the valid call, so still no early exit. 
 
 the eip-8538 export is now 98 calls with 92 distinct inputs, and the schema consts and test asserts follow.
+
+-------------------------
+
+Lara | 2026-12-19 12:30:57 UTC | #13
+
+You mentioned adding Rust-level verification with Aeneas. Do you see a path to bridge or reuse the Aeneas invariants/postconditions to help shrink or automate the 333k lines of Lean at the bytecode level especially Layers 2–4 , or are the two efforts strictly separate right now?
 
 -------------------------
 

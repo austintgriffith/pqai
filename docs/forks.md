@@ -1,6 +1,6 @@
 # The forks
 
-*As of 2026-12-17. Hegotá's execution scope was mostly settled on Dec 17 (ACDE #251, see [scope](hegota-scope.md)). Everything after Hegotá is a rough estimate.*
+*As of 2026-12-17; Dec 18–19 updates added. Hegotá's execution scope was mostly settled on Dec 17 (ACDE #251, see [scope](hegota-scope.md)). Everything after Hegotá is a rough estimate.*
 
 Main source: [pq.ethereum.org/plan](https://pq.ethereum.org/plan/) (updated Dec 10), which follows strawmap.org (Nov 27 revision) and the EF's PQAI #2 post (Dec 8).
 
@@ -10,7 +10,7 @@ Main source: [pq.ethereum.org/plan](https://pq.ethereum.org/plan/) (updated Dec 
 |---|---|---|---|
 | **Glamsterdam** | Jan 26, 2027 (kept at ACDC #193, Dec 10) | None | On Sepolia since Oct 6. Hoodi on Dec 15. |
 | **Hegotá** | Q1 2027 (EF's preference) | PQ accounts via Frames + leanSPHINCS. Validators pre-register PQ keys. | Execution scope mostly settled Dec 17 ([scope](hegota-scope.md)). Spec freeze aimed for Dec 29. |
-| **I\*** (consensus half named **Izar**, Dec 10) | H1 2027 (target) | Validators sign with leanXMSS. PQ blobs. Signature aggregation. | Design open |
+| **I\*** (consensus half named **Izar**, Dec 10) | H1 2027 (target). EF calendar, Dec 18: April 2027 if pq-orbit, August 2027 if pq-gasper. | Validators sign with leanXMSS. PQ blobs. Signature aggregation. | Design open |
 | **J\*** | No date | ECDSA retired. Hash-based L1. | Far out |
 | K\* and later | No date | Blob transaction removal, maybe more | Uncertain |
 
@@ -56,7 +56,7 @@ Status letters below are from [Forkcast](https://forkcast.org/pqai/) (Dec 10): S
 
 **Consensus side of Hegotá** (ACDT #106): key pre-registration (8483), no new 0x00 withdrawal credentials, and removing eth1 data (8015). Small on purpose.
 
-**Devnets:** hegota-devnet-0 (first joint devnet). Target was Dec 11; it launched Dec 14 with 100% participation, running frame transactions and frame fuzzers (ACDT #107). It runs the old 144-bit signature sets. hegota-devnet-1 is set for Dec 21 with the 160-bit sets (ACDE #251; it was aimed at Dec 18); Barnabas hopes it is the mainnet spec. A devnet-2 is expected for final gas values. Daisugi (PQ user transactions with aggregation): shutting it down was suggested at ACDT #105; the EF site still listed it as live on Dec 10. bogota-devnet-3 was skipped.
+**Devnets:** hegota-devnet-0 (first joint devnet). Target was Dec 11; it launched Dec 14 with 100% participation, running frame transactions and frame fuzzers (ACDT #107). It runs the old 144-bit signature sets. hegota-devnet-1 is cut Dec 21 and launches Dec 21–23 with the 160-bit sets ([draft spec](https://notes.ethereum.org/@ethpandaops/hegota-devnet-1), Dec 19; it was aimed at Dec 18); Barnabas hopes it is the mainnet spec. The draft calls the two halves Bogota (execution) and Heze (consensus). A devnet-2 is expected for final gas values. Daisugi (PQ user transactions with aggregation): shutting it down was suggested at ACDT #105; the EF site still listed it as live on Dec 10. bogota-devnet-3 was skipped.
 
 **Timing:** EF favors Q1 2027 mainnet. Ethlabs says March/April at the latest. At ACDT #106 the range debated was end of Q1 to May or June, with no agreement.
 
@@ -131,6 +131,14 @@ The EF plan page (Dec 10) names decoupled consensus the leading candidate for I\
 
 ACDC #193 named the consensus upgrade Izar on Dec 10. The execution half has no name yet. Its headliner gets decided in January.
 
+**Dec 16–19:**
+
+- The consensus specs added Izar as a shared base for both pq-gasper and pq-orbit ([commit](https://github.com/ethereum/consensus-specs/commit/16d41698f890079bacc7e7f8e3b37661b4c55e67), EF plan page Dec 16). The choice is still open.
+- orb-devnet-0, testing pq-orbit from genesis, launched Dec 17 and finalizes ([explorer](https://dora.orb-devnet-0.ethpandaops.io/), EF plan page).
+- The EF calendar (Dec 18) pencils Izar at April 2027 if pq-orbit wins, August 2027 if pq-gasper. Targets, not decisions.
+- **Attester slashings are off from Glamsterdam until Izar** (PQ-CL #11, Dec 18; EIP-8560). Izar turns them back on, once validators sign with leanXMSS. Ratification is due on the next consensus call.
+- A new deposit contract for Izar (EIP-8394) is being designed against front-running by staking pool operators. Feeding it keys from Hegotá's registration was opposed by Potuz as a risk to Hegotá's date ([calls](calls.md)).
+
 Target H1 2027. Aggregation depends on leanVM. Under pq-orbit, validator signatures would ship without it.
 
 - **leanXMSS attestations.** Validators sign with hash-based signatures, aggregated by leanVM proofs. Replaces BLS. Validators without a registered PQ key are exited at the fork (PQ-CL #2, Nov 18).
@@ -141,7 +149,7 @@ Target H1 2027. Aggregation depends on leanVM. Under pq-orbit, validator signatu
 
 This is Ethlabs' "pqai-scaled".
 
-**Vitalik wants a small, fast I\*.** "We should sprint an I\* containing just EIP-8288 with leanPCS and maybe one or two other tiny things and get that on mainnet by June." His reason is privacy protocols, which just lost BN254. leanPCS makes post-quantum ZK proofs cheap to verify onchain. Toni Wahrstätter (Dec 8) called keyed nonces (EIP-8250) and recent roots (EIP-8272) "lined up" for privacy apps. Both are out of hegota-devnet-0 and may be dropped on Dec 17 ([Hegotá scope](hegota-scope.md)).
+**Vitalik wants a small, fast I\*.** "We should sprint an I\* containing just EIP-8288 with leanPCS and maybe one or two other tiny things and get that on mainnet by June." His reason is privacy protocols, which just lost BN254. leanPCS makes post-quantum ZK proofs cheap to verify onchain. Toni Wahrstätter (Dec 8) called keyed nonces (EIP-8250) and recent roots (EIP-8272) "lined up" for privacy apps. Both were declined for Hegotá on Dec 17 ([Hegotá scope](hegota-scope.md)).
 
 ## J\* — post-quantum by default
 

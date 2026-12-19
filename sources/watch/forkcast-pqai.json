@@ -1,318 +1,17 @@
 {
- "decisions": [
-  {
-   "call": {
-    "label": "ACDE #249",
-    "path": "acde/249",
-    "url": "/calls/acde/249/"
-   },
-   "concerns": [
-    "walletDevs",
-    "appDevs",
-    "layer2s",
-    "toolingInfra"
-   ],
-   "detail": "EIP-8141 is the Hegotá headliner (ACDE #245). At ACDE #249, replacing frames with a single built-in post-quantum transaction type was dropped for lack of support.",
-   "status": "decided",
-   "title": "Frame transactions are the vehicle"
-  },
-  {
-   "call": {
-    "label": "ACDT #105",
-    "path": "acdt/105",
-    "url": "/calls/acdt/105/"
-   },
-   "concerns": [
-    "walletDevs",
-    "toolingInfra"
-   ],
-   "detail": "Of four designs for carrying post-quantum signatures in a frame transaction, the PROOF frame was selected for the next devnet, with leanSPHINCS, unaggregated.",
-   "status": "decided",
-   "title": "PROOF frames carry the signature, on the next devnet"
-  },
-  {
-   "call": {
-    "label": "ACDT #106",
-    "path": "acdt/106",
-    "url": "/calls/acdt/106/"
-   },
-   "concerns": [
-    "walletDevs",
-    "toolingInfra"
-   ],
-   "detail": "leanSPHINCS is what the devnets implement. Its parameters were set on 2026-12-09, published with a Lean 4 specification in ethereum/lean-sphincs, and its first audit began the same day; the scheme may still change if the audit finds a security issue. Signatures are 5,646 bytes at 143-bit security. Adding a NIST scheme (SLH-DSA or ML-DSA) to the minimal fork was raised and met pushback; no change was made.",
-   "status": "open",
-   "title": "Which signature scheme"
-  },
-  {
-   "call": {
-    "label": "ACDT #105",
-    "path": "acdt/105",
-    "url": "/calls/acdt/105/"
-   },
-   "concerns": [
-    "walletDevs",
-    "layer2s"
-   ],
-   "detail": "Aggregation (EIP-8288) is not expected for Hegotá.",
-   "status": "open",
-   "title": "Whether aggregation ships in Hegotá"
-  },
-  {
-   "call": {
-    "label": "PQ-EL #1",
-    "path": "pqel/001",
-    "url": "/calls/pqel/001/"
-   },
-   "concerns": [
-    "walletDevs",
-    "appDevs",
-    "toolingInfra"
-   ],
-   "detail": "At PQ-EL Breakout #1, SETSELFDELEGATE (EIP-7851) replaced SETCODEFROM (EIP-8298) as the candidate, with no veto. EIP-7851 was declined for Hegotá in September, so including it means reverting that decision at an All Core Devs call. A ban on reaching SETSELFDELEGATE through DELEGATECALL (EIPs PR 12858) is not in hegota-devnet-0 and is open for ecosystem input before the next devnet.",
-   "status": "open",
-   "title": "Which migration mechanism ships in Hegotá"
-  },
-  {
-   "call": {
-    "label": "PQ-EL #1",
-    "path": "pqel/001",
-    "url": "/calls/pqel/001/"
-   },
-   "concerns": [
-    "walletDevs",
-    "appDevs",
-    "layer2s"
-   ],
-   "detail": "EIP-8151 stays in the devnet scope; whether it ships is open. An analysis presented at ACDT #106 warned that it would break non-upgradeable contracts that hold value, through calls that hardcode the gas for ecrecover and through the changed return value. The gas repricing is the confirmed problem; the return behaviour may be adjustable. Two changes to the EIP are proposed. A way for a migrated account to authorize single signatures (EIPs PR 12862) was accepted into hegota-devnet-0 at PQ-EL Breakout #1, unless clients object within 24 hours. A lower gas cost for calls that hardcode it (EIPs PR 12854) was not decided.",
-   "status": "open",
-   "title": "Whether the ecrecover restriction ships in Hegotá"
-  },
-  {
-   "call": {
-    "label": "ACDT #106",
-    "path": "acdt/106",
-    "url": "/calls/acdt/106/"
-   },
-   "concerns": [
-    "walletDevs",
-    "appDevs",
-    "layer2s",
-    "toolingInfra"
-   ],
-   "detail": "Still open. At ACDT #106 there was broad support for limiting the next devnets to what the post-quantum transition needs: on the execution side frames (EIP-8141), a migration mechanism (EIP-7851, which replaced EIP-8298 at PQ-EL Breakout #1) and the ecrecover change (EIP-8151); on the consensus side pre-registration (EIP-8483). The first joint devnet, hegota-devnet-0, has that scope and targets 2026-12-11; bogota-devnet-3 is cancelled. FOCIL (EIP-7805) was declined for Hegotá at ACDC #193. Fork timing was debated without agreement, from the end of Q1 2027 to May or June. Final scope is due at ACDE on 2026-12-17 (PQ-EL #1).",
-   "status": "open",
-   "title": "Hegotá scope"
-  },
-  {
-   "call": {
-    "label": "PQ-CL #1",
-    "path": "pqcl/001",
-    "url": "/calls/pqcl/001/"
-   },
-   "concerns": [
-    "stakersNodes"
-   ],
-   "detail": "In the PQ-CL breakout's design, post-quantum material is registered by the execution address in the withdrawal credentials; signing with the validator key was rejected. EIP-8483 restricts registration to 0x02 validators; at PQ-CL #8 that was questioned, since Lido's permissionless CSM validators are 0x01.",
-   "status": "decided",
-   "title": "Registration is signed by the withdrawal credentials"
-  },
-  {
-   "call": {
-    "label": "PQ-CL #2",
-    "path": "pqcl/002",
-    "url": "/calls/pqcl/002/"
-   },
-   "concerns": [
-    "stakersNodes"
-   ],
-   "detail": "In the breakout's design, an unregistered validator is exited when consensus moves to post-quantum signatures, with a withdrawal delay of 16,384 epochs.",
-   "status": "decided",
-   "title": "Validators that do not register are exited at the switch"
-  },
-  {
-   "call": {
-    "label": "PQ-CL #7",
-    "path": "pqcl/007",
-    "url": "/calls/pqcl/007/"
-   },
-   "concerns": [
-    "stakersNodes"
-   ],
-   "detail": "From devnet 3 on, the devnets use a single-layer XMSS tree with a 2^32 lifetime; the two-layer design is dropped. Slot-indexed leaf checks are removed, so DVT operators may use their own leaf counters.",
-   "status": "decided",
-   "title": "Single-layer XMSS on the devnets"
-  },
-  {
-   "call": {
-    "label": "PQ-CL #8",
-    "path": "pqcl/008",
-    "url": "/calls/pqcl/008/"
-   },
-   "concerns": [
-    "stakersNodes"
-   ],
-   "detail": "A freeze of leanXMSS, at least of its shape, was aimed for 2026-12-08, with a release (PQ-CL #8). The spec is at 144-bit security, with a single-layer tree (ACDT #106).",
-   "status": "open",
-   "title": "XMSS signature parameters"
-  },
-  {
-   "call": {
-    "label": "ACDC #193",
-    "path": "acdc/193",
-    "url": "/calls/acdc/193/"
-   },
-   "concerns": [
-    "stakersNodes"
-   ],
-   "detail": "ACDC #193 went through the consensus-side EIPs. Scheduled for Hegotá: post-quantum material registration (EIP-8483, moved straight from proposed to scheduled), no new 0x00 validators (EIP-8365; deposits to 0x00 credentials after the fork are burnt) and removal of the deposit and eth1 data fields (EIP-8015, which stays scheduled). Declined: FOCIL (EIP-7805), bundled attestation propagation (EIP-8334), the reduced block retention window (EIP-8383) and fast execution payload broadcast (EIP-8411). The custom sweep threshold (EIP-8148) stays considered, pending a decision on the fate of 0x01 validators.",
-   "status": "open",
-   "title": "Consensus-side Hegotá scope"
-  },
-  {
-   "call": {
-    "label": "ACDC #193",
-    "path": "acdc/193",
-    "url": "/calls/acdc/193/"
-   },
-   "concerns": [
-    "stakersNodes"
-   ],
-   "detail": "At ACDC #193 PQ-Orbit, which grew out of the fast path proposed at PQ-CL #8, was presented as an alternative to post-quantum Gasper that removes the leanVM dependency. Without aggregation, block size caps the attesting set at a few thousand validators (4,000 to 16,000 were floated). That set would be a stable core of the largest-stake validators plus a smaller orbit of other validators rotated in every epoch. All validators would still propose blocks. The presentation ruled out post-quantum decoupled consensus for the near term. No decision was made: post-quantum Gasper and PQ-Orbit both remain open, with spec and devnet work continuing. The next ACDC is on 2026-12-22.",
-   "status": "open",
-   "title": "Which consensus design, and when it ships"
-  },
-  {
-   "call": {
-    "label": "PQ-CL #6",
-    "path": "pqcl/006",
-    "url": "/calls/pqcl/006/"
-   },
-   "concerns": [
-    "stakersNodes"
-   ],
-   "detail": "Three alternative ways to propagate aggregation proofs are being compared against gossipsub, by simulation and on the devnets.",
-   "status": "open",
-   "title": "Whether gossipsub can carry the proofs"
-  },
-  {
-   "call": {
-    "label": "ACDT #106",
-    "path": "acdt/106",
-    "url": "/calls/acdt/106/"
-   },
-   "concerns": [
-    "stakersNodes"
-   ],
-   "detail": "The CL session agreed not to raise the consolidation churn in Glamsterdam, a way to move stake to 0x02 validators faster; it is deferred to Hegotá or to the pre-registration path. The joint session deferred the formal decision.",
-   "status": "open",
-   "title": "Whether Glamsterdam keeps its consolidation limits"
-  },
-  {
-   "call": {
-    "label": "ACDC #193",
-    "path": "acdc/193",
-    "url": "/calls/acdc/193/"
-   },
-   "concerns": [
-    "stakersNodes"
-   ],
-   "detail": "ACDC #193 agreed in principle to limit or disable attester slashings by soft fork, shipped as a default-on flag in Glamsterdam releases, on the concern that one broken BLS key could be used to forge a slashing of the whole validator set. Proposer slashings are unaffected. The cap (0, 512 or another number) is to be decided before the end of the year, and an EIP is to be written.",
-   "status": "open",
-   "title": "Whether to disable slashings"
-  },
-  {
-   "call": {
-    "label": "PQTS #18",
-    "path": "pqts/018",
-    "url": "/calls/pqts/018/"
-   },
-   "concerns": [
-    "toolingInfra"
-   ],
-   "detail": "The signatures breakout remains committed to hash-based signatures for L1. Falcon is tracked for ecosystem awareness only.",
-   "status": "decided",
-   "title": "Hash-based signatures for L1 accounts"
-  },
-  {
-   "call": {
-    "label": "PQTS #14",
-    "path": "pqts/014",
-    "url": "/calls/pqts/014/"
-   },
-   "concerns": [
-    "appDevs",
-    "toolingInfra"
-   ],
-   "detail": "No cryptographic precompile (ML-DSA, Falcon) is to be shipped. The ML-DSA precompile, EIP-8355, was declined for Hegotá at ACDE #247.",
-   "status": "decided",
-   "title": "No signature-verification precompile"
-  },
-  {
-   "call": {
-    "label": "PQTS #18",
-    "path": "pqts/018",
-    "url": "/calls/pqts/018/"
-   },
-   "concerns": [
-    "toolingInfra"
-   ],
-   "detail": "How many signatures one key can produce. The parameters set on 2026-12-09 allow 340,000 signatures per key for standard users and 32,610,000 for automated users. A larger lifetime costs performance on constrained hardware and in MPC signing. The parameters are under audit and may still change for security reasons.",
-   "status": "decided",
-   "title": "leanSPHINCS key lifetime"
-  },
-  {
-   "call": {
-    "label": "Frame Transaction Breakout #5",
-    "path": "aa/005",
-    "url": "/calls/aa/005/"
-   },
-   "concerns": [
-    "toolingInfra"
-   ],
-   "detail": "Library feedback at the frames breakout: the JSON-RPC for frame transactions is underspecified, with gas estimation, transaction filling and simulation missing. RPC behaviour was later reported as inconsistent across clients (Frame Transaction Breakout #7).",
-   "status": "open",
-   "title": "JSON-RPC for frame transactions"
-  },
-  {
-   "call": {
-    "label": "ACDT #106",
-    "path": "acdt/106",
-    "url": "/calls/acdt/106/"
-   },
-   "concerns": [
-    "appDevs"
-   ],
-   "detail": "No call has settled this. An analysis presented at ACDT #106 warned that EIP-8151 would break non-upgradeable contracts that hold value, where they hardcode the gas for ecrecover or rely on its return value. At PQ-EL Breakout #1, a way for a migrated account to authorize single signatures (EIPs PR 12862) went into hegota-devnet-0 unless clients object; a lower gas cost for calls that hardcode it (EIPs PR 12854) is undecided.",
-   "status": "open",
-   "title": "How contracts with hardcoded ecrecover are upgraded"
-  },
-  {
-   "call": {
-    "label": "PQ-CL #6",
-    "path": "pqcl/006",
-    "url": "/calls/pqcl/006/"
-   },
-   "concerns": [
-    "layer2s"
-   ],
-   "detail": "On the post-quantum consensus devnets, blobs still use KZG proofs, which are not hash-based.",
-   "status": "open",
-   "title": "Blobs still use KZG"
-  }
- ],
  "fork": "Hegota",
  "forkLabel": "Hegotá",
- "lastUpdated": "2026-12-11",
+ "lastUpdated": "2026-12-18",
  "stakeholders": [
   {
    "key": "walletDevs",
    "label": "Wallet Developers",
    "url": "/pqai/?view=walletDevs",
    "view": {
-    "callNote": "Final Hegotá scope is due at ACDE on Thursday, December 17.",
+    "callNote": "A Hegotá spec freeze is targeted for the next ACDE, on 2026-12-29; it is not guaranteed (ACDE #251).",
     "callTypes": [
      "acde",
+     "acdc",
      "acdt",
      "pqel",
      "pqts",
@@ -324,7 +23,8 @@
        8141
       ],
       "horizon": "next",
-      "text": "An account's own code would decide what makes its transaction valid, so the account could change its validation logic as threats change. leanSPHINCS, a hash-based scheme, is the main candidate; its parameters are set and under audit. The signature would ride in its own frame and be verified outside the EVM. Each transaction would carry its full signature: about 5.6 KB, against 65 bytes for ECDSA.",
+      "note": "The default account is to be a simple account any user can delegate to, with ERC-1271 support. The transaction signature hash becomes 40 bytes; SSZ or RLP encoding is deferred to the next ACDE (ACDE #251).",
+      "text": "An account's own code would decide what makes its transaction valid, so the account could change its validation logic as threats change. leanSPHINCS, a hash-based scheme, is what the devnets implement. The signature would ride in its own frame and be verified outside the EVM. Each transaction would carry its full signature: 6,772 bytes at 160-bit security, against 65 bytes for ECDSA.",
       "title": "Validation in account code, with a post-quantum signature"
      },
      {
@@ -332,7 +32,6 @@
        7851
       ],
       "horizon": "next",
-      "note": "EIP-7851 replaced SETCODEFROM (EIP-8298) in the devnet scope at PQ-EL Breakout #1. Final scope is due at ACDE on 2026-12-17.",
       "text": "An existing EOA would keep its address. It would delegate to deployed wallet code and permanently retire its ECDSA key; the wallet code could change the delegation later.",
       "title": "Keep your address, retire the key"
      },
@@ -341,9 +40,27 @@
        8151
       ],
       "horizon": "next",
-      "note": "Core devs pushed back at ACDE #250: a fast fork may not give apps that rely on ecrecover time to adapt.",
+      "note": "An account can still vouch for a specific signature during its own transaction, and ecrecover then returns its address. ACDE #251 recorded notable wallet and app impact on flows that rely only on ecrecover, and asked affected wallets and apps to review and reach out early.",
       "text": "ecrecover would no longer return the address of an account that has adopted regular code; a 7702 delegation alone does not count. Contracts that authorize through ecrecover would stop accepting the old key.",
       "title": "Retired key stops working with ecrecover"
+     },
+     {
+      "eips": [
+       8562
+      ],
+      "horizon": "open",
+      "note": "A final round of decisions was announced for the following week (ACDE #251).",
+      "text": "A PROOF frame can name either a contract or a native verifier, built into the protocol at a reserved address, to check a signature. Native verifiers for schemes other than leanSPHINCS are proposed: SLH-DSA (EIP-8562), with ML-DSA-44 and P-384/P-521 as drafts. They are proposed for Hegotá and out by default.",
+      "title": "Native verifiers for other signature schemes"
+     },
+     {
+      "eips": [
+       8563
+      ],
+      "horizon": "open",
+      "note": "Default in for Hegotá but not yet scheduled, pending its EIP and implementation (ACDE #251).",
+      "text": "A Keccak-f[1600] permutation opcode would make Keccak-based signature schemes, such as SLH-DSA, cheaper to verify in contract code, at any security level.",
+      "title": "A Keccak-f opcode"
      },
      {
       "eips": [
@@ -355,7 +72,7 @@
       "title": "One proof per block"
      }
     ],
-    "directionSub": "What the EIPs under discussion would change for an account.",
+    "directionSub": "What the Hegotá EIPs make possible for an account.",
     "eips": [
      {
       "id": 8141,
@@ -370,27 +87,37 @@
       "role": "Retire the key for ecrecover"
      },
      {
+      "id": 8562,
+      "role": "Native verifiers for other schemes in PROOF frames"
+     },
+     {
+      "id": 8563,
+      "role": "Keccak-f permutation opcode"
+     },
+     {
       "id": 8288,
       "role": "Aggregate post-quantum signatures into one proof per block"
      }
     ],
     "goals": [
-     "Move accounts off ECDSA over secp256k1, the signature scheme every EOA depends on today.",
-     "Leave each account able to change how it is validated, as threats change."
+     "Prepare a path for users to switch from an existing EOA to a frame account.",
+     "Prepare for frame accounts that sign with a post-quantum signature algorithm."
     ],
-    "reviews": [
+    "resources": [
      {
-      "href": "https://github.com/ethereum/EIPs/pull/12845",
-      "label": "SSZ tree hashes for the EIP-8141 signing hash (EIPs PR 12845)",
-      "why": "Standard SHA-256 SSZ for the signing hash. Decided on Discord after PQ-EL #1: it goes into hegota-devnet-1, not hegota-devnet-0."
+      "href": "https://github.com/ethereum/lean-sphincs",
+      "label": "leanSPHINCS repository",
+      "note": "The current parameters, at 160-bit security; signing can already be benchmarked against them, though they may still change before they are locked down. hegota-devnet-0 runs the earlier 144-bit parameters; the 160-bit upgrade comes with hegota-devnet-1."
      },
      {
-      "href": "https://ethereum-magicians.org/t/eip-7851-code-controlled-eoa-delegation/22344",
-      "label": "SETSELFDELEGATE, EIP-7851 (forum thread)"
+      "href": "https://github.com/kassandraoftroy/lean-account",
+      "label": "lean-account repository",
+      "note": "An experimental draft of the canonical post-quantum account that the EF, Ethlabs and wallet teams are building, so wallets have one simple, audited account to integrate. Discussed in #pq-wallets on the Eth R&D Discord."
      }
     ],
     "steps": [
-     "hegota-devnet-0"
+     "hegota-devnet-0",
+     "hegota-devnet-1"
     ]
    }
   },
@@ -399,9 +126,10 @@
    "label": "App Developers",
    "url": "/pqai/?view=appDevs",
    "view": {
-    "callNote": "Final Hegotá scope is due at ACDE on Thursday, December 17.",
+    "callNote": "A Hegotá spec freeze is targeted for the next ACDE, on 2026-12-29; it is not guaranteed (ACDE #251).",
     "callTypes": [
      "acde",
+     "acdc",
      "pqel",
      "acdt"
     ],
@@ -419,12 +147,12 @@
        8151
       ],
       "horizon": "next",
-      "note": "Contested at ACDE #250, with no decision. An opt-in variant was raised at the same call.",
-      "text": "One proposal: ecrecover would stop returning the address of an account that has adopted code. A contract whose only authorisation path is ecrecover, an immutable permit implementation for example, would stop accepting that account.",
-      "title": "Restricting ecrecover for migrated accounts"
+      "note": "Scheduled at ACDE #251, which urged app developers to review it for breakage.",
+      "text": "ecrecover would stop returning the address of an account that has adopted code, unless the account vouches for that specific signature during its own transaction. A contract whose only authorisation path is ecrecover, an immutable permit implementation for example, would stop accepting that account otherwise.",
+      "title": "ecrecover is restricted for migrated accounts"
      }
     ],
-    "directionSub": "The question for contracts, and the proposals on the table.",
+    "directionSub": "What the Hegotá EIPs would change for contracts.",
     "eips": [
      {
       "id": 8141,
@@ -440,17 +168,19 @@
      }
     ],
     "goals": [
-     "Move away from secp256k1.",
+     "Keep contracts usable by accounts that have retired their ECDSA key.",
      "Find an upgrade path for contracts that have ecrecover hardcoded."
     ],
-    "reviews": [
+    "resources": [
      {
-      "href": "https://ethereum-magicians.org/t/eip-8151-account-code-restricted-ecrecover/27690",
-      "label": "EIP-8151, ecrecover restriction (forum thread)"
+      "href": "https://github.com/ethereum/pq-chain-analysis",
+      "label": "pq-chain-analysis repository",
+      "note": "Findings on contracts exposed to the ecrecover change, with a page for checking a contract (PQAI Community Call #1)."
      }
     ],
     "steps": [
-     "hegota-devnet-0"
+     "hegota-devnet-0",
+     "hegota-devnet-1"
     ]
    }
   },
@@ -459,9 +189,10 @@
    "label": "Layer 2s",
    "url": "/pqai/?view=layer2s",
    "view": {
-    "callNote": "Final Hegotá scope is due at ACDE on Thursday, December 17.",
+    "callNote": "A Hegotá spec freeze is targeted for the next ACDE, on 2026-12-29; it is not guaranteed (ACDE #251).",
     "callTypes": [
      "acde",
+     "acdc",
      "pqel",
      "acdt"
     ],
@@ -480,8 +211,7 @@
        8151
       ],
       "horizon": "next",
-      "note": "Contested at ACDE #250, with no decision.",
-      "text": "Under the proposed restriction, ecrecover would read the recovered account's code and stop being a pure function of its inputs. A fault proof system that takes the result from the L1 precompile could be wrong when L1 and L2 state differ; an L2 adopting the EIP would apply the check against its own state.",
+      "text": "Under the restriction, ecrecover would read the recovered account's code and stop being a pure function of its inputs. A fault proof system that takes the result from the L1 precompile could be wrong when L1 and L2 state differ; an L2 adopting the EIP would apply the check against its own state.",
       "title": "ecrecover would depend on account state"
      },
      {
@@ -494,7 +224,7 @@
       "title": "One proof per block"
      }
     ],
-    "directionSub": "What the EIPs under discussion would change for a rollup.",
+    "directionSub": "What the Hegotá EIPs would change for a rollup.",
     "eips": [
      {
       "id": 8141,
@@ -513,14 +243,10 @@
      "Move blob commitments away from KZG.",
      "Keep accounts interoperable between L1 and L2 for users."
     ],
-    "reviews": [
-     {
-      "href": "https://ethereum-magicians.org/t/eip-8151-account-code-restricted-ecrecover/27690",
-      "label": "EIP-8151, ecrecover restriction (forum thread)"
-     }
-    ],
+    "resources": [],
     "steps": [
-     "hegota-devnet-0"
+     "hegota-devnet-0",
+     "hegota-devnet-1"
     ]
    }
   },
@@ -529,6 +255,7 @@
    "label": "Stakers & Node Operators",
    "url": "/pqai/?view=stakersNodes",
    "view": {
+    "callNote": "The next ACDC is on 2026-12-22. It is expected to ratify disabling attester slashings from Glamsterdam until Izar, a guard against BLS keys being broken; proposer slashings stay (PQ-CL #11).",
     "callTypes": [
      "pqcl",
      "acdc",
@@ -536,53 +263,61 @@
     ],
     "direction": [
      {
-      "alternatives": [
-       8450
-      ],
       "eips": [
        8483
       ],
       "horizon": "next",
-      "text": "The execution address in a validator's withdrawal credentials would commit post-quantum material for that validator: a leanXMSS public key, with a proof of possession, and 32 bytes intended for VRF data. The material would stay unused until a later fork.",
+      "text": "The execution address in a validator's withdrawal credentials would commit post-quantum material for that validator: a leanXMSS public key, with a proof of possession. A registration request carries a single 80-byte field, holding either the post-quantum data or a target public key (PQ-CL #10), and costs a fixed 0.0005 ETH fee, which PQ-CL #11 kept. The material would stay unused until a later fork.",
       "title": "Register post-quantum material"
+     },
+     {
+      "eips": [
+       8365
+      ],
+      "horizon": "next",
+      "note": "Validators still on 0x00 withdrawal credentials should change to 0x01 now. The change will not be possible after Izar, so they could not register post-quantum keys. Whether they are exited at Hegotá or Izar is still being discussed, and no rescue path is promised (#pq-cl, Eth R&D Discord).",
+      "text": "Deposits to 0x00 withdrawal credentials would no longer be processed after the fork; ETH deposited that way is burnt (ACDC #193).",
+      "title": "No new 0x00 validators"
      },
      {
       "eips": [
        8530
       ],
       "horizon": "later",
-      "note": "When this ships was discussed without a decision (PQ-CL #6).",
+      "note": "The consensus design is undecided between post-quantum Gasper and PQ-Orbit. It is to be discussed at the ACDC of 2026-12-22, before any formal decision (PQ-CL #10, #11).",
       "text": "Validators that registered would switch to their XMSS keys; those that did not would be exited. XMSS has no native aggregation, so STARK proofs would replace aggregate signatures.",
       "title": "Consensus signatures move to XMSS"
      }
     ],
-    "directionSub": "What the EIPs under discussion would change for a validator.",
+    "directionSub": "What the Hegotá EIPs would change for a validator.",
     "eips": [
      {
       "id": 8483,
       "role": "Register post-quantum material"
      },
      {
-      "id": 8530,
-      "role": "Switch consensus signatures to XMSS"
+      "id": 8365,
+      "role": "Stop new 0x00 validators"
      },
      {
-      "id": 8450,
-      "role": "Alternative registry design, in the beacon state"
+      "id": 8530,
+      "role": "Switch consensus signatures to XMSS"
      }
     ],
     "goals": [
      "Replace the BLS signatures validators sign with by hash-based ones (XMSS).",
      "Let validators register their post-quantum material before the switch."
     ],
-    "reviews": [
+    "resources": [
      {
-      "href": "https://ethereum-magicians.org/t/eip-8483-post-quantum-material-registration/30186",
-      "label": "EIP-8483, material registration (forum thread)"
+      "href": "https://github.com/ethereum/lean-xmss",
+      "label": "leanXMSS repository",
+      "note": "At 160-bit security: 2,264-byte signatures and 40-byte public keys; the parameters may still change before they are locked down. hegota-devnet-0 runs the earlier 144-bit parameters; the 160-bit upgrade comes with hegota-devnet-1."
      }
     ],
     "steps": [
-     "pq-devnet-3"
+     "hegota-devnet-0",
+     "hegota-devnet-1"
     ]
    }
   },
@@ -592,11 +327,12 @@
    "label": "Tooling & Infrastructure",
    "url": "/pqai/?view=toolingInfra",
    "view": {
-    "callNote": "Final Hegotá scope is due at ACDE on Thursday, December 17.",
+    "callNote": "A Hegotá spec freeze is targeted for the next ACDE, on 2026-12-29; it is not guaranteed (ACDE #251).",
     "callTypes": [
      "pqts",
      "pqel",
      "rpc",
+     "acdc",
      "acdt"
     ],
     "direction": [
@@ -606,15 +342,41 @@
       ],
       "horizon": "next",
       "note": "PQTS #19 noted a transaction service whose signature limit is under 5 KB.",
-      "text": "Frame transactions would be a new transaction type with per-frame receipts. Block explorers and indexers would need to parse both. Each transaction would carry its full leanSPHINCS signature: about 5.6 KB, against 65 bytes for ECDSA. The parameters are set and under audit.",
+      "text": "Frame transactions would be a new transaction type with per-frame receipts. Block explorers and indexers would need to parse both. Each transaction would carry its full leanSPHINCS signature: 6,772 bytes at 160-bit security, against 65 bytes for ECDSA. The transaction signature hash becomes 40 bytes; the RPC transaction hash is its 32-byte prefix (ACDE #251).",
       "title": "A new transaction format, with larger signatures"
+     },
+     {
+      "eips": [
+       8562
+      ],
+      "horizon": "open",
+      "note": "A final round of decisions was announced for the following week (ACDE #251).",
+      "text": "A PROOF frame can name either a contract or a native verifier, built into the protocol at a reserved address, to check a signature. Native verifiers for schemes other than leanSPHINCS are proposed: SLH-DSA (EIP-8562), with ML-DSA-44 and P-384/P-521 as drafts. They are proposed for Hegotá and out by default.",
+      "title": "Native verifiers for other signature schemes"
+     },
+     {
+      "eips": [
+       8563
+      ],
+      "horizon": "open",
+      "note": "Default in for Hegotá but not yet scheduled, pending its EIP and implementation (ACDE #251).",
+      "text": "A Keccak-f[1600] permutation opcode would make Keccak-based signature schemes, such as SLH-DSA, cheaper to verify in contract code, at any security level.",
+      "title": "A Keccak-f opcode"
      }
     ],
-    "directionSub": "What the EIPs under discussion would change for signers, libraries, explorers and indexers.",
+    "directionSub": "What the Hegotá EIPs would change for signers, libraries, explorers and indexers.",
     "eips": [
      {
       "id": 8141,
       "role": "New transaction type and receipts"
+     },
+     {
+      "id": 8562,
+      "role": "Native verifiers for other schemes in PROOF frames"
+     },
+     {
+      "id": 8563,
+      "role": "Keccak-f permutation opcode"
      },
      {
       "id": 8288,
@@ -622,17 +384,19 @@
      }
     ],
     "goals": [
-     "Sign, carry and display transactions whose signatures are post-quantum."
+     "Prepare tooling for frame transactions: preparing, reading and signing them.",
+     "Support a new post-quantum signature algorithm."
     ],
-    "reviews": [
+    "resources": [
      {
-      "href": "https://github.com/ethereum/EIPs/pull/12845",
-      "label": "SSZ tree hashes for the EIP-8141 signing hash (EIPs PR 12845)",
-      "why": "Standard SHA-256 SSZ for the signing hash. Decided on Discord after PQ-EL #1: it goes into hegota-devnet-1, not hegota-devnet-0."
+      "href": "https://github.com/ethereum/lean-sphincs",
+      "label": "leanSPHINCS repository",
+      "note": "The current parameters, at 160-bit security; signing can already be benchmarked against them, though they may still change before they are locked down. hegota-devnet-0 runs the earlier 144-bit parameters; the 160-bit upgrade comes with hegota-devnet-1."
      }
     ],
     "steps": [
-     "hegota-devnet-0"
+     "hegota-devnet-0",
+     "hegota-devnet-1"
     ]
    }
   }

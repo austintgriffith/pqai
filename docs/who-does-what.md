@@ -1,6 +1,6 @@
 # Who has to do what
 
-*As of 2026-12-10. Rewritten from the topic docs after they were checked against original sources. Each section links to the doc that holds the sources. Hegotá scope is not final until Dec 17, so "after Hegotá" items assume the scope in [forks](forks.md) holds.*
+*As of 2026-12-10; updated with Dec 17–19 changes on Dec 19. Rewritten from the topic docs after they were checked against original sources. Each section links to the doc that holds the sources. Hegotá scope is not final until Dec 17, so "after Hegotá" items assume the scope in [forks](forks.md) holds.*
 
 Two voices disagree on urgency. The EF site says plan around H1 2027 ([for-you](https://pq.ethereum.org/for-you/)). Justin Drake says big custodians should move in 8–12 weeks ([Dec 3](https://x.com/drakefjustin/status/2128545577956782355)); he is one researcher and says part of it is a guess. Both are labeled below.
 
@@ -27,7 +27,8 @@ Two voices disagree on urgency. The EF site says plan around H1 2027 ([for-you](
 
 - EF: "For most individual holders, no migration action is needed today."
 - Drake: "If you hold less than $10M in assets, no action is currently required."
-- **Scams are the real risk.** "Ignore anyone asking you to 'migrate' or 'register' your wallet keys."
+- **Scams are the real risk.** "Ignore anyone asking you to 'migrate' or 'register' your wallet keys." Since Dec 18 the EF page also names "free or discounted migration services".
+- The EF page (Dec 18) now says to **"expect to keep your address"**: the frames route upgrades the account in place, while an ERC-4337 smart account before Hegotá means a new address and moving funds.
 - EIP-7702 delegation alone does not make you safe. The old key still works.
 - **If you have money in Tornado Cash: withdraw.** One transaction per deposit, to fresh addresses ([bn254](bn254.md)).
 
@@ -36,10 +37,10 @@ Two voices disagree on urgency. The EF site says plan around H1 2027 ([for-you](
 - You keep your address. One transaction adds a leanSPHINCS key and turns the old key off for good ([tech](tech.md)).
 - It can't be undone. If the new account's code is wrong, the account is stuck.
 - Disabling the old key is opt-in. Nothing forces you at the fork.
-- A send costs more: about 384K gas against 21K today, because the signature is 5.6 KB (about 456K if the EIP follows the repo to 6.8 KB) ([cost per send](tech.md#cost-per-send)). Aggregation, which fixes this, is not in Hegotá.
+- A send costs more: about 290K gas against 21K today, because the signature is 5.6 KB (about 345K if the EIP follows the repo to 6.8 KB; EIP-8141 text of Dec 19) ([cost per send](tech.md#cost-per-send)). Aggregation, which fixes this, is not in Hegotá.
 - A key signs about 130,000 times (repo, Dec 14; it was 340,000). A person won't reach that, and going over weakens the key slowly, not at once.
-- **Your seed phrase may not move between wallets.** There is no agreed way to turn a phrase into a leanSPHINCS key yet ([wallets](wallets.md)).
-- Old `permit` approvals can still work after you migrate, on most tokens. EIP-8151 closes that for `ecRecover`-based checks if it ships.
+- **Your seed phrase may not move between wallets.** The leanSPHINCS repo merged a recipe on Dec 18, and ERC-8499 is being rewritten on SatoshiLabs' drafts. No wallet ships either yet ([wallets](wallets.md)).
+- Old `permit` approvals can still work after you migrate, on most tokens. EIP-8151, scheduled for Hegotá, closes that for `ecRecover`-based checks.
 
 **Good to know:** an address that has sent a transaction has shown its public key. One that only received has not.
 
@@ -86,9 +87,11 @@ Two voices disagree on urgency. The EF site says plan around H1 2027 ([for-you](
 
 **Now: build on the devnet. Most of the transition happens here.**
 
-- Build and sign a PROOF-frame transaction on hegota-devnet-0.
+- Build and sign a PROOF-frame transaction on hegota-devnet-0, then devnet-1 (Dec 21–23, 160-bit keys).
 - **Missing standards, in order of pain:** seed phrase to leanSPHINCS key; how a restored wallet finds its PQ accounts; a wallet RPC for PQ signing; tracking a key's signature count across devices.
-- Two draft derivation standards exist (ERC-8499, SLIP-0027). They give different keys from one phrase and neither defines leanSPHINCS.
+- Seed phrase: the lean-sphincs repo has a recipe (SLIP-0010 path, merged Dec 18). ERC-8499 is being rebuilt on SatoshiLabs' SLIP-0027/0028 (draft, Dec 17). The two still differ ([wallets](wallets.md)).
+- The EF page (Dec 18) asks wallet teams to join the standard work and wait for it before shipping a PQ account.
+- Signing hash changed Dec 17: 40 bytes of SHAKE256, not Keccak ([frames](frames.md)).
 - Migration must close both doors: the transaction path (EIP-7851) and the contract path (EIP-8151).
 - Ways to brick an account at migration: delegating to an address with no code, to a precompile, or to another delegated account.
 - Signature limit: 130,687 per key for people, about 34M for automated signers (repo, Dec 14). High-volume signers must count and rotate.
@@ -111,6 +114,8 @@ Two voices disagree on urgency. The EF site says plan around H1 2027 ([for-you](
 - Miss registration and you are exited at the switch fork. Funds return after about 73 days.
 - Keys are stateful. Never run one key on two machines. Never restore an old backup and start signing.
 - If pq-orbit is chosen: small validators attest rarely, with rewards and penalties scaled up.
+- **From Glamsterdam (Jan 26) until Izar, attester slashings are off** (PQ-CL #11, Dec 18; to be ratified). Proposer slashings stay. Slashers keep running and offences stay on chain, so core devs said misbehaviour could still be punished later. Keep your slashing protection on.
+- Registration fee stays 0.0005 ETH per request (PQ-CL #11).
 
 **Pools and operators — now: preparing.**
 
@@ -118,7 +123,8 @@ Two voices disagree on urgency. The EF site says plan around H1 2027 ([for-you](
 - Failover changes. A hot standby with a copy of the key can destroy it. The keystore draft (EIP-8310) makes signing without the usage count a hard error.
 - Distributed validators still work: Obol has a 3-of-4 leanXMSS test running. Key generation is the cost.
 - Consolidating to `0x02` now puts you on the registration path and helps the network.
-- Registration may open before the fork; the contract can be deployed early.
+- Registration may open before the fork; the contract can be deployed early. Its addresses are now in EIP-8483 (Dec 18): validator registration `0x8874…8483`, builder `0xB02e…8483` ([FACTS](../FACTS.md)).
+- Moving a leanXMSS key between signers: a file format (EIP-8559) lists used leaf ranges. Lido's TEE signer backs it (PQ-CL #11, magicians 30778).
 
 ## App and contract devs
 
@@ -126,11 +132,13 @@ Two voices disagree on urgency. The EF site says plan around H1 2027 ([for-you](
 
 - Find every place you check a signature: `ecrecover`, permits, custom verifiers.
 - "Don't assume an account is controlled by a single ECDSA key."
-- **EIP-8151 changes `ecRecover`** (if it ships): it returns nothing for a migrated account, and costs 5,900 gas cold (3,000 warm, as today). Contracts that forward exactly 3,000 gas break unless the signer is warmed first, for example with an access list. Analysis: [ethereum/pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis).
+- **EIP-8151 changes `ecRecover`** (scheduled for Hegotá Dec 17): it returns nothing for a migrated account, and costs 5,900 gas cold (3,000 warm, as today). Contracts that forward exactly 3,000 gas break unless the signer is warmed first, for example with an access list. Analysis: [ethereum/pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis).
 - About 1,000 multisigs that can't be upgraded could lock funds if a signer migrates (PQ-EL #1).
 - **Sign-in:** stop checking logins by recovering an address offline. Check on chain, on the chain named in the message. A retired key still signs. See [sign-in](sign-in.md).
 - Accept contract signatures (ERC-1271) wherever you take signatures. A migrated account's wallet code decides how its signature is checked.
-- A migrated account can "vouch" for one old-style signature per transaction, so `permit` flows can keep working (EIP-8151 change, Dec 9).
+- A migrated account can "vouch" for one old-style signature per transaction, so `permit` flows can keep working. Since Dec 18 this is a new instruction, VOUCH ([EIP-8565](https://eips.ethereum.org/EIPS/eip-8565)), and the vouch lasts the whole transaction. The wallet's code has to run in that transaction, so relayed `permit` still fails ([ecRecover impact](ecrecover-impact.md)).
+- **SELFDESTRUCT reverts inside frame transactions** (EIP-8141 text since Dec 17), even when used only to send ETH. Contracts that a migrated account calls in a frame transaction must not rely on it.
+- The EF's [contract checker](https://ethereum.github.io/pq-chain-analysis/) looks up one address against the EIP-8151 findings. Best effort: no finding is not a clean bill (EF plan page, Dec 18).
 - **Glamsterdam comes first and also breaks things.** EIP-8037 breaks contracts with hardcoded gas amounts. Fix by mid-January.
 - Admin keys and upgrade multisigs: plan their rotation.
 - Governance: a forged vote from an unmigrated address is a risk. Apps can read the `0xef0101` code prefix to tell migrated accounts apart (an idea from [one thread](../sources/tweets/2026-12-09-leo_glisic-how-will-eoas-migrate.md), not a standard).
@@ -175,9 +183,9 @@ Two voices disagree on urgency. The EF site says plan around H1 2027 ([for-you](
 - EF: PQ is "the first priority for everyone at the EF."
 - Hegotá is PQ only. FOCIL and Quick Slots are out.
 - Dec 11: hegota-devnet-0. Dec 17: ACDE #251 set most of the execution scope ([scope](hegota-scope.md)).
-- Open in Hegotá: whether EIP-8151 ships, EIP-7851 ratification, the `0xA7` opcode clash, timing (EF wants Q1 2027; core devs say March to June).
+- Open in Hegotá: the extra verifiers and the Keccak-f opcode (Dec 29), RLP or SSZ, the transaction ID, the `0xA7` opcode number, timing (EF wants Q1 2027; core devs say March to June). EIP-7851 and EIP-8151 were scheduled Dec 17.
 - Open for Izar: pq-gasper or pq-orbit. Headliner decided in January.
-- Proposals to cap or disable attester slashing during the transition.
+- Attester slashings off from Glamsterdam until Izar (PQ-CL #11, Dec 18); ratify at the next consensus call.
 - Hardening against AI bug-finding is part of the job.
 
 ## Other chains

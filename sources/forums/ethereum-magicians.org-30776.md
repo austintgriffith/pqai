@@ -1,6 +1,6 @@
 # Notes on comparison between leanSPHINCS vs Bonsai vs SHRINCS
 
-https://ethereum-magicians.org/t/30776 , fetched 2026-12-17, 4 posts
+https://ethereum-magicians.org/t/30776 , fetched 2026-12-19, 7 posts
 
 vbuterin | 2026-12-14 13:47:40 UTC | #1
 
@@ -66,6 +66,66 @@ Benchmarking @Andy1's `18`-FORS-tree suggestion against `ethereum/lean-sphincs` 
 The real catch on `H = 30 -> 28` is unpruned overshoot: running `4x` higher load per FORS instance (`mu = 0.118` vs. `0.032`) means exceeding the unpruned limit `10x` drops expected FORS security by `-20.42 b` (`159.35 -> 138.93 b`), steeper than current `17x10, 20+5+5` (`-14.97 b`, `159.35 -> 144.38 b`, matching @vbuterin's `~144` bits). If unpruned headroom matters most, keeping `H = 30` (`18x10, 18+6+6` or `20+5+5` at `6,992 B`, `+3.25%`) buys `~4x` higher unpruned lifetime (`~127M` vs. `31.8M`), with `18+6+6` still `4x` lighter to set up for `+13.5 ms` signing.
 
 Full writeup: [ethresear.ch/t/26451](https://ethresear.ch/t/26451) | Code (Lean 4, Rust, Foundry): [CruzMolina/leansphincs-param-bench](https://github.com/CruzMolina/leansphincs-param-bench)
+
+-------------------------
+
+andreolf | 2026-12-17 18:37:54 UTC | #5
+
+A data point on the "compute is cheapest" side of this: what leanSPHINCS verification costs natively, and how much that depends on the Keccak implementation.
+
+I wrote a verifier for the current set (`leanSPHINCS:160-v1`, 6,772-byte signature) from the Python reference, in Rust and in Go, and timed it against ECRECOVER (C libsecp256k1) on four machines. Both verifiers pass the 37 test vectors in `ethereum/lean-sphincs`. Verification is 900 Keccak-256 calls, 920 permutations, the same for every valid signature.
+
+Implied gas (3000 × t / t(ECRECOVER), paired rounds, two runs each):
+
+| Keccak-256 implementation | Apple M5 Max | Sapphire Rapids | Haswell | Axion (Neoverse V2) |
+|---|---|---|---|---|
+| keccak-asm (Rust, assembly) | ~21,800 | ~24,500 | ~26,500 | ~36,300 |
+| RustCrypto sha3 | ~23,500 | ~23,900 | ~26,600 | ~42,800 |
+| tiny-keccak (Rust) | ~30,100 | ~29,900 | ~34,400 | ~23,800 |
+| go-ethereum `NewKeccakState` | ~41,700 | ~29,400 | ~29,700 | ~25,100 |
+
+- At EIP-8141's rate of 25.5 gas per permutation, 920 permutations are 23,460. The best library on each machine lands at 21,800 to 26,500, so the rate holds up for a client that picks the right Keccak for its CPU.
+- No library is best everywhere. The two that win on Apple silicon and x86 are 1.5 to 1.8 times slower than plain tiny-keccak on Axion. RustCrypto sha3 switches to the ARMv8 SHA-3 instructions when the CPU has them, which is the likely cause; I did not profile it.
+- go-ethereum's Keccak is at 1.07 to 1.78 times the rate, worst on Apple silicon.
+- There is no expensive input. The digit sum is fixed, so a signature rejected at the root costs the same 900 calls, and a bad digit sum exits early. Standard SLH-DSA is different: there I could build invalid signatures costing 1.34 to 1.50 times the median hash calls.
+- The EIP-8141 text still has the earlier set (829 permutations, 21,200 gas).
+
+On the parameter proposals above: by counting calls in the reference code, an 18th FORS tree adds 11 calls (about 1%) and a 16+6+6 hypertree leaves verification unchanged. I did not time those.
+
+Limits: library timings, not in-client; the servers are 4-vCPU cloud VMs; my verifier is unreviewed and only for timing. Code, vectors and per-round data: https://github.com/andreolf/mldsa-gas-bench#leansphincs-verification-with-different-keccak-libraries-2026-12-17
+
+Disclosure: I work at MetaMask. This is my own measurement.
+
+-------------------------
+
+ainta | 2026-12-18 01:31:04 UTC | #6
+
+For the pruned wallet case, [GRAFT Wallet-Core](https://graftsig.org/) saves 2,953 bytes per signature at the cost of slower setup and signing. It uses one Winternitz signature to authenticate a path through shared Merkle subtrees.
+
+I compared it with [leanSPHINCS-160 Standard](https://github.com/ethereum/lean-sphincs/tree/27c690a43fef4df2077002ab50bbbd0fd5c79f49) at 130,687 signing requests per target key. Both have 40-byte public keys and the same classical strong unforgeability bounds (159 bits for one user, 140 for up to 2^40 users).
+
+| Profile | Signature | Keccak-f permutations to verify | Cached tree |
+|----|---:|---:|---:|
+| GRAFT Wallet-Core | 3,819 B | 391 | 49,140 B |
+| leanSPHINCS Standard | 6,772 B | 920 | 41,140 B |
+
+With the same Keccak routines on a Xeon 8488C, rebuilding from seed took 150.7 vs 7.4 ms on four cores. On one core, cached signing took 6.96 vs 4.01 ms and verification took 59.2 vs 71.2 µs (medians, Wallet-Core first).
+
+GRAFT Wallet signs in 3.94 ms with a cache and takes 567 permutations to verify.
+
+The coverage bound weakens faster for Wallet-Core. At 10× the limit, -log₂ of the mean coverage bound is 124.8 vs 141.5. This measures one term in the proof.
+
+[Paper](https://github.com/ainta/graft/blob/5cc3efa8feb6d06eee21a3d0f1fe09164abd4f8d/v3/output/pdf/GRAFT-160.pdf) · [Code, Lean proofs and measurements](https://github.com/ainta/graft/tree/c5c74d93c560511749d02f54873453f1c16cf019)
+
+-------------------------
+
+Andy1 | 2026-12-18 08:05:23 UTC | #7
+
+Thank you all for the input and especially @CruzMolina and @andreolf for the numbers.
+
+An easy conclusion is that both proposed alternatives like 18+5+5 and 16+6+6 are preferable, especially the latter. The extra flexibility leaves the choice of the "profile" to use to devs and avoid restricting everyone on a smaller safe subset of signatures.
+
+Also I don't think "security degrades extremely gracefully" is a particularly solid argument here. Either we are targeting 160bits or are we aren't.
 
 -------------------------
 

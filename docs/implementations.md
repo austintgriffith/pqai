@@ -28,7 +28,7 @@ The repo moved to 20-byte hashes on Dec 14 ([lean-sphincs #90](https://github.co
 | Security | 159-bit | 143 bits |
 | Signatures per key, standard users | 130,687 | 340,000 |
 | Signatures per key, automated users | 33,981,680 | 32.61M until Dec 14 |
-| Verify on chain, execution | about 80,900 gas (900 Keccak calls; Geas assembly since Dec 17) | about 83K gas |
+| Verify on chain, execution | about 80,800 gas (900 Keccak calls; Geas assembly since Dec 17; exactly 7,108 bytes of calldata since Dec 17, #128) | about 83K gas |
 | Verify on chain, calldata | 469,912 gas floor after Glamsterdam | about 390K |
 | Construction | FORS k=17 a=10, hypertree 20+5+5, WOTS+C v=40 w=16 T=375 | FORS k=16 a=10, hypertree 18+5+5, WOTS+C v=36 w=16 T=340 |
 
@@ -40,7 +40,14 @@ The repo moved to 20-byte hashes on Dec 14 ([lean-sphincs #90](https://github.co
 
 **What pruning is.** The signer builds only part of the top tree and fills the rest with cheap stand-in hashes ("surrogates"). The stand-ins hold no keys, so those leaves can never sign: fewer signatures per key, far less work. The signer retries the signature's random value until the message lands on a kept leaf (about 1,000 cheap tries for the standard profile). The verifier is the same either way. The profile is part of the key, so a standard key and an automated key from one seed are different keys. The idea is Conduition's [hypertree pruning paper](https://github.com/conduition/hypertree-pruning-paper), cited in the repo's `formal/Scheme/Spec.lean`; the paper says it also works on standard SLH-DSA without changing the signature format (read Dec 15).
 
-The calldata is the real cost before Hegotá: about 462K gas per signature, against about 91K to run the check.
+The calldata is the real cost before Hegotá: about 470K gas per signature after Glamsterdam, against about 81K to run the check.
+
+**Dec 17–18 changes** (repo commits, read Dec 19):
+
+- The Geas verifier now accepts only the exact 7,108-byte ABI call (40-byte key, 40-byte message, 6,772-byte signature) and reverts on anything else ([#128](https://github.com/ethereum/lean-sphincs/pull/128), [#138](https://github.com/ethereum/lean-sphincs/pull/138)). So each accepted input has one encoding.
+- **Seed phrase:** a recipe to derive the key from a BIP-39 phrase is merged ([#117](https://github.com/ethereum/lean-sphincs/pull/117)); see [wallets](wallets.md). The audit scope lists wallet seed derivation as out of scope.
+- **Audit scope widened** ([#135](https://github.com/ethereum/lean-sphincs/pull/135)): multi-user security, quantum security (including Keccak-f[1600] against quantum attackers) and seed recovery are now in. Before, the first two were excluded.
+- The Lean proofs gained an independent checker run over all 17 headline statements ([#71](https://github.com/ethereum/lean-sphincs/pull/71)).
 
 ## pq-frames — `rahul-kothari/pq-frames`
 

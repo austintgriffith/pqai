@@ -27,3 +27,6 @@ sources/calls/pqai/2026-12-15_001/transcript_corrected.vtt:bip39-mnemonic:377
 sources/calls/pqai/2026-12-15_001/transcript_corrected.vtt:bip39-mnemonic:1281
 sources/calls/pqai/2026-12-15_001/chat.txt:bip39-mnemonic:965
 sources/calls/pqai/2026-12-15_001/chat.txt:bip39-mnemonic:1377
+# 2026-12-19: forum text, read by hand. A pseudocode label string and an English sentence.
+sources/forums/ethresear.ch-26471.md:generic-api-key:76
+sources/forums/ethresear.ch-26382.md:bip39-mnemonic:232

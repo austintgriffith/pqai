@@ -155,13 +155,14 @@ Adding a PQ key is half the job. The old ECDSA key still works until you kill it
 - With `0xef0101`, the old key can't send transactions or sign new EIP-7702 delegations. The mempool rejects them.
 - It can never be turned back on. The wallet code can still point the account at different code later.
 - Two ways in: wallet code runs the new opcode, or (for a plain EOA) the frame transaction's set-delegate call does it.
+- Third way, since Dec 17: a new contract can run it in its constructor ([EIPs #12947](https://github.com/ethereum/EIPs/pull/12947)). The account then starts as a 23-byte pointer to a shared wallet, with no ECDSA key ever. Draft text.
 - Ways to brick the account, all permanent: delegate to an address with no code, to a precompile, or to another delegated account. Whoever can later deploy code at the delegate address controls the account. Wallets must check.
 - It does **not** stop contracts that check ECDSA themselves (`permit`). That is EIP-8151.
 
 **2. Contracts — [EIP-8151](https://eips.ethereum.org/EIPS/eip-8151), restricted `ecRecover`.**
 
 - `ecRecover` returns nothing if the recovered address holds code other than a plain `0xef0100` delegation. A migrated account (`0xef0101` or real code) is rejected.
-- Exception ("vouch"): the account's own code can mark one exact signature as valid for the rest of the transaction. This keeps old multisigs with fixed owner lists usable.
+- Exception ("vouch"): the account's own code can mark one exact signature as valid for the rest of the transaction. This keeps old multisigs with fixed owner lists usable. Since Dec 18 the vouch is its own instruction, VOUCH (`0xa5`, 100 gas), in [EIP-8565](https://eips.ethereum.org/EIPS/eip-8565). It lasts across frames, and a library run through `DELEGATECALL` can no longer vouch by writing transient storage. A cleanup moving the vouch text out of EIP-8151 is open ([EIPs #12983](https://github.com/ethereum/EIPs/pull/12983)).
 - Gas: 5,900 cold, 3,000 warm (3,000 today). The base cost went down to 2,800 on Dec 15 ([EIPs #12854](https://github.com/ethereum/EIPs/pull/12854)) so a warm signer costs what it does now. **A contract that forwards exactly 3,000 gas to `ecrecover` breaks for every valid signature.**
 - Does not cover contracts with their own ECDSA code in Solidity.
 - L2s that re-run `ecrecover` in fault proofs must apply the same check with their own state.
@@ -174,22 +175,23 @@ Adding a PQ key is half the job. The old ECDSA key still works until you kill it
 
 ## Cost per send
 
-*My arithmetic from the EIP-8141 gas rules, 2026-12-12; the 6,772-byte row added 2026-12-14. Draft numbers; they will move. Nothing measured on a devnet yet.*
+*Redone 2026-12-19 from the EIP-8141 text of that day. Draft numbers; they will move. Nothing measured on a devnet yet.*
 
-A frame transaction pays the larger of (a) normal gas or (b) a floor of 12,000 + 64 gas per byte. For a multi-kilobyte signature the floor always wins, so **the cost is the signature's size, not the checking.**
+A frame transaction pays the larger of (a) normal gas or (b) a floor. Since Dec 19 the floor is 9,000, plus 48 gas per byte of a signature checked by a built-in verifier, plus 64 gas per other byte ([EIPs #12919](https://github.com/ethereum/EIPs/pull/12919), [#12966](https://github.com/ethereum/EIPs/pull/12966)). Before that it was 12,000 plus 64 for every byte. The lower rate for signatures is meant to last until aggregation. For a multi-kilobyte signature the floor always wins, so **the cost is the signature's size, not the checking.**
 
 | Send ETH from... | Signature | Gas, about | At 1 gwei |
 |---|---|---|---|
-| EOA, frame transaction, ECDSA | 65 bytes | 27,000 | 0.00003 ETH |
-| PQ account, leanSPHINCS (EIP-8141 since Dec 11) | 5,646 bytes plus the 36-byte key | 384,000 | 0.0004 ETH |
-| PQ account, if EIP-8141 follows the repo (Dec 14 set) | 6,772 bytes plus the 40-byte key | 456,000 | 0.0005 ETH |
+| EOA, frame transaction, ECDSA | 65 bytes | 24,000 | 0.00002 ETH |
+| PQ account, leanSPHINCS (EIP-8141 text) | 5,646 bytes plus the 36-byte key | 290,000 (the EIP's own figure) | 0.0003 ETH |
+| PQ account, if EIP-8141 follows the repo (Dec 14 set) | 6,772 bytes plus the 40-byte key | 345,000 | 0.00035 ETH |
 | PQ account, the old set (EIP-8141 before Dec 11) | 7,740 bytes | 516,000 | 0.0005 ETH |
 | PQ account, after aggregation (EIP-8288) | not in the block | roughly 50,000 | 0.00005 ETH |
 
+- At the old flat 64 gas per byte, the EIP says the same send would be about 380,000; it was in this table until Dec 19.
 - Cross-check for the old set: the [Ethlabs PQAI-Accounts README](https://github.com/ethlabs-org/PQAI-Accounts) gives 518,881 gas for the same transfer.
-- Checking a leanSPHINCS signature natively is 21,200 gas (830 Keccak permutations). The byte floor is larger, so the floor is what you pay.
+- Checking a leanSPHINCS signature natively is 21,200 gas (830 Keccak permutations) in the EIP text. The devnet-1 draft proposes 23,500 for the 160-bit set. A MetaMask engineer timed the 160-bit set at 920 permutations and 21,800–26,500 implied gas with a good Keccak library, so the rate holds ([andreolf, Dec 17](https://ethereum-magicians.org/t/30776)). The byte floor is larger, so the floor is what you pay.
 - EIP-8288 charges 3,000 gas per signature plus 30,000 for its share of the block proof: 33,000 per signature. See [Aggregation](#aggregation-eip-8288) below.
-- Before the fork, in a smart account: the onchain verifier is about 80,900 gas to run plus a 469,912-gas data floor after Glamsterdam (lean-sphincs README, Dec 17; the verifier is now Geas assembly, not Solidity). Measured on a Base fork with the Dec 10 set: about 0.40M gas a send ([implementations](implementations.md)).
+- Before the fork, in a smart account: the onchain verifier is about 80,800 gas to run plus a 469,912-gas data floor after Glamsterdam (lean-sphincs README, Dec 18; Geas assembly, not Solidity, since Dec 17). Measured on a Base fork with the Dec 10 set: about 0.40M gas a send ([implementations](implementations.md)).
 - A block is also limited by bytes. 5.6 KB per transaction (6.8 KB on the Dec 14 set) is the network cost until aggregation ships.
 
 Other numbers: Falcon-512 in plain EVM is over 1M gas. pq-orbit at 8k attesters is about 0.55 MB of signatures per slot ([eip8141.io](https://eip8141.io/pq-roadmap), [pq-orbit](https://ethlabs.org/writings/pq-orbit.html)).
@@ -260,19 +262,22 @@ One gap: a public key is visible in the mempool between broadcast and inclusion.
 
 ## EIP list
 
-| EIP | What | Status (Dec 10) |
+| EIP | What | Status (Dec 19) |
 |---|---|---|
 | 8141 | Frame transactions. Read. | Scheduled for Hegotá, headliner. Draft. |
 | 8288 | One recursive STARK per block stands in for signatures and proofs. Read. | Draft. Targeted at Izar. |
-| 7851 | SETSELFDELEGATE — retire the EOA key. Read. | Declined Sept 10, now the candidate again. EIP-8141 requires it. Ratification pending. |
-| 8298 | SETCODEFROM — copy real code onto the account. Read. | Replaced as candidate Dec 8 |
-| 8151 | Restricted `ecRecover`. Read. | Considered for Hegotá. Flagged high-risk. Dec 9: exception added so a migrated wallet can vouch for one permit-style signature per transaction. |
+| 7851 | SETSELFDELEGATE — retire the EOA key. Read. | Scheduled for Hegotá (ACDE #251, Dec 17). Allowed in constructors since Dec 17. |
+| 8298 | SETCODEFROM — copy real code onto the account. Read. | Declined for Hegotá (ACDE #251) |
+| 8151 | Restricted `ecRecover`. Read. | Scheduled for Hegotá (ACDE #251). The vouch moved to EIP-8565. |
+| 8565 | VOUCH instruction for `ecRecover`. Read. | Draft, Dec 17. In the devnet-1 draft. |
+| 8560 | Attester slashings off from Glamsterdam until Izar. Read in part. | Agreed at PQ-CL #11 (Dec 18), to be ratified. A node rule (soft fork), not a fork EIP. |
+| 8562 / 8563 | SLH-DSA verifier for proof frames / Keccak-f[1600] opcode | Proposed for Hegotá; final round Dec 29. 8562 default out, 8563 default in. |
 | 8483 | Validator and builder PQ key registration. Read. | Scheduled for Hegotá (ACDC #193) |
 | 8450 | PQ consensus key registry | Draft |
 | 8365 | Reject deposits that create new `0x00` validators. Read. | Scheduled for Hegotá (ACDC #193) |
 | 8433 | Exit remaining `0x00` validators after a grace period. Read. | Not taken further at ACDC #193 ("we will not PFI this"). Its own text targets Izar. |
 | 8015 | Remove old deposit and eth1data fields. Cleanup, no PQ content. Read. | Scheduled for Hegotá |
-| 8148 | Custom sweep threshold for `0x02` validators. Not PQ, but makes converting to `0x02` easier. Read in part. | Considered (ACDC #193) |
+| 8148 | Custom sweep threshold for `0x02` validators. Not PQ, but makes converting to `0x02` easier. Read in part. | Declined for Hegotá (ACDE #251); expected back for Izar |
 | 7819 | SETDELEGATE (`0xf6`): a contract creates delegation accounts, for cheap clones. **Not** a way to retire an EOA key; do not confuse with EIP-7851. Read. | Draft |
 | 8310 | Keystore format for stateful keys (XMSS). Read. | Draft. Referenced by EF guidance |
 | 8479 | PQ data availability (hash-based blob commitments) | Open pull request (EIPs #12604), not merged. Listed for Izar in [forks](forks.md). |
@@ -281,7 +286,7 @@ One gap: a public key is visible in the mempool between broadcast and inclusion.
 | 8397 | AUTHENTICATOR scheme | Merged |
 | 8512 | eth/74 messages to fetch proofs | Merged |
 | 8215 | Hash-committed accounts | Open |
-| 8250 / 8272 | Keyed nonces / recent roots for frames. Help privacy apps. | Lined up |
+| 8250 / 8272 | Keyed nonces / recent roots for frames. Help privacy apps. | Declined for Hegotá (ACDE #251) |
 | 8530 | Replace BLS with XMSS in consensus. Removes sync committees. Read. | Draft. Izar candidate. |
 | 8355 / 8051 / 8052 | ML-DSA / Dilithium / Falcon | Declined or research |
 | 7805 | FOCIL | Declined for Hegotá (ACDC #193) |
