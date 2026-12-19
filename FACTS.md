@@ -2,7 +2,7 @@
 
 The key numbers and dates, one row each. **Change a number here first, then in the docs.** `python3 tools/check_docs.py` reads the "Old values" column and flags any doc still using one.
 
-Last checked 2026-12-17.
+Last checked 2026-12-19.
 
 ## Forks and dates
 
@@ -12,7 +12,7 @@ Last checked 2026-12-17.
 | Glamsterdam on Hoodi | Dec 15, 2026 | Scheduled | ACDE #250 | |
 | Hegotá execution scope | EIP-8141, 8483, 7851, 8151, 8163 scheduled. 20 EIPs declined. Extra signature verifiers, a Keccak-f[1600] opcode (EIP-8563), EIP-4758 and EIP-8116 open until Dec 29. | Decided Dec 17. Checked against Forkcast's decision list. | ACDE #251 | |
 | Hegotá spec freeze | Aimed for the next ACDE, Tuesday Dec 29, 2026 | Stated aim, "cannot be guaranteed" | ACDE #251 | |
-| Hegotá mainnet | No date. Views run from end of Q1 2027 to June. | Open | ACDE #250, ACDT #106 | |
+| Hegotá mainnet | No date. Working timeline from the Berlin interop: end of Q1 2027, client release cut early February. Views run to June. | Open; a working plan, not a call decision | ACDE #250, ACDT #106, [Eisblume log](https://hackmd.io/@matt/eisblume-decision-log) | |
 | Izar | Consensus fork after Hegotá. Path not chosen (pq-gasper or pq-orbit). | Open | ACDC #193 | |
 | hegota-devnet-0 | Launched Dec 14, three days late. 100% participation. Runs the old 144-bit signature sets. | Live | ACDT #107 | |
 | hegota-devnet-1 | Dec 21, with the 160-bit sets and a 40-byte signing hash over RLP. Was aimed at Dec 18. | Stated aim | ACDE #251 | |
@@ -70,6 +70,8 @@ Last checked 2026-12-17.
 |---|---|---|---|---|
 | Retire-the-key EIP | EIP-7851 SETSELFDELEGATE. Scheduled for Hegotá on Dec 17, straight from declined. | Decided | ACDE #251 | `Still formally declined` |
 | `ecRecover` change | EIP-8151, scheduled for Hegotá on Dec 17 | Decided | ACDE #251 | |
+| leanSPHINCS seed phrase | 24 words → SLIP-0010 hardened, path `m/44'/1272979177'/account'/0'/index'` | Merged in the lean-sphincs repo Dec 18. No wallet ships it yet. | [lean-sphincs #117](https://github.com/ethereum/lean-sphincs/pull/117) | |
+| Default account address | Not derived from the PQ key. Key in storage at `KEY_SLOT`; account delegates to `0x8141`. | Berlin interop decision; EIP text open | Eisblume log, EIPs #12975 | |
 | Disabled-key code prefix | `0xef0101` | Draft | EIP-7851 | |
 | Opcode | `0xA7`, provisional. EIP-8298 claims the same. | Open | devnet spec | |
 | Permit tokens that still accept the old key | 359 of 406 | Third-party census, Dec 6 | ethresear.ch 26358 | |

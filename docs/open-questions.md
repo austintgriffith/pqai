@@ -39,7 +39,7 @@
 27. **Which leanSPHINCS.** Open again Dec 14. The repo moved to 160-bit (6,772 bytes, 40-byte key, 130,687 signatures). EIP-8141 still has the Dec 11 set (5,646 bytes). No call has confirmed 160 over the 144 picked at ACDT #106.
 28. **Old ECDSA claims after migration.** `HASCLAIM` ignores account code, so contracts testing a secp256k1 claim keep accepting a retired key.
 
-29. **Who defines the leanSPHINCS seed-phrase key type?** ERC-8499 and SLIP-0027 both leave it out and disagree with each other.
+29. **Will wallets adopt the leanSPHINCS seed-phrase recipe?** The lean-sphincs repo merged one on Dec 18 (SLIP-0010 path). ERC-8499 and SLIP-0027 still differ. No wallet has said it uses it.
 30. **What replaces sync-committee light clients?** The proposed answer covers execution, not consensus.
 31. **Will L2s use the same account scheme as L1?** Base and Polygon start with NIST schemes.
 32. **How do MPC custodians sign hash-based signatures?** Interim answer: multisig contracts or HSMs.

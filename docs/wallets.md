@@ -1,12 +1,19 @@
 # Wallet standards and wallet readiness
 
-*As of 2026-12-10. Public sources only. Re-checked against the original texts on Dec 10. "No plan" rows rest on one tracker; nobody can prove an absence.*
+*As of 2026-12-10; seed phrase section updated 2026-12-19. Public sources only. Re-checked against the original texts on Dec 10. "No plan" rows rest on one tracker; nobody can prove an absence.*
 
-**Short version:** the protocol side is specified. The wallet side is not. There is no agreed way to turn a seed phrase into a leanSPHINCS key, no wallet RPC for PQ signing, and no hardware vendor has shipped leanSPHINCS.
+**Short version:** the protocol side is specified. The wallet side is not. A leanSPHINCS seed-phrase recipe exists since Dec 18, but no wallet ships it yet. There is no wallet RPC for PQ signing, and no hardware vendor has shipped leanSPHINCS.
 
 ## Seed phrase to key
 
-Three drafts. None defines leanSPHINCS.
+**Update Dec 18: the leanSPHINCS repo now has one.** [ethereum/lean-sphincs #117](https://github.com/ethereum/lean-sphincs/pull/117), merged Dec 18. A wallet convention, not part of the audited scheme.
+
+- 24-word BIP-39 phrase → SLIP-0010, hardened steps only, HMAC-SHA512, no elliptic curve.
+- Path `m/44'/1272979177'/account'/0'/index'`. The number is the CRC-32 of "leanSPHINCS".
+- After a restore, the wallet moves to the next index before signing again, because the phrase does not carry the count of signatures already made.
+- It is not ERC-8499. It goes against SatoshiLabs' stated choice not to extend SLIP-0010.
+
+The three older drafts below define no leanSPHINCS key.
 
 | Standard | Covers | How | Status |
 |---|---|---|---|
@@ -20,7 +27,7 @@ Three drafts. None defines leanSPHINCS.
 - Every prototype uses its own recipe today. The third-party leanSPHINCS app for the Ledger Nano S+ (below) uses a random seed with no link to the phrase at all; uninstalling the app loses the key.
 - The [Bunker Mode](implementations.md) path (`…/9999'/…`) is for ordinary ECDSA keys, not PQ keys.
 
-**Result: restore your phrase in a different wallet and you get a different PQ key.** This is the main missing standard.
+**Result before Dec 18: restore your phrase in a different wallet and you got a different PQ key.** The lean-sphincs recipe fixes this only once wallets adopt it.
 
 ## Other wallet-facing standards
 

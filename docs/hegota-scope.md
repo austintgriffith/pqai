@@ -98,7 +98,7 @@ Matt (lightclient) read a decision log from three days of in-person work. Pull r
 | Topic | Decision |
 |---|---|
 | Default account | A real, simple account for all users, not only a migration step. Users can delegate to it to turn off their ECDSA key. |
-| ERC-1271 | The default account will support it |
+| ERC-1271 | Tentative. Left out of the first EIP text ([EIPs #12975](https://github.com/ethereum/EIPs/pull/12975)). |
 | Proof frame | Usable with the default account |
 | Keystore | Used in the public mempool if all teams support it. Whether the default account uses it is open. |
 | Signature bytes | Lower the floor to 48 or 50 gas per byte. A leanSPHINCS send drops from about 450K gas to about 300K. |
@@ -108,6 +108,19 @@ Matt (lightclient) read a decision log from three days of in-person work. Pull r
 | Encoding | devnet-1 uses SHAKE256 with 40-byte output over RLP. RLP or SSZ is decided at the next ACDE. |
 
 **Update Dec 18:** Derek Chiang (Ethlabs) [describes the default account](../sources/tweets/2026-12-18-decentrek-default-account-custodians.md) as the logic an account with no code runs when it sends a frame transaction. It checks signatures with whatever schemes the chain supports, so leanSPHINCS with no contract code. Accounts can be existing EOAs (after EIP-7851) or new "empty accounts" made through CREATE2 factories, so no ECDSA key at all. It supports SETSELFDELEGATE, so a user can move to a full smart account later. The same address on chains without frames is unsolved; a cross-chain wrapper is being built. His reading, not the EIP text yet.
+
+**Update Dec 19: the written log and the EIP text.** Matt published the [Eisblume decision log](https://hackmd.io/@matt/eisblume-decision-log) ([copy](../sources/interop/eisblume-decision-log.md)), with notes added Dec 17 from the recordings. His EIP change for the default account is [EIPs #12975](https://github.com/ethereum/EIPs/pull/12975) (open, Dec 17). What they say, beyond the table above:
+
+- **The default account does not make an address from the PQ key.** "PQ key lives in storage (or the keystore), never in code; default code does not derive the address from the key." So there is no true leanSPHINCS EOA. You get there from an EOA (EIP-7851) or a contract that calls SETSELFDELEGATE in its constructor, which is now allowed, with the public key in the initcode so the address follows from it.
+- **How it works in the EIP text:** an account delegates to a reserved address, `0x8141`, which holds no code. The protocol then checks the key in the account's storage at a fixed slot (`KEY_SLOT`): verifier address plus key, the full 40-byte leanSPHINCS key in two slots. A new set-key step turns ECDSA off and sets or rotates the key. Set-delegate still moves the account to a wallet's code later.
+- **No way back to ECDSA** once the key is off.
+- **ERC-1271 and the token receiver hooks** are left out of the PR "since those are still tentative".
+- **Keystore:** "broadly support" means wallets covering about 80% of users (about three wallets). The wallet group has 1–2 weeks to present in-account vs keystore. The key layout is standardized either way.
+- **Public mempool, first version:** only transactions where the sender pays its own gas. Paymasters and deployments during validation are out of the public mempool, not out of the protocol ([EIPs #12991](https://github.com/ethereum/EIPs/pull/12991), open Dec 19).
+- **EIP-8151:** ships with a VOUCH opcode ([EIPs #12965](https://github.com/ethereum/EIPs/pull/12965), merged).
+- **Working timeline:** Hegotá at the end of Q1 2027, client release cut in early February. A working plan, not a call decision.
+
+**The debate, Dec 19:** Ryan McOso (MetaMask) [says](../sources/tweets/2026-12-19-mcoso_-leansphincs-eoa-address.md) the default account is "not really an improvement" without seed phrase → leanSPHINCS key → address in the protocol. The log above says no to that for now. Derek Chiang has said in public that the account still needs an EOA or a factory to exist.
 
 A worry raised: the 40-byte hash may break tools. Matt's answer: only wallets use the signing hash, and the RPC hash stays 32 bytes. Outreach is still needed. [0:29–0:31]
 
