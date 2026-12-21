@@ -1,6 +1,6 @@
 # Index
 
-Read this first, every session. It says what is known and where it lives. Last updated 2026-12-21, after the default account merged into EIP-8141 and Toni's account post.
+Read this first, every session. It says what is known and where it lives. Last updated 2026-12-21, after ACDT #108, the default account merging into EIP-8141, and Toni's account post.
 
 Keep it short. When a fact here changes, change it here and in the doc it points to.
 
@@ -15,10 +15,10 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 | Topic | Now | Source | Detail |
 |---|---|---|---|
 | Glamsterdam | Mainnet Jan 26, 2027, confirmed Dec 17. No PQ content. | ACDE #251 | `docs/forks.md` |
-| Hegotá | PQ only. Execution scope mostly settled Dec 17. Spec freeze aimed for Dec 29. No mainnet date; working plan says end of Q1 2027, client release early February (Eisblume log). Justin Drake warned the consensus layer may have to go first; Vitalik in the call chat: BN254 is most attackable, then BLS12-381, then secp256k1, "CL ASAP". | ACDE #251 | `docs/hegota-scope.md` |
+| Hegotá | PQ only. Execution scope mostly settled Dec 17. Spec freeze aimed for Dec 29. No mainnet date; target said at ACDT #108 is March, release candidates early February. Justin Drake warned the consensus layer may have to go first; Vitalik in the call chat: BN254 is most attackable, then BLS12-381, then secp256k1, "CL ASAP". | ACDE #251 | `docs/hegota-scope.md` |
 | Hegotá: in | Frames EIP-8141 with leanSPHINCS, EIP-7851 retire the old key, EIP-8151 ecRecover, EIP-8483 validator key registration, EIP-8163, EIP-8365, EIP-8015. All scheduled. | ACDE #251, ACDC #193 | `docs/hegota-scope.md` |
 | Hegotá: out | 20 EIPs declined Dec 17, including keyed nonces, recent roots, transaction assertions, SETCODEFROM. Also EIP-8148, RESERVOIR, CALLSTATUS. Earlier: FOCIL, EIP-8334, 8383, 8411. | ACDE #251, ACDC #193 | `docs/hegota-scope.md` |
-| Hegotá: open | A second signature scheme (SLH-DSA, ML-DSA, P-384/521): default out, final round Dec 29. Circle asked for ML-DSA-65. A Keccak-f[1600] opcode (EIP-8563): default in. SELFDESTRUCT reverts inside frame transactions: in the EIP text since Dec 17, still contested, EIP-4758 the fallback. Which hash is the transaction ID: the change to the signing hash was closed unmerged. | ACDE #251, EIPs #12946, #12974 | `docs/hegota-scope.md` |
+| Hegotá: open | A second signature scheme (SLH-DSA, ML-DSA, P-384/521): default out, final round Dec 29. Circle asked for ML-DSA-65. A Keccak-f[1600] opcode (EIP-8563): default in. SELFDESTRUCT: ACDT #108 (Dec 21) dropped the frame ban for devnet-1 and put in EIP-4758 (SELFDESTRUCT only sends the balance; ephemeral contracts break). Formal scheduling pending. VOUCH in devnet-1 "for now". Reservoir gas in frames and the SSZ tree hash wait for devnet-2. Which hash is the transaction ID: the change to the signing hash was closed unmerged. | ACDE #251, ACDT #108, EIPs #12946, #12974 | `docs/hegota-scope.md` |
 | EIP-8141 text, Dec 17–19 | Signing hash is 40 bytes of SHAKE256, not Keccak. `TXPARAM` no longer returns it. Base cost 9,000 (was 12,000). Built-in verifier signature bytes 48 gas (was 64). Still on the 5,646-byte set; the 160-bit change is an open PR. | EIPs #12954, #12958, #12966, #12919 | `docs/hegota-scope.md` |
 | Default account | A simple account for all users. Runs no contract code: it delegates to `0x8141` and the protocol checks the key in its storage (EIPs #12975, **merged Dec 21**). An EOA moves in with one transaction and keeps its address. A new account gets an address from its PQ key through the EIP-7997 `CREATE2` factory: same on every chain, can receive funds first, no ECDSA key ever. The text has no ERC-1271 and no NFT hooks. Toni's Dec 21 post (widely shared) plans ERC-1271 and vouching in the default code and puts the key in the shared Keystore; no PRs for that yet. Two rival drafts from Forshtat (Dec 20). Open: who can migrate an account once ECDSA is forgeable. RLP or SSZ decided Dec 29. | EIP-8141, ethresear.ch 26495 | `docs/hegota-scope.md` |
 | `ecRecover` change | EIP-8151 gas lowered Dec 15: 3,000 warm, 5,900 cold. The vouch is now its own instruction, VOUCH (EIP-8565, Dec 18). Relayed `permit` reverts for a migrated payer on devnet-0; ERC-1271 paths work. Fixes for the relayed case are drafts. | EIPs #12854, #12965, magicians 30787 | `docs/ecrecover-impact.md` |
@@ -42,10 +42,10 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 
 | Date | What |
 |---|---|
-| Dec 21 | ACDT #108, 14:00 UTC. |
-| Dec 21–23 | hegota-devnet-1: cut Dec 21, 160-bit sets, SHAKE256 hash, VOUCH. |
-| Dec 22 | ACDC #194, 14:00 UTC. A Tuesday; moved from Dec 24. Ratify attester slashings off. A public Q&A on pq-orbit or pq-gasper was asked for here. |
-| Dec 22 | PQ-CL #12, 14:00 UTC ([pm #2352](https://github.com/ethereum/pm/issues/2352)). Same slot as ACDC #194 on the agendas. Working session; maybe the registration fee. |
+| Dec 22–24 | hegota-devnet-1: spec release Dec 21–22, launch mid-week. 160-bit sets, SHAKE256 hash, VOUCH, EIP-4758. |
+| Dec 22 | ACDC #194, 14:00 UTC. A Tuesday; moved from Dec 24. Ratify attester slashings off. pq-orbit deep dive; it may be picked as Izar headliner if unanimous. |
+| Dec 22 | PQ-CL #12 ([pm #2352](https://github.com/ethereum/pm/issues/2352)): same slot as ACDC #194. PQ-CL breakouts paused until Jan 5. |
+| Dec 28 | ACDT #109, 14:00 UTC. |
 | Dec 29 | ACDE #252, 14:00 UTC ([pm #2353](https://github.com/ethereum/pm/issues/2353)). A Tuesday. Spec freeze aimed. RLP or SSZ. Final round on extra signature verifiers and EIP-8563. |
 | Jan 26, 2027 | Glamsterdam mainnet |
 

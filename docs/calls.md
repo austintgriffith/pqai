@@ -1,6 +1,6 @@
 # The core dev calls
 
-*As of 2026-12-19. Covers Nov 16 – Dec 18, 2026. Older calls are stale. ACDE #251 (Dec 17) was written from my own transcript of the recording and then checked against Forkcast's. PQ-CL #11 (Dec 18) was written from Forkcast's transcript and chat.*
+*As of 2026-12-21. Covers Nov 16 – Dec 21, 2026. ACDT #108 (Dec 21) was written from my own transcript of the recording, before Forkcast published. Older calls are stale. ACDE #251 (Dec 17) was written from my own transcript of the recording and then checked against Forkcast's. PQ-CL #11 (Dec 18) was written from Forkcast's transcript and chat.*
 
 Ethereum decides things on public calls. Every call gets an official transcript, chat log and AI-written summary within hours. This doc is the last month of those calls, boiled down to what matters for PQAI.
 
@@ -163,6 +163,22 @@ Checked against the transcript (`sources/calls/pqcl/2026-12-15_010/`).
 - **Path:** Justin holds the Izar spec until pq-orbit or pq-gasper is chosen. Ben wants a public Q&A at ACDC #194 (Dec 22) first. Mikhail floated skipping pq-gasper (summary).
 - Lido proposed a deposit contract that can't be front-run; a pre-registration alternative is being worked out in Discord (summary).
 
+### Dec 21 — ACDT #108: VOUCH stays, SELFDESTRUCT ban dropped, devnet-1 this week
+
+From my own transcript of the [recording](https://youtube.com/watch?v=3aVP708fl0w) (`sources/calls/acdt/2026-12-21_108/`). No speaker labels; names come from the chair's hand-offs. The CL breakout split off at 0:29 to a separate call and is not covered.
+
+- **EIP-8565 VOUCH goes into hegota-devnet-1, "for now".** No objection at the last call. It is the vouch that was already in EIP-8151, moved to its own opcode and readable only through `ecRecover`. Marius: "even though I don't see a better way I still find it incredibly ugly." Frank's alternative, a frame flag that clears transient storage between frames, got no support. [0:15–0:45]
+- **Ansgar's warning:** "we can also ship a Hegotá that we regret for the next 20 years". He wants one last review of all the hurried choices before the freeze; he worries more about wrong decisions than slow ones. [0:37]
+- **The schedule pressure, said out loud:** "we're trying to do Hegotá in March", with mainnet release candidates at the start of February. Every call until the fork "is going to carry a lot of weight". [0:43]
+- **SELFDESTRUCT: the frame ban is dropped. EIP-4758 goes into devnet-1 instead.** Proposed by Jochem Brouwer, no objection. SELFDESTRUCT then only sends the balance (SENDALL), in every transaction type, so frames can't be replayed. Why: the ban also blocked sending ETH without running the receiver's code, which libraries such as Solady use as a fallback; about 89% of live uses are this. The cost: contracts that destroy and redeploy at the same address break in Hegotá. TCREATE is not coming this fork; Jochem will post a workaround. Moving EIP-4758 to scheduled is a formality for ACDC or ACDE. [0:45–1:08]
+- **State gas to reservoir gas in frames** ([EIPs #12981](https://github.com/ethereum/EIPs/pull/12981)): not in devnet-1; looked at for devnet-2. Today a frame can run out of state gas while it still has execution gas, unlike a normal transaction. Jochem: "we need a lot more eyes on the EVM spec" of frames. [1:08–1:18, 1:28]
+- **SSZ tree hash for signing** ([EIPs #12845](https://github.com/ethereum/EIPs/pull/12845), Etan): devnet-1 keeps the linear hash, 40-byte SHAKE256, signing hash only. Tree hash or linear hash is decided at the next ACDE for devnet-2 at the earliest. Nethermind and Nimbus have it running locally. [1:19–1:23]
+- **hegota-devnet-1:** spec release Dec 21 or 22, launch aimed for the middle of this week. Little testing over the holidays. Pushed for partly so there is "our first official PQAI devnet running before the end of the year." devnet-2 not before early January. leanVM 0.25 proposed; 0.26 not looked at yet. [1:24–1:35, 0:12]
+- **orb-devnet-0** was shut down: blob expiry was not set and nodes ran out of disk. orb-devnet-1 waits on ACDC #194. [0:13]
+- **Hoodi:** some noise around an epoch transition, "not any real cause for concern". Write-up this week. [0:09–0:11]
+- **ACDC #194 (Dec 22):** the pq-orbit champions give a "warts and all" deep dive. If the room is unanimous, pq-orbit may be adopted as the Izar headliner on that call (Ben). [0:27]
+- **Calls:** ACDT on Dec 28 too, back to back with ACDE on Dec 29. PQ-CL breakouts paused until Jan 5. Worry about who will show up over the holidays. [0:25–0:28, 1:25]
+
 ### Dec 14 — ACDT #107: devnet-0 is live, 160 bits lands
 
 Checked against the transcript (`sources/calls/acdt/2026-12-14_107/`).
@@ -303,10 +319,11 @@ Not PQ, but it sets the Hegotá clock.
 | Dec 15 | PQAI Community Call: App and Wallet Impact | 14:00 UTC. Done; see above. Posted Dec 10 ([pm #2343](https://github.com/ethereum/pm/issues/2343)). More calls in the series are planned. Overview of the migration EIPs, EIP-8151 breaking changes, frames' ecosystem impact, Q&A. No PQ-EL #2 agenda is posted as of Dec 10. Glamsterdam on Hoodi the same day. |
 | Dec 15 | PQ-EL #2 | Set at PQ-EL #1 for this Tuesday. No agenda posted as of Dec 10. |
 | Dec 18 | PQ-CL #11 ([pm #2351](https://github.com/ethereum/pm/issues/2351)) | Done. See above. |
-| Dec 21 | ACDT #108 ([pm #2348](https://github.com/ethereum/pm/issues/2348)) | |
-| Dec 21–23 | hegota-devnet-1 | 160-bit sets. Cut Dec 21. |
-| Dec 22 | ACDC #194 ([pm #2346](https://github.com/ethereum/pm/issues/2346)) | Ratify attester slashings off. Public Q&A on pq-orbit vs pq-gasper. The Izar headliner is not expected here; that is January. |
-| Dec 22 | PQ-CL #12 ([pm #2352](https://github.com/ethereum/pm/issues/2352)) | Same day and hour as ACDC #194 on the agenda. Working session; maybe the registration fee. |
+| Dec 21 | ACDT #108 ([pm #2348](https://github.com/ethereum/pm/issues/2348)) | Done. See above. |
+| Dec 22–24 | hegota-devnet-1 | Spec release Dec 21–22, launch mid-week. With VOUCH and EIP-4758, no SELFDESTRUCT ban. |
+| Dec 22 | ACDC #194 ([pm #2346](https://github.com/ethereum/pm/issues/2346)) | Ratify attester slashings off. pq-orbit deep dive. pq-orbit may be picked as the Izar headliner if the room is unanimous (Ben, ACDT #108). |
+| Dec 22 | PQ-CL #12 ([pm #2352](https://github.com/ethereum/pm/issues/2352)) | Same slot as ACDC #194. PQ-CL breakouts paused until Jan 5 (ACDT #108). |
+| Dec 28 | ACDT #109 | Agreed at ACDT #108. |
 | Dec 29 | ACDE #252 ([pm #2353](https://github.com/ethereum/pm/issues/2353)) | Spec freeze aimed. RLP or SSZ. Extra verifiers and EIP-8563. |
 
 ## How to refresh this

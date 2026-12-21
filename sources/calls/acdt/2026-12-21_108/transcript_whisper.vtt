@@ -1,0 +1,2606 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:29.980
+ Thank you.
+
+00:00:30.000 --> 00:00:59.980
+ Thank you.
+
+00:01:00.000 --> 00:01:29.980
+ Thank you.
+
+00:01:30.000 --> 00:01:59.980
+ Thank you.
+
+00:02:00.000 --> 00:02:29.980
+ Thank you.
+
+00:02:30.000 --> 00:02:59.980
+ Thank you.
+
+00:03:00.000 --> 00:03:29.980
+ Thank you.
+
+00:03:30.000 --> 00:03:59.980
+ Thank you.
+
+00:04:00.000 --> 00:04:29.980
+ Thank you.
+
+00:04:30.000 --> 00:04:59.980
+ Thank you.
+
+00:05:00.000 --> 00:05:29.980
+ Thank you.
+
+00:05:30.000 --> 00:05:59.980
+ Thank you.
+
+00:06:00.000 --> 00:06:29.980
+ Thank you.
+
+00:06:30.000 --> 00:06:59.980
+ Thank you.
+
+00:07:00.000 --> 00:07:29.980
+ Thank you.
+
+00:07:30.000 --> 00:07:34.000
+ Good morning, everyone.
+
+00:07:34.000 --> 00:07:38.440
+ Let's wait another 60 or 90 seconds before things started.
+
+00:08:00.000 --> 00:08:29.980
+ Thank you.
+
+00:08:30.000 --> 00:08:40.000
+ All right, good morning, good morning, good morning, good morning, good morning, good morning.
+
+00:08:40.000 --> 00:08:41.000
+ Good morning, everyone.
+
+00:08:41.000 --> 00:08:41.000
+ Good morning, everyone.
+
+00:08:41.000 --> 00:08:41.000
+ Good morning, everyone.
+
+00:08:41.000 --> 00:08:41.000
+ Good morning, everyone.
+
+00:08:41.000 --> 00:08:43.000
+ Good morning, everyone.
+
+00:08:43.000 --> 00:08:45.000
+ This is ACDT 108.
+
+00:08:45.000 --> 00:08:49.000
+ Today is December 21st, 2026.
+
+00:08:49.000 --> 00:08:51.000
+ Let's get started.
+
+00:08:51.000 --> 00:08:52.000
+ Good morning, everyone.
+
+00:08:52.000 --> 00:08:52.000
+ Thank you.
+
+00:09:21.000 --> 00:09:32.620
+ Oh, hey, Perry. Could you give us an update on how Hudi is going? Or do you know if anyone
+
+00:09:32.620 --> 00:09:40.100
+ else on the team could? Sorry. Yeah, we processed some of the initial data. We noticed there's
+
+00:09:40.100 --> 00:09:46.100
+ a bit of noise around Epoch transition. We wanted to do a write-up. We haven't gotten
+
+00:09:46.100 --> 00:09:53.600
+ around for the write-up yet. I guess we'll post something this week. Yeah, it's a bit chaotic
+
+00:09:53.600 --> 00:09:59.560
+ with holidays right now. We'll try and get something out this week. Okay, great. Yeah,
+
+00:09:59.680 --> 00:10:05.920
+ totally understand that. Do you have any updates on... Maybe just one other update in the Hudi Genesis
+
+00:10:05.920 --> 00:10:13.380
+ channel. I already posted how we split our validators. Some of it is still using MevBoost,
+
+00:10:13.380 --> 00:10:19.040
+ the latest... I think it's an alpha release, and some of them are using the peer-to-peer
+
+00:10:19.040 --> 00:10:24.760
+ bids. In case anyone has opinions on other types of bidding, et cetera, that we should try,
+
+00:10:24.880 --> 00:10:28.240
+ then let us know, and we're happy to move over our validators.
+
+00:10:31.380 --> 00:10:40.660
+ Ben? Yeah, I just wanted to get an estimate from Perry. You mentioned a little bit of chaos around
+
+00:10:40.660 --> 00:10:46.820
+ the Epoch transition. Is this something we should be concerned with, or do you think we're still
+
+00:10:46.820 --> 00:10:53.380
+ fine to go with the mainnet upgrade? I don't think it was any real cause for concern. It was
+
+00:10:53.380 --> 00:11:02.420
+ probably just some early noise. But yeah, we'll get a full write-up done, but I don't think it was any cause for concern.
+
+00:11:02.420 --> 00:11:13.080
+ Okay. Great. Do you have... Sorry. Do you have any updates on how you got to DevNet Zero and how that's going?
+
+00:11:13.080 --> 00:11:22.580
+ We haven't done any serious testing on that, at least over the last week, because we were focusing more on the in-person event.
+
+00:11:22.580 --> 00:11:35.300
+ So, the DevNet is live. We've been ushering, I guess, community folks to start using it, but most of the time is, I think, spent already figuring out what DevNet One would look like.
+
+00:11:35.300 --> 00:11:42.740
+ There's already... I think LeanVM gets an update. So, there's quite a few changes already. So, we haven't spent too much time
+
+00:11:42.740 --> 00:11:54.740
+ time breaking Higota Zero. Speaking of LeanVM, I saw that there was a V25 and a V26. Do you know which
+
+00:11:54.740 --> 00:12:02.660
+ we'll be using for Higota DevNet One? Well, now we were proposing V25. But yeah, I guess that was
+
+00:12:02.660 --> 00:12:12.100
+ still the open question if we should consider 26. I haven't looked at the changes to 26 yet. Okay. Neither have I.
+
+00:12:13.140 --> 00:12:18.980
+ Okay. And then last but not least, do you have any updates on Orb DevNet Zero? I saw that it was
+
+00:12:18.980 --> 00:12:27.380
+ shut down, I think. But I assume things went well. Yeah. So, there was one issue with Orb DevNet Zero where
+
+00:12:28.020 --> 00:12:36.740
+ we forgot to set the blob expiry. So, a bunch of nodes just ran out of disk. We tried rolling that out,
+
+00:12:36.740 --> 00:12:45.300
+ I think, day before night. But yeah. Otherwise, it... Barnabas looked into it a little bit. It looked
+
+00:12:45.300 --> 00:12:52.180
+ like we still needed to change both the validator distribution as well as look a bit more into
+
+00:12:52.180 --> 00:13:02.180
+ resource usage. I haven't dug that much into Orb Zero, but I would be digging into Orb One. I'm chatting now on
+
+00:13:03.140 --> 00:13:10.260
+ PQ-CL as to how that would look like. There's a couple of proposed changes for Orb One. The first
+
+00:13:10.260 --> 00:13:21.780
+ one would be just setting the fork with both at 10 and PQ at 10. The question is if the fork should
+
+00:13:21.780 --> 00:13:28.660
+ activate on ESA or if it should activate... Orbit should activate on ESA or if it should in with a PQ fork.
+
+00:13:28.660 --> 00:13:35.300
+ I think as far as the spec is written, it activates on the PQ fork because Orbit isn't yet scheduled for
+
+00:13:35.300 --> 00:13:41.940
+ ESA. I guess question one is, is that what we want to do or should we align on activating on ESA?
+
+00:13:42.980 --> 00:13:52.020
+ Question number two is a spec target move. I've proposed which PRs to target. And question number
+
+00:13:52.020 --> 00:14:02.900
+ three is if we're finally aligning on LeanVM 0.25, including the merged 8483 contracts.
+
+00:14:03.860 --> 00:14:06.900
+ Yeah, I guess these are the three open questions for Orb Def Network 1.
+
+00:14:08.580 --> 00:14:15.220
+ Got it. I feel like the answer to question one might be solved tomorrow. Like if we do agree to
+
+00:14:15.220 --> 00:14:22.900
+ go with PQ Orbit, I could just very quickly merge Francesco, or sorry, the PQ Orbit specs into
+
+00:14:22.900 --> 00:14:30.820
+ ISAR. And then we could just use ISAR and then one fork. As for the other stuff, I don't know. We
+
+00:14:30.820 --> 00:14:37.300
+ can discuss that in the breakout. Okay. And I think Lodestar has an image already, but do
+
+00:14:37.300 --> 00:14:42.740
+ other clients have images as well? Or what timeline are we trying to target this week?
+
+00:14:45.700 --> 00:14:51.060
+ I guess at the very least, we're waiting until AC/DC tomorrow so that we can have decisions made on
+
+00:14:51.620 --> 00:14:58.660
+ if Orbit gets into ISAR or not. But after that, I guess, how quickly would plans want to have an image?
+
+00:14:58.660 --> 00:15:01.140
+ Yeah. Eat Lambda and Lodestar, I guess, have images ready.
+
+00:15:07.380 --> 00:15:09.460
+ Okay. Yeah, we'll discuss this in the breakout.
+
+00:15:13.460 --> 00:15:20.820
+ Okay. Any other comments or concerns on networks before moving on from like any clients or devs?
+
+00:15:21.620 --> 00:15:40.660
+ Okay, moving on. Mario, are you here to discuss whether or not EIP 8565 will be included in GoToDevNet1?
+
+00:15:40.660 --> 00:15:45.700
+ I think this is like the voucher code. Yeah, that is correct. Can you hear me?
+
+00:15:45.700 --> 00:15:52.900
+ Yep, I can hear you. Perfect. So yeah, basically, that's the question. Just to give a little bit of
+
+00:15:52.900 --> 00:16:02.900
+ context, last week, we discussed the methodology that we were going to be using for vouching. And up until
+
+00:16:02.900 --> 00:16:08.660
+ last week, it was basically using T-Store and T-Load to get information about whether the account had
+
+00:16:08.660 --> 00:16:17.300
+ vouched or not. And this posed the issue that the transient storage, as far as usability and
+
+00:16:18.660 --> 00:16:25.540
+ everything else that is concerned to it, it was only durable throughout the lifespan of the frame
+
+00:16:25.540 --> 00:16:31.300
+ in frame transactions. But this posed the problem that if an account wanted to vouch during one frame and
+
+00:16:31.300 --> 00:16:39.700
+ the voucher would be read in the next frame in a frame transaction, this means that the T-Store would
+
+00:16:39.700 --> 00:16:46.420
+ be cleared and we wouldn't be able to see the vouch. Some discussions were around whether we wanted to
+
+00:16:47.540 --> 00:16:54.740
+ the transient storage to last for more than one frame. But there were many cons, including that the normal
+
+00:16:54.740 --> 00:17:01.940
+ behavior of transient storage is basically just one transaction and this would be modifying that behavior
+
+00:17:01.940 --> 00:17:08.660
+ to be able to have transient storage last over the course of multiple frames. So instead of that, we
+
+00:17:08.660 --> 00:17:16.580
+ decided that we needed something else, another type of transient storage that could last more than one frame.
+
+00:17:17.140 --> 00:17:23.780
+ And we explored basically two ideas. The first one was a precompile or a system contract where you can call
+
+00:17:23.780 --> 00:17:32.740
+ it and just simulating the vouching behavior, right? But at the end of the day, we decided, I mean,
+
+00:17:33.700 --> 00:17:40.900
+ Tony put the CIP, which is 8565, which basically introduces a new opcode that is the voucher opcode,
+
+00:17:40.900 --> 00:17:51.380
+ and it does the same end goal of allowing an account to vouch for a signature that then EasyRecover will
+
+00:17:51.380 --> 00:17:58.500
+ be able to read and then decide whether the account has vouched for the signature or not, right?
+
+00:18:01.220 --> 00:18:08.420
+ Yeah, I think that's the main idea and the context for this. So the question now is whether we want to go
+
+00:18:08.420 --> 00:18:18.580
+ ahead with EIP 8565 for Hego.net 1. I don't think this has been discussed. I was not in ACDE last week. So,
+
+00:18:19.140 --> 00:18:25.060
+ yeah, I just wanted to hear Cordell's opinion whether this was the right path or even if like
+
+00:18:25.860 --> 00:18:30.500
+ everybody has had the chance to read the EIP and what do we think about it?
+
+00:18:31.860 --> 00:18:34.340
+ Yeah. Tony, I don't know if you have more comments on this or
+
+00:18:35.940 --> 00:18:43.860
+ Yeah, I was just wondering, maybe this is even already live on DevNet, on the current DevNet, because
+
+00:18:43.860 --> 00:18:52.820
+ it was previously included in EIP 8151. And now I think I saw there was a new PR that pulled all the
+
+00:18:52.820 --> 00:19:00.660
+ vouching specific stuff from that EIP and moved it into this new EIP. So just to summarize, there's not
+
+00:19:00.660 --> 00:19:08.740
+ like anything new actually added or not too much. The vouching is still more or less the same. And yeah,
+
+00:19:09.700 --> 00:19:15.860
+ I think we can put that on the next DevNet. So we should probably see a fight.
+
+00:19:20.020 --> 00:19:26.580
+ Yeah, I guess the question is whether, is there anyone against introducing a new opcode, changing the
+
+00:19:26.580 --> 00:19:36.580
+ vouch mechanism, or should we just go ahead and add it to them, the one as is currently specified by EIP 8565?
+
+00:19:40.900 --> 00:19:49.220
+ Yeah, I would like to say some words. I don't know, I'm completely lost what's going on actually, because
+
+00:19:50.820 --> 00:19:57.620
+ I mean, this is not new opcode, it's like a new memory you add to EVM. And it's only for work around
+
+00:19:57.620 --> 00:20:05.300
+ to one EIP. And it's not even in this main EIP, it's some new EIP that adds some new memory that's
+
+00:20:06.100 --> 00:20:15.940
+ whatever the fuck is this going on. And I'm really like, like, I'm most confident we know what we actually want to do.
+
+00:20:19.220 --> 00:20:22.340
+ Yeah, I mean, this is this is very fair. I think, I think,
+
+00:20:22.900 --> 00:20:31.060
+ none of this EIP can go alone, right? But you just separated the new EIP for new number for I don't know what's the reason for that.
+
+00:20:31.860 --> 00:20:39.620
+ Um, I don't even understand why frames actually decided to, to transit storage, which by the name is,
+
+00:20:39.620 --> 00:20:47.860
+ is the memory the transaction actually can access as a whole. Now, somehow frames decided, okay, yeah,
+
+00:20:47.860 --> 00:20:54.900
+ fuck that, we will like do per frame, we'll modify this memory, and now it will be per frame, which
+
+00:20:54.900 --> 00:21:01.940
+ concept didn't exist before. And now we have issue because the frames modify it, and nobody actually,
+
+00:21:02.580 --> 00:21:07.620
+ like, yeah, I didn't, I didn't see any, like, good explanation what's going on.
+
+00:21:08.420 --> 00:21:15.780
+ And now this kind of backfires, because we need, like, across frames, apparently, memory, which transit
+
+00:21:15.780 --> 00:21:20.980
+ storage was for, but it's not anymore. So we add one more, but we can only write to it. And like,
+
+00:21:20.980 --> 00:21:27.780
+ some piece of system, we'll read from it. And this is like another hash map that we'll add to the EVM.
+
+00:21:27.780 --> 00:21:32.100
+ And it's like some new state. And yeah, honestly, this is insane.
+
+00:21:34.580 --> 00:21:38.900
+ So just, just to provide you the context, because, of course, this feels like it's,
+
+00:21:38.900 --> 00:21:46.500
+ it just popped up, but it has been in EAP 8151, um, for a few weeks already. And we have been discussing
+
+00:21:46.500 --> 00:21:52.580
+ this at Interop last week. Um, so I, I get that, I get that it feels very, very fresh to many.
+
+00:21:53.220 --> 00:21:58.420
+ Um, whereas some have, like, discussed it, um, for quite some time. And this came from,
+
+00:21:58.420 --> 00:22:03.940
+ like, the vouching was introduced because Carlos did this analysis and identified that, like,
+
+00:22:03.940 --> 00:22:09.620
+ I, I, I, I don't remember the numbers, but it was like, yeah, vouching is super fine. I, I really,
+
+00:22:09.620 --> 00:22:17.300
+ I really understand it. And I know what is it for. And this, like, initial, initial approach with,
+
+00:22:17.300 --> 00:22:23.780
+ like, a bit hacky using of transit storage, it really felt really nice to me. But somehow,
+
+00:22:24.420 --> 00:22:33.220
+ we kind of collapsed multiple, complicated EAPs, and like, turns out nothing works, uh, in co-cooperative
+
+00:22:33.220 --> 00:22:39.940
+ mode. And like, we need to, like, add new things, like new upcodes, new memory, and so on. So we kind
+
+00:22:39.940 --> 00:22:44.820
+ of already, this is like second level of hacking, whatever we've been hacking previously.
+
+00:22:44.820 --> 00:22:52.900
+ Yeah, I see your point. It's basically, you would like that we took the path where T-Store works across
+
+00:22:52.900 --> 00:22:59.780
+ frames, instead of now creating a vouch, opcode, temporal storage space that actually works across
+
+00:22:59.780 --> 00:23:04.420
+ frames, but it's then only readable behind easy recover. Is that, is that like, correct?
+
+00:23:06.580 --> 00:23:12.740
+ I'm not sure what's the correct one, but like, since we're going in circles, and I, I would put it
+
+00:23:12.740 --> 00:23:20.020
+ differently. If this is like critical piece of, of, of that design that we need, like, disable easy
+
+00:23:20.020 --> 00:23:27.060
+ recovery, yeah, we can agree on that. The vouching seems very nice as a way. So if we need transit
+
+00:23:27.060 --> 00:23:32.980
+ storage that works across the transaction, let's use transit storage across the transaction, and
+
+00:23:32.980 --> 00:23:39.140
+ fuck the frames, whatever they want to do with that, they weren't there first. And like, I, I don't see
+
+00:23:39.140 --> 00:23:46.500
+ the, the reason that we need to kind of redesign transient storage because frame said so, and they
+
+00:23:46.500 --> 00:23:51.620
+ don't have good reason to do them. I mean, we're not redesigning the transient storage. I feel like
+
+00:23:51.620 --> 00:23:58.100
+ this is what transient storage kind of was supposed to be, be like. I think the transient storage
+
+00:23:58.100 --> 00:24:02.740
+ implementation that we ended up with makes zero sense. Like it should have been scoped to the call,
+
+00:24:03.620 --> 00:24:06.740
+ not to this like entire transaction, no matter where you are.
+
+00:24:08.100 --> 00:24:14.660
+ Oh, it cannot be to the call because the, the main promise was that it will actually work across the
+
+00:24:14.660 --> 00:24:20.420
+ calls, right? No, I mean, like it can be scoped to the call stack. Like once you make it in a specific
+
+00:24:20.420 --> 00:24:24.660
+ frame, all of the child frames get the transient storage. It makes no sense that it affects the
+
+00:24:24.660 --> 00:24:31.140
+ parent frames. I don't know. Frames wasn't there when the transitory was there. No, no, I'm talking
+
+00:24:31.140 --> 00:24:37.220
+ about call frames. Like, I mean, the transit storage said, is this, this is one transaction, but we have
+
+00:24:37.780 --> 00:24:44.740
+ multiple top level calls. And suddenly this is not true anymore because transit storage works per call,
+
+00:24:44.740 --> 00:24:53.140
+ but like access state works across the whole set. And like, we need to like put boundaries in different
+
+00:24:53.140 --> 00:25:02.980
+ places, right? And now we need like, like combination on all of this. We need a memory that works across
+
+00:25:02.980 --> 00:25:09.300
+ the frames. We need a memory that works only for the call. And like everything like kind of is
+
+00:25:09.300 --> 00:25:15.780
+ it's multiplication or all of this possibilities.
+
+00:25:16.580 --> 00:25:21.940
+ Uh, sorry to interrupt. I, I'm not sure. I didn't expect this to be so technically involved and stuff.
+
+00:25:22.820 --> 00:25:25.700
+ We may want to discuss this in the breakout. Would that be okay?
+
+00:25:26.260 --> 00:25:35.620
+ Yeah, I think that's fun from. Okay. Uh, that was the last agenda item for, uh, the shared discussion.
+
+00:25:36.340 --> 00:25:43.620
+ Uh, there were a few items. Uh, I want to do a vibe check on whether or not we should have an ACDT on
+
+00:25:43.620 --> 00:25:56.020
+ next Monday, the 28th. Uh, so ACDE is going to be on the 29th. So it would be ACDT and an ACDE
+
+00:25:56.580 --> 00:26:06.740
+ back to back. Onscar and Francesco say yes. And Ivan. Okay. Sounds positive. Is there anyone that's
+
+00:26:06.740 --> 00:26:13.940
+ against it or I guess they just wouldn't show up. Okay.
+
+00:26:17.300 --> 00:26:24.740
+ Okay. I think there's sufficient number of thumbs up for that. Uh, we're going to have ACDT on the 28th as well.
+
+00:26:24.740 --> 00:26:33.060
+ All right. And there is ACDT tomorrow, correct? On December 22nd.
+
+00:26:34.580 --> 00:26:47.860
+ And I think, I don't plan on having a PQCL breakout on, I think it's the 29th. Uh, that'll overlap with, uh, ACDE and I just won't be working that day.
+
+00:26:49.140 --> 00:26:57.300
+ Uh, so I think the next PQCL breakout will be on January 5th. Is that okay with everyone or would
+
+00:26:57.300 --> 00:27:05.460
+ you guys prefer to have a PQCL breakout without me?
+
+00:27:05.460 --> 00:27:07.460
+ Yeah.
+
+00:27:07.460 --> 00:27:09.620
+ Okay. I, I would propose canceling the PQCL breakouts until January 5th.
+
+00:27:09.620 --> 00:27:23.940
+ Uh, is everything, is everyone okay with that?
+
+00:27:23.940 --> 00:27:27.620
+ Okay. Sounds good. Uh, anything, uh, Ben?
+
+00:27:27.620 --> 00:27:41.780
+ okay sounds good uh anything uh ben yeah i just want to flag uh not just acdc tomorrow but um i've
+
+00:27:41.780 --> 00:27:49.860
+ asked the champions of um uh pq orbit to give us a deep dive kind of warts and all uh insight into
+
+00:27:50.420 --> 00:27:57.860
+ pq orbit um if we feel we have sufficient core dev representation on the call and people feel
+
+00:27:57.860 --> 00:28:03.860
+ well equipped to make a decision we we may uh on tomorrow's call adopted as um like is our
+
+00:28:03.860 --> 00:28:09.940
+ sorry eyes our headliner um i'm not going to push for that but if if there seems to be some sense of
+
+00:28:09.940 --> 00:28:16.020
+ unanimity around that then then it's just want to flag that is a possible outcome so if you want
+
+00:28:16.020 --> 00:28:26.180
+ um to participate in that then please be there yeah great call out uh and then sorry one other thing
+
+00:28:26.180 --> 00:28:36.180
+ who will be leaving acdt on the 28th dan mario tony one of you guys i'll be around on next monday i can
+
+00:28:36.180 --> 00:28:46.660
+ handle it okay great thank you dan all right uh anything else
+
+00:28:49.300 --> 00:28:58.740
+ yeah a quick question that i raised in discord uh about isar is there a way for us to commit that we
+
+00:28:58.740 --> 00:29:08.020
+ will have a route of legacy bls keys in the cl state post isar so that we can use this route as a reference
+
+00:29:08.020 --> 00:29:15.620
+ to prove the validator index if we know the old bls key so that we can prove the new information about
+
+00:29:15.620 --> 00:29:22.740
+ the validator including the new key and the other new parameters uh dima let's have this discussion in
+
+00:29:22.740 --> 00:29:28.100
+ the cl breakout i don't think he yelled that it's very much uh it's actually already on the agenda as well
+
+00:29:28.740 --> 00:29:36.740
+ uh okay so it's gonna be like right after now right uh it would be well it's the third agenda item is
+
+00:29:36.740 --> 00:29:49.460
+ that okay okay yeah sure okay uh bye everyone uh i have just posted the uh cl breakout call link in
+
+00:29:49.460 --> 00:29:54.500
+ the chat i'm gonna hop to there bye everyone
+
+00:29:58.740 --> 00:30:09.380
+ okay people i suggest that we first continue in this air breakout this vouch um stuff
+
+00:30:12.260 --> 00:30:18.980
+ yeah i'm happy with that and i was thinking about it a bit more and maybe to summarize the whole thing um
+
+00:30:19.540 --> 00:30:26.980
+ so one thing how one can do the vouching is by just allowing t-store to live across frames and frame
+
+00:30:26.980 --> 00:30:34.420
+ transactions or if we don't want that and there were some arguments brought up during interrupt why we
+
+00:30:34.420 --> 00:30:41.700
+ might not want that then we just put it behind a new opcode which in this case is vouch and vouch is only
+
+00:30:42.340 --> 00:30:49.140
+ readable behind easy recover so it's very like decoupled from everything else so there's no backwards
+
+00:30:49.140 --> 00:30:55.780
+ compatibility issues there and i think the argument for why we might not want that was that
+
+00:30:56.740 --> 00:31:03.220
+ we expect multiple users to use one frame transactions such that it makes sense to have everyone
+
+00:31:03.780 --> 00:31:10.180
+ start with clean temporal storage and not like inherit the temporal storage from earlier users in the same
+
+00:31:10.180 --> 00:31:21.220
+ transaction i mean i'd go further than that and say um the expectation is that we we've set from
+
+00:31:21.220 --> 00:31:27.700
+ temporary storage um temporary storage is that it is cleaned uh um if you're at the end of the transaction
+
+00:31:27.700 --> 00:31:33.620
+ you don't have to worry about it bleeding through somewhere else and so contracts might not necessarily
+
+00:31:33.620 --> 00:31:40.980
+ clean up their temporal storage uh at their end of the call frame and now as part of frames we're
+
+00:31:40.980 --> 00:31:47.620
+ essentially allowing you to batch what were previously independent transactions so now you get that bleed through
+
+00:31:48.580 --> 00:31:55.060
+ it's almost like a behavior change
+
+00:32:05.060 --> 00:32:14.260
+ i mean paul do you like to respond to that or i mean i feel like we have to um i like i like the idea just
+
+00:32:14.260 --> 00:32:18.580
+ just to follow up on that um i mean i do prefer like a non
+
+00:32:20.260 --> 00:32:27.300
+ vouch specific so like a frame storage that would go across frame so that because there are other uses
+
+00:32:27.300 --> 00:32:35.620
+ for for doing it but um vouch is like limited in scope i don't know whether it could be expanded later
+
+00:32:44.260 --> 00:32:56.740
+ and to respond to ansgar we do have another uh another suggestion that we could do like a pre-compiled
+
+00:32:56.740 --> 00:33:02.180
+ kind of thing but i think it's basically the same thing because we in that um other
+
+00:33:02.900 --> 00:33:09.540
+ implementation we also introduced this new storage type yeah so yeah the pre-compile is actually the same
+
+00:33:09.540 --> 00:33:15.060
+ but i was going to talk about someone else but i don't want to now restart from reopening like the
+
+00:33:15.060 --> 00:33:22.500
+ whole design space because we were initially also thinking about this 3000 gas limit um limitations so
+
+00:33:22.500 --> 00:33:29.300
+ everything that had to look up additional storage was already like kind of on the edge so there were this
+
+00:33:29.300 --> 00:33:35.380
+ pr by jochem that lowered um easy recover by a bit and now if you pre-run the recovered address it it fits
+
+00:33:35.380 --> 00:33:43.540
+ again and it's it's very it's very attractive to just just put more work behind easy recover but at some
+
+00:33:43.540 --> 00:33:51.620
+ point we will break those fixed um 3000 gas limit cost and right now we are right at the boundary
+
+00:33:59.300 --> 00:34:18.740
+ okay so uh what should we do here um is it too early to add uh eip 8565 to the middle one i'm sensing
+
+00:34:18.740 --> 00:34:24.900
+ that yes it's like um maybe too many changes or something i don't think i don't think it's too early
+
+00:34:24.900 --> 00:34:32.660
+ we would have put it um on the deathlet with eap 8151 the only thing that changed is now it's better
+
+00:34:32.660 --> 00:34:38.260
+ backwards compatible because um you can only read it behind easy recovery instead of um everywhere
+
+00:34:39.460 --> 00:34:43.780
+ um that's basically the only change of course um it's a new upcode that's why um
+
+00:34:44.660 --> 00:34:47.460
+ that definitely feels bigger
+
+00:34:52.580 --> 00:34:55.460
+ so tony you're in favor of adding to the middle one right
+
+00:34:57.060 --> 00:35:04.420
+ yes okay uh can we hear more from people uh that are against adding this to the middle one
+
+00:35:14.660 --> 00:35:25.300
+ you're in favor of adding this to the middle one you're in favor of adding this to the middle one
+
+00:35:25.300 --> 00:35:30.020
+ you're in favor of adding this to the middle one you're in favor of adding this to the middle one
+
+00:35:30.020 --> 00:35:32.820
+ you're in favor of adding this to the middle one you're in favor of adding this to the middle one
+
+00:35:32.820 --> 00:35:36.580
+ you're in favor of adding this to the middle one you're in favor of adding this to the middle one
+
+00:35:36.580 --> 00:35:44.180
+ um i think that would be ideal but um uh how is this proceeding um anyone still like doubtful about
+
+00:35:44.180 --> 00:35:50.740
+ this going in is it too complex in anyone's mind or how should we proceed
+
+00:35:59.140 --> 00:36:02.340
+ marius would you like to um speak loudly about that
+
+00:36:08.660 --> 00:36:16.180
+ not really i i just don't like i don't know it feels so weird to me to create a new story segment that
+
+00:36:19.060 --> 00:36:24.820
+ behaves differently than than the other story segments
+
+00:36:29.140 --> 00:36:33.780
+ um i as i said as i wrote i don't i don't really see a better way right now
+
+00:36:34.580 --> 00:36:41.220
+ to doing this um i don't think the argument that like we don't want to change these 3000 gas
+
+00:36:42.260 --> 00:36:49.060
+ is that valid like we should be able to change the cost of a pre-compile quite easily and we have been
+
+00:36:49.060 --> 00:36:54.100
+ and we have to um in in some circumstances so that's not really an argument for me but
+
+00:36:54.900 --> 00:37:02.900
+ yeah even even even giving that i don't i don't really see a much better way than than than than
+
+00:37:02.900 --> 00:37:10.900
+ than doing this right now i'm even though i don't see a better way i still find it incredibly ugly
+
+00:37:14.340 --> 00:37:20.420
+ yeah answer yeah plus one to what marissa snow said i basically i think i would recommend that we
+
+00:37:20.420 --> 00:37:25.060
+ put it into the devnet as is as proposed by as as proposed in this latest version
+
+00:37:25.700 --> 00:37:31.540
+ i would also though say and that i think applies actually like no one wants to hear this but i do
+
+00:37:31.540 --> 00:37:36.660
+ believe i see this pattern on quite a few related topics right now where basically like we in some
+
+00:37:36.660 --> 00:37:40.660
+ sense really need to sprint obviously to get this out of the door but we are also making a lot of like
+
+00:37:41.940 --> 00:37:46.020
+ decisions that everyone kind of like has a feeling like a little bit like marius i think there's
+
+00:37:46.020 --> 00:37:51.220
+ there's several of these topics um i do think realistically
+
+00:37:53.380 --> 00:37:58.820
+ we need to have one last round like maybe that's later this week maybe that's early next week i don't
+
+00:37:58.820 --> 00:38:04.180
+ know where we look at everything and we really get to at least some sort of reasonably high level of
+
+00:38:04.180 --> 00:38:10.260
+ confidence that the the approaches we have chosen are the right approaches there is two two failure cases
+
+00:38:10.260 --> 00:38:14.820
+ right we might we can be too slow with a quota but we can also ship a higota that we regret for the next
+
+00:38:14.820 --> 00:38:20.980
+ 20 years um i don't want us to make either case either basically to follow the either trap in the right
+
+00:38:20.980 --> 00:38:27.380
+ now i'm i'm i'm even more worried about us making the wrong decisions rather than us being slow so just
+
+00:38:27.380 --> 00:38:33.860
+ wanted to say that we can't just blindly rush either
+
+00:38:33.860 --> 00:38:41.700
+ maybe i all i all valid comments here i think maybe just to add why because you often mentioned in
+
+00:38:41.700 --> 00:38:47.860
+ the chat it's it it feels a little bit overkill and to me it also feels a little bit overkill to be
+
+00:38:47.860 --> 00:38:55.220
+ honest but the reason why it's it's a bit overkill with this new opcode is is really just to to make sure we
+
+00:38:55.220 --> 00:39:02.420
+ don't have to change anything that is like underlying with tempo storage so i will just look at it as a
+
+00:39:02.420 --> 00:39:10.740
+ temporal storage behind the new opcode and we have also like kind of said enough analysis like how many
+
+00:39:10.740 --> 00:39:18.100
+ contracts will benefit from that and it seems also that the ecosystem is very much in favor of of a
+
+00:39:18.100 --> 00:39:25.140
+ feature like this so yeah why it might not be the most elegant solution i would just say we we put it on
+
+00:39:25.140 --> 00:39:30.980
+ the definite and as anska said we can still explore the design space until we freeze the specs
+
+00:39:37.460 --> 00:39:44.740
+ yes frank you yeah i just want to raise an alternative i mentioned this on discord but i think it was in a
+
+00:39:44.740 --> 00:39:54.820
+ thread um what i was saying is we could use transient storage but add a flag to frames
+
+00:39:55.780 --> 00:40:05.140
+ to allow clearing transient storage between frames so to be able to control that rather than default clear
+
+00:40:05.140 --> 00:40:05.860
+ between frames
+
+00:40:08.420 --> 00:40:09.780
+ yeah it's just an option
+
+00:40:14.340 --> 00:40:20.180
+ i think that puts a heavy burden on smart contract developers to think about transient storage in multiple
+
+00:40:20.180 --> 00:40:28.740
+ contexts like now their application needs to be secure both if transient storage clears in across frames and
+
+00:40:28.740 --> 00:40:29.860
+ works across frames
+
+00:40:32.660 --> 00:40:35.140
+ isn't that how it works today on the chain though
+
+00:40:37.780 --> 00:40:42.980
+ what do you mean 4337 batching and so on any kind of batching
+
+00:40:45.940 --> 00:40:46.260
+ um
+
+00:40:48.900 --> 00:40:54.020
+ i mean maybe to a degree 4337 batching but also 4337 batching is not really used
+
+00:40:55.540 --> 00:41:03.460
+ and i think this is like good a good argument of like why a t store is a really strange design
+
+00:41:04.980 --> 00:41:09.860
+ because it works across the 437 batching and why we should not support it across frames
+
+00:41:12.420 --> 00:41:14.580
+ so i don't think that many developers are thinking about
+
+00:41:15.460 --> 00:41:20.420
+ the fact that batching in 4337 is like affecting the t store substantially
+
+00:41:26.740 --> 00:41:32.980
+ i don't know if i if if you're implementing a contract um i think you you do need to consider this
+
+00:41:33.780 --> 00:41:39.620
+ today if it affects the security in any way like you can't ignore it
+
+00:41:41.300 --> 00:41:46.340
+ you can't ignore it but typically they just don't clear the transient storage and so it might only work
+
+00:41:46.340 --> 00:41:51.060
+ for one user of a batch which is also not really a great outcome
+
+00:41:57.700 --> 00:42:02.500
+ like yes i think it is a valid solution in the space of solutions but i don't really see it as a
+
+00:42:03.140 --> 00:42:07.860
+ i don't see it as more attractive than the other solutions that have been proposed
+
+00:42:16.340 --> 00:42:32.340
+ Okay. We have more topics to cover. I would like for us to move on. So I would like for us to push for a decision as of now. Do we see this entering Devna 1? I feel like most people seems to be okay with that.
+
+00:42:36.340 --> 00:42:51.340
+ Do we have stronger voices of not doing that yet? I just wanted to say quickly, like, we're trying to do Hagota in March. And that means that we're trying to have mainnet release candidates, like, the beginning of February.
+
+00:42:51.340 --> 00:43:06.340
+ So we're really not having a lot of time to not be putting things in Devnets. Like, of course, we still have the opportunity to, like, change the specs and make different decisions if other things come to light.
+
+00:43:06.340 --> 00:43:14.340
+ But we need to be more decisive over the next, like, one and a half months than, like, we typically are with the forks.
+
+00:43:14.340 --> 00:43:31.340
+ And so if people feel like they're coming to the calls, and they don't feel prepared to, like, make the decisions, then we need either to be more prepared, or you will have to just accept that, like, some decisions are going to have to get made.
+
+00:43:31.340 --> 00:43:38.340
+ And it may not be exactly what, you know, you prefer to happen into the fork.
+
+00:43:38.340 --> 00:43:53.340
+ But a lot of people are looking into this stuff, like, daily. And I don't think that many of these decisions are just happening without a lot of, like, work behind the scenes and discussions behind the scenes to come up with good solutions.
+
+00:43:53.340 --> 00:44:00.340
+ Yeah, thank you.
+
+00:44:00.340 --> 00:44:08.340
+ Just to paraphrase, I would say that every call from now on until these fork ships, it's going to carry a lot of weight.
+
+00:44:08.340 --> 00:44:20.340
+ So I agree that preparedness is very important for each of the calls that we have, includes ACDT and ACDE and ACDC.
+
+00:44:20.340 --> 00:44:31.340
+ Okay, back to the original question. Should we go ahead with the one I think? Yes. Is there any last opinions against this?
+
+00:44:31.340 --> 00:44:58.340
+ Okay, then I think it's decided. We go with 8565 in DevNet1 for now. Okay, cool. Let's move to the next agenda item, which is banning self-destructs and all in frame transactions.
+
+00:44:58.340 --> 00:45:02.340
+ And this was proposed to be discussed by Jocham.
+
+00:45:02.340 --> 00:45:03.340
+ Yes.
+
+00:45:03.340 --> 00:45:04.340
+ Go ahead.
+
+00:45:04.340 --> 00:45:06.340
+ Yeah, thanks. Thanks, Mario.
+
+00:45:06.340 --> 00:45:12.340
+ First, one general comment I wanted to make regarding the frame transactions, because this is just a comment.
+
+00:45:12.340 --> 00:45:21.340
+ I don't want to sort of description on this, but seeing frames as individual transactions is, I think, a very dangerous take, because this is not true.
+
+00:45:21.340 --> 00:45:35.340
+ There are certain things, certain mechanics, which leak into the next frame, like the warm slots and the warm addresses, and also stuff like a state cache of previous frames being updated, which you can carry via the frame bar.
+
+00:45:35.340 --> 00:45:45.340
+ So I think it is not entirely correct to see frames like this. So it can be seen somewhat as like a new kind of transactions, but we have to realize that things leak from previous transactions.
+
+00:45:45.340 --> 00:45:53.340
+ So that's a general comment. Okay. I want to talk about protocol's most favorite opcode, which is the self-destruct opcode.
+
+00:45:53.340 --> 00:45:57.340
+ Can people see my screen?
+
+00:46:01.340 --> 00:46:03.340
+ Yes, the screen is visible.
+
+00:46:03.340 --> 00:46:05.340
+ Yeah, thank you. Thank you. Okay.
+
+00:46:05.340 --> 00:46:15.340
+ What I want to do in this short presentation is I want to first remove, I think, some confusion about this opcode, because I think that there is a lot of confusion about this thing.
+
+00:46:15.340 --> 00:46:23.340
+ And then I want to propose against what we are proposing now, that is banning this self-destruct opcode in frames.
+
+00:46:23.340 --> 00:46:35.340
+ The first thing is that I want to revisit, like what is the self-destruct opcode, because currently it's actually two opcodes, which, well, two operations which share the same opcode, that's how it should be seen.
+
+00:46:35.340 --> 00:46:51.340
+ If you call the self-destruct opcode, which is the opcode 0xFF, so opcode 255, if you do this in a transaction where this account is being created, then it acts like self-destruct, which means after this transaction completes, you are going to wipe your code, your storage,
+
+00:46:51.340 --> 00:46:55.340
+ and you are going to set your nons back to zero.
+
+00:46:55.340 --> 00:47:05.340
+ And this nons back to zero, this is actually dangerous for the protocol, because this is the only way in the EVM how you can actually decrease nons or using back to zero.
+
+00:47:05.340 --> 00:47:20.340
+ In all other cases, if you call this opcode in an account that was already created in the state, this includes accounts that you have are creating in this transaction with a 7702 delegation.
+
+00:47:20.340 --> 00:47:24.340
+ Then this opcode actually behaves as sent all.
+
+00:47:24.340 --> 00:47:28.340
+ And every time that we discuss this opcode, we are only talking about self-destruct.
+
+00:47:28.340 --> 00:47:36.340
+ I think this is part of the conclusion, because the sent all, the only thing that this does is it sends the complete balance of the account to the beneficiary.
+
+00:47:36.340 --> 00:47:40.340
+ And this does not run any recipient code.
+
+00:47:40.340 --> 00:47:44.340
+ And this is a very important thing because this is the only way.
+
+00:47:44.340 --> 00:47:44.340
+ Well, that's okay.
+
+00:47:44.340 --> 00:47:52.340
+ That's not entirely true, but from the EVM, the only way how you can send all your funds to another account without executing code on this account.
+
+00:47:52.340 --> 00:47:58.340
+ This is a very nice property, because from the smart contract development side, you are going to call into untrusted code.
+
+00:47:58.340 --> 00:48:00.340
+ So this can lead to side effects.
+
+00:48:00.340 --> 00:48:06.340
+ So you would like a way to actually call send EVE without calling into this existing code.
+
+00:48:06.340 --> 00:48:14.340
+ And this is also where the app layer has been proposing this payoff code for, I think, three or so forks, maybe more.
+
+00:48:14.340 --> 00:48:22.340
+ So what is actually in the live traffic, the central opcode is in approximately 89% of the executions.
+
+00:48:22.340 --> 00:48:25.340
+ And the protocol dangerous operation.
+
+00:48:25.340 --> 00:48:30.340
+ So this is where we actually use the destroying of this account is used in 11% of the executions.
+
+00:48:30.340 --> 00:48:33.340
+ And this is, for instance, to create like ephemeral accounts.
+
+00:48:34.340 --> 00:48:38.340
+ You can create like an account with some temporary code, you run it and then you destroy it after.
+
+00:48:39.340 --> 00:48:43.340
+ And again, only this destruction mode is the problem for the protocol.
+
+00:48:43.340 --> 00:48:46.340
+ So from the protocol side, this is why this opcode is so problematic.
+
+00:48:46.340 --> 00:48:51.340
+ And here is why this opcode is problematic in frame transactions.
+
+00:48:51.340 --> 00:48:54.340
+ Because what you can do, you can actually replay transactions.
+
+00:48:54.340 --> 00:49:00.340
+ Of course, if you would not ban the self-destruct, this was in a previous definition.
+
+00:49:00.340 --> 00:49:02.340
+ So what does this look like?
+
+00:49:02.340 --> 00:49:04.340
+ You sign a transaction with non-zero.
+
+00:49:04.340 --> 00:49:07.340
+ This transaction creates a factory.
+
+00:49:07.340 --> 00:49:10.340
+ It's all sent via the create-to factory.
+
+00:49:10.340 --> 00:49:12.340
+ Then you approve the payment.
+
+00:49:12.340 --> 00:49:14.340
+ So now you increase your non-zero.
+
+00:49:14.340 --> 00:49:16.340
+ And then you self-destruct this account.
+
+00:49:16.340 --> 00:49:19.340
+ So after this frame or this transaction completes,
+
+00:49:19.340 --> 00:49:21.340
+ then the non-zero set back to zero.
+
+00:49:21.340 --> 00:49:25.340
+ And you can include the same transaction multiple times into the blockchain,
+
+00:49:25.340 --> 00:49:27.340
+ which is, of course, absolutely not what we want.
+
+00:49:27.340 --> 00:49:34.340
+ What we are currently doing is, I think, a very destructive behavior.
+
+00:49:34.340 --> 00:49:37.340
+ Because we are going to ban this opcode in all behaviors.
+
+00:49:37.340 --> 00:49:41.340
+ So both the send-all and the self-destruct in frame transactions.
+
+00:49:41.340 --> 00:49:49.340
+ This also removes this use case for EVM developers to send Eve to an account without executing code.
+
+00:49:49.340 --> 00:49:58.340
+ And this is, I will give an example in a minute, but there are, so lady or vectorize has this as this library contract.
+
+00:49:58.340 --> 00:50:01.340
+ And that's, I think the next slide, no, it's not.
+
+00:50:01.340 --> 00:50:05.340
+ Which has this force sent operation.
+
+00:50:05.340 --> 00:50:08.340
+ And we are seeing like this uses of the send-all.
+
+00:50:08.340 --> 00:50:11.340
+ We are seeing the rise of this opcode.
+
+00:50:11.340 --> 00:50:17.340
+ Let's also visit something because this live analysis.
+
+00:50:17.340 --> 00:50:20.340
+ We have to realize we are currently not on Glamsterdam.
+
+00:50:20.340 --> 00:50:25.340
+ And in Glamsterdam, we are already repricing the self-destruct behavior.
+
+00:50:25.340 --> 00:50:28.340
+ So not the send-all behavior, we are repricing the self-destruct behavior.
+
+00:50:28.340 --> 00:50:31.340
+ Because if you want to destroy the account, you first have to create it.
+
+00:50:31.340 --> 00:50:34.340
+ So you have to pay 83,600 state gas to create this thing.
+
+00:50:34.340 --> 00:50:40.340
+ And then any deployed code that you are going to deploy is also something that you have to pay for.
+
+00:50:40.340 --> 00:50:46.340
+ And then if you execute this upcode, so the self-destruct, then you are not getting this refund.
+
+00:50:46.340 --> 00:50:49.340
+ So this is economically already very expensive to use.
+
+00:50:49.340 --> 00:50:53.340
+ So we are already, I would say, deprecating this even more in Glamsterdam.
+
+00:50:53.340 --> 00:50:59.340
+ Then about the Soleddy contract, this is a function which is for safe stands for Eve.
+
+00:50:59.340 --> 00:51:08.340
+ So the purpose of this function is to, well, force stands for Eve to a recipient.
+
+00:51:08.340 --> 00:51:14.340
+ And what this does, I'm not sure if you can see my mouse, but we have this is zero and then a bracket call.
+
+00:51:14.340 --> 00:51:18.340
+ What we do there is we first use the normal way to send Eve to this contract.
+
+00:51:18.340 --> 00:51:20.340
+ So we are going to execute code.
+
+00:51:20.340 --> 00:51:25.340
+ The thing is that some of these contracts, if they are going to, for instance, like create a storage slot, for instance,
+
+00:51:25.340 --> 00:51:33.340
+ or some token we see for whatever, then under Glamsterdam, this is going to cost 97,920, I guess.
+
+00:51:33.340 --> 00:51:37.340
+ And the currently deployed contracts have 100,000 guests type of hard coded.
+
+00:51:37.340 --> 00:51:51.340
+ What we can see is if this fails, so that could be an out of gas error, then what it will do is it will call this Eve mover contract.
+
+00:51:51.340 --> 00:51:57.340
+ And what this Eve mover contract does is it's very simple if we just use the send all upcode, so the self-district upcode.
+
+00:51:57.340 --> 00:52:01.340
+ If you are going to ban self-district in-frame transactions, then this won't work.
+
+00:52:01.340 --> 00:52:05.340
+ And there's also a way to actually create a new contract to call this self-district.
+
+00:52:05.340 --> 00:52:06.340
+ This is also not going to work.
+
+00:52:06.340 --> 00:52:10.340
+ So we are going to break this fallback function of this for safe transfer Eve.
+
+00:52:10.340 --> 00:52:16.340
+ And we are going to remove this permissionless payment upcode operation from the EVM.
+
+00:52:16.340 --> 00:52:19.340
+ If you will ban self-district in-frame transactions.
+
+00:52:19.340 --> 00:52:26.340
+ So my point is that we are, so this upcode has two operations and we are now banning both of them in frames.
+
+00:52:26.340 --> 00:52:27.340
+ I think we should not do that.
+
+00:52:27.340 --> 00:52:29.340
+ We should keep send all.
+
+00:52:29.340 --> 00:52:36.340
+ And what we will do there is we will ship ERP 4758, which is deactivate self-district.
+
+00:52:36.340 --> 00:52:43.340
+ The name of this ERP is very confusing because it should just be all self-district operations should now be sent all.
+
+00:52:43.340 --> 00:52:46.340
+ That's how we should think about this, because that is also what the ERP states.
+
+00:52:46.340 --> 00:52:50.340
+ We replace all the behavior of self-district to send all.
+
+00:52:50.340 --> 00:52:52.340
+ Oh, that's actually this slide.
+
+00:52:52.340 --> 00:52:55.340
+ Because this fixes this replay thing.
+
+00:52:55.340 --> 00:53:01.340
+ And the part that the app uses to force send it is what stays.
+
+00:53:01.340 --> 00:53:04.340
+ So we are not breaking all of these use cases.
+
+00:53:04.340 --> 00:53:13.340
+ Now the thing is, what we should do is we remove this frame transaction self-district from ERP 8141.
+
+00:53:13.340 --> 00:53:17.340
+ We remove ERP 4758 from, oh, it says CFI.
+
+00:53:17.340 --> 00:53:20.340
+ That should be PFI because we PFI it in the last ACB.
+
+00:53:20.340 --> 00:53:25.340
+ From PFI to SFI to ERGOTA.
+
+00:53:25.340 --> 00:53:30.340
+ And we are, we will ban the ephemeral contract use case.
+
+00:53:30.340 --> 00:53:31.340
+ Then in ERGOTA.
+
+00:53:31.340 --> 00:53:33.340
+ So we should have a replacement for this.
+
+00:53:33.340 --> 00:53:36.340
+ We should schedule, schedule this replacement also.
+
+00:53:36.340 --> 00:53:42.340
+ The main thing is that in Gremsland we are just deprecating this, this self-district way of doing this.
+
+00:53:42.340 --> 00:53:47.340
+ And we should reach out to the community because all this ephemeral use case.
+
+00:53:47.340 --> 00:53:53.340
+ So the use case where you expect an account to be empty in the sense that you can redeploy a contract there.
+
+00:53:53.340 --> 00:53:55.340
+ That is everything that is going to break in ERGOTA.
+
+00:53:55.340 --> 00:53:58.340
+ We are already going to make this very expensive and clamps to them.
+
+00:53:58.340 --> 00:54:03.340
+ But we need to reach out to people about this.
+
+00:54:03.340 --> 00:54:06.340
+ I hope this was clear.
+
+00:54:06.340 --> 00:54:11.340
+ I also want to talk Carlos, Maria and Luis for helping with this analysis.
+
+00:54:11.340 --> 00:54:18.340
+ And now I will be open for questions.
+
+00:54:18.340 --> 00:54:21.340
+ Thank you, Jochem.
+
+00:54:21.340 --> 00:54:23.340
+ Ben, go ahead, please.
+
+00:54:23.340 --> 00:54:24.340
+ Yeah.
+
+00:54:24.340 --> 00:54:28.340
+ So essentially we are breaking the ephemeral contract use case.
+
+00:54:28.340 --> 00:54:36.340
+ And so if you have something set up so that it is constantly using the same address, you call it, it is broken.
+
+00:54:36.340 --> 00:54:40.340
+ And we had a lot of pushback on that from the community.
+
+00:54:40.340 --> 00:54:43.340
+ And hence tcreate, et cetera.
+
+00:54:43.340 --> 00:54:51.340
+ And I am just wondering, you know, since we have taken everything else out to ship this fork sooner,
+
+00:54:51.340 --> 00:55:01.340
+ it is like a very short notice to, you know, they might have had six months before, but now they have only got two months to be prepared for it.
+
+00:55:01.340 --> 00:55:04.340
+ It is just something to be aware of.
+
+00:55:04.340 --> 00:55:05.340
+ Yes.
+
+00:55:05.340 --> 00:55:08.340
+ I am sorry.
+
+00:55:08.340 --> 00:55:16.340
+ I was going to ask, I can go by the target, because we will be doing that if we need shipping frames.
+
+00:55:16.340 --> 00:55:33.340
+ We will be doing that for all self-destructs within frames, which will very soon become the, like, after PQ, all the transactions will have to go through frames, right?
+
+00:55:33.340 --> 00:55:39.340
+ And so I'm not sure I really buy, like, the developers need to, like, do something anyways.
+
+00:55:39.340 --> 00:55:56.340
+ And then you add on to the issues that Johan discussed with the send-all, where now not only the ephemeral accounts don't work, but the send-all also doesn't work, which is worse, in my opinion.
+
+00:55:56.340 --> 00:56:07.340
+ So, I don't know, I don't think I'm very convinced by that argument, to be honest.
+
+00:56:07.340 --> 00:56:08.340
+ Thank you.
+
+00:56:08.340 --> 00:56:09.340
+ Pavel?
+
+00:56:09.340 --> 00:56:22.340
+ Well, so if you're using an ephemeral contract, it's probably because you're trying to save gas, and you'd probably want to keep using the legacy transactions to do this in the meantime, rather than…
+
+00:56:22.340 --> 00:56:26.340
+ It won't save you any gas after 8037.
+
+00:56:26.340 --> 00:56:29.340
+ And that is the whole point.
+
+00:56:29.340 --> 00:56:41.340
+ They wanted, initially, what they wanted was not to create, was to have the refunds, which we didn't do in Glamsterdam.
+
+00:56:41.340 --> 00:56:44.340
+ So it's not about functionality, it's really about the gas.
+
+00:56:44.340 --> 00:56:48.340
+ But the issue is that if we do the frames thing, then we will be hurting functionality.
+
+00:56:48.340 --> 00:57:06.340
+ So, this is to say, like, I'm not saying that ephemeral accounts is a use case that we shouldn't try to solve.
+
+00:57:06.340 --> 00:57:19.340
+ But I'm saying, like, we are trying to help that use case in the legacy transactions by hurting the send-all in frame transactions.
+
+00:57:19.340 --> 00:57:25.340
+ And the trade-off doesn't seem fair, I guess.
+
+00:57:25.340 --> 00:57:43.340
+ I mean, I do prefer Joachim's proposal to, other than the downside, to do it for everything so that there isn't a behavior difference between frames and legacy transactions.
+
+00:57:43.340 --> 00:57:48.340
+ But it does mean, yeah, we are closing off things.
+
+00:57:48.340 --> 00:57:57.340
+ Okay, Pavel?
+
+00:57:57.340 --> 00:58:04.340
+ Yeah, I think we're missing that tCreate will cause the same issues with frames.
+
+00:58:04.340 --> 00:58:09.340
+ It doesn't matter if it's new opcodes, like, self-destruct.
+
+00:58:09.340 --> 00:58:17.340
+ It will empty an account and it will zero on the nonce.
+
+00:58:17.340 --> 00:58:18.340
+ Yes.
+
+00:58:18.340 --> 00:58:21.340
+ Okay, I should maybe make that slightly more clear.
+
+00:58:21.340 --> 00:58:28.340
+ So, what I think we need to do for these ephemeral accounts is, like, the thing is that you can also run, like, arbitrary code on these accounts.
+
+00:58:28.340 --> 00:58:33.340
+ I think this is what tCreate should move to, because you are right.
+
+00:58:33.340 --> 00:58:38.340
+ This tCreate could indeed introduce the same repayability problem.
+
+00:58:38.340 --> 00:58:57.340
+ What I think what we need to do is we need to move with the tCreate, with the people who demand or use this feature, to move this to a way that is both making available the EVM features, what they want.
+
+00:58:57.340 --> 00:59:25.340
+ And make it compatible with frames, or with not having these completely undecided side effects of replayable transactions.
+
+00:59:25.340 --> 00:59:26.340
+ Okay.
+
+00:59:26.340 --> 00:59:27.340
+ Thank you, Jochem.
+
+00:59:27.340 --> 00:59:31.340
+ I think we should try to move to a decision.
+
+00:59:31.340 --> 00:59:34.340
+ Jochem, would you list the decision space?
+
+00:59:34.340 --> 00:59:40.340
+ I think we are on your suggestion versus keeping DevNet1 as is.
+
+00:59:40.340 --> 00:59:46.340
+ Is that the only decision space that we have, or do we have more options for this?
+
+00:59:46.340 --> 00:59:59.340
+ Okay, so my ask is, it depends, of course, on when we want to launch DevNet1, but I'm also okay if we move this to DevNet2, but I would say let's move this to DevNet1.
+
+00:59:59.340 --> 01:00:09.340
+ So we move this self-district band from EAP8141, and we move EAP4758 from CFI to SFI for Dakota.
+
+01:00:09.340 --> 01:00:16.340
+ I think we can actually do this tomorrow at ACDC to actually decide at least this SFI move.
+
+01:00:16.340 --> 01:00:21.340
+ But that is what I would say what we should do.
+
+01:00:21.340 --> 01:00:23.340
+ And then in particular for DevNet1.
+
+01:00:23.340 --> 01:00:33.340
+ Okay, so we deferred this decision until tomorrow, right?
+
+01:00:33.340 --> 01:00:36.340
+ And we keep DevNet1 as is.
+
+01:00:36.340 --> 01:00:38.340
+ Is that what I'm hearing?
+
+01:00:49.340 --> 01:00:52.340
+ Can we make a decision today?
+
+01:00:53.340 --> 01:00:59.340
+ I would say let's decide today to move this to DevNet1, and then formalize this tomorrow, because I think we can't move it to SFI here.
+
+01:00:59.340 --> 01:01:01.340
+ But that is, that is what I would say.
+
+01:01:01.340 --> 01:01:08.340
+ So move this decision to, so remove, wait, then let me see my screen, because that's, you know, okay.
+
+01:01:08.340 --> 01:01:11.340
+ So, these are the three things.
+
+01:01:11.340 --> 01:01:21.340
+ We move the frame transaction then from EAP8141, and move EAP4758 from CFI, well, not CFI, sorry, to SFI for Hergota.
+
+01:01:21.340 --> 01:01:24.340
+ And then also that we should work with Decreate.
+
+01:01:25.340 --> 01:01:26.340
+ Perfect.
+
+01:01:26.340 --> 01:01:35.340
+ So, I think the one that we can resolve today is whether one goes into DevNet1 of HeGota, right?
+
+01:01:35.340 --> 01:01:36.340
+ Okay.
+
+01:01:36.340 --> 01:01:48.340
+ Just to clarify and put this on the table, are we okay with adding the ask number one, which is removing frame succession, self-destruct ban from EAP8141 into DevNet1?
+
+01:01:48.340 --> 01:01:53.340
+ Can I hear opinions on this, please?
+
+01:01:53.340 --> 01:01:56.340
+ Spencer, please go ahead.
+
+01:01:56.340 --> 01:02:00.340
+ Yeah, I guess I just wanted to, like, put my understanding in on this.
+
+01:02:00.340 --> 01:02:02.340
+ So, like, I guess there's, like, three things.
+
+01:02:02.340 --> 01:02:12.340
+ So, there's obviously, so with banning self-destruct, there's the issue with the fallback for the safes.
+
+01:02:12.340 --> 01:02:24.340
+ With only doing the deactivate self-destruct, then people that rely on it, like I see Milos in the chat, requires Tcreate.
+
+01:02:24.340 --> 01:02:38.340
+ And I guess we can't, on the third thing, like, we can't, I guess the feeling is we can't, we don't want to spend time to add Tcreate this fork just because it has complications with frames and they'll slow us down.
+
+01:02:38.340 --> 01:02:49.340
+ So, there seems to be, like, a trade-off in both cases, but personally, I feel like adding Joachim's changes feels good.
+
+01:02:49.340 --> 01:02:57.340
+ And kind of what Ben said, it is nice to have legacy transactions and frame transactions do the same thing.
+
+01:02:57.340 --> 01:03:04.340
+ But yeah, so personally, I would be in favor of adding it to DevNet1.
+
+01:03:04.340 --> 01:03:05.340
+ Yeah.
+
+01:03:08.340 --> 01:03:11.340
+ Okay.
+
+01:03:11.340 --> 01:03:14.340
+ Anybody else?
+
+01:03:14.340 --> 01:03:16.340
+ More comments on this?
+
+01:03:22.340 --> 01:03:24.340
+ Milos is commenting in chat.
+
+01:03:24.340 --> 01:03:26.340
+ Do you want to say something?
+
+01:03:30.340 --> 01:03:31.340
+ I cannot find it.
+
+01:03:31.340 --> 01:03:33.340
+ Which one?
+
+01:03:34.340 --> 01:03:36.340
+ Is it Milos?
+
+01:03:36.340 --> 01:03:38.340
+ And the build?
+
+01:03:38.340 --> 01:03:40.340
+ Sorry, sorry, I completely missed her.
+
+01:03:40.340 --> 01:03:42.340
+ Yes, Milos, would you like to speak up on this?
+
+01:03:42.340 --> 01:03:50.340
+ Maybe Milos cannot speak up, I can just say the comment is, this is having a big impact.
+
+01:03:50.340 --> 01:04:08.340
+ Basically, a year without ephemeral contracts, is there really no viable to add Tcreate now?
+
+01:04:08.340 --> 01:04:14.340
+ So basically, the ask seems to be whether we can add Tcreate.
+
+01:04:14.340 --> 01:04:22.340
+ Yes, yes, on this part, my feeling is that it is not possible for her contact.
+
+01:04:22.340 --> 01:04:36.340
+ However, what I want to say also, say this in the chat, Milos, I will contact you because I think that the intended behavior is still available in the EVM via some, well, some EVM hacks, I would say, but it is still possible.
+
+01:04:36.340 --> 01:04:43.340
+ You can create a new contract and then you can delegate from your intended ephemeral contract to actually run this code there.
+
+01:04:43.340 --> 01:04:47.340
+ I think this is somewhat equal to the intended use case.
+
+01:04:47.340 --> 01:04:53.340
+ And the cost of that would not be much higher than what you would already have to pay in Grants tab.
+
+01:04:53.340 --> 01:04:57.340
+ I will reach out to you about this.
+
+01:04:57.340 --> 01:05:07.340
+ Oh, actually, sorry, I will actually post this in the ephemeral accounts channel to follow up there.
+
+01:05:07.340 --> 01:05:08.340
+ Okay, thank you.
+
+01:05:08.340 --> 01:05:10.340
+ Back to the decision.
+
+01:05:10.340 --> 01:05:15.340
+ I see in the chat that everyone wants to decide on one and two today.
+
+01:05:15.340 --> 01:05:18.340
+ I feel like number two is a decision for tomorrow.
+
+01:05:18.340 --> 01:05:25.340
+ Just basically a formality moving from CFI to SFI must happen in ACDE.
+
+01:05:25.340 --> 01:05:29.340
+ Let's focus on ask number one for today.
+
+01:05:29.340 --> 01:05:31.340
+ Do we have people against this?
+
+01:05:31.340 --> 01:05:36.340
+ Wait, sorry, sorry, Mari, but we can discuss adding it to the DevNet one, right?
+
+01:05:36.340 --> 01:05:37.340
+ Absolutely.
+
+01:05:37.340 --> 01:05:38.340
+ Yes, that's the question.
+
+01:05:38.340 --> 01:05:40.340
+ So I think this is the important thing.
+
+01:05:40.340 --> 01:05:45.340
+ Like we need to do one and two in DevNet one.
+
+01:05:45.340 --> 01:05:47.340
+ So we don't want just to remove the ban.
+
+01:05:47.340 --> 01:05:56.340
+ We also want to add four, seven, five, eight to DevNet one.
+
+01:05:56.340 --> 01:05:57.340
+ Perfect, perfect.
+
+01:05:57.340 --> 01:05:59.340
+ I was focused on something else.
+
+01:05:59.340 --> 01:06:04.340
+ Okay, let's do that.
+
+01:06:04.340 --> 01:06:06.340
+ Yeah, okay.
+
+01:06:06.340 --> 01:06:09.340
+ Is the decision, I have a question.
+
+01:06:09.340 --> 01:06:15.340
+ So is the decision on 4758 enough to also decide for one?
+
+01:06:15.340 --> 01:06:18.340
+ Or is this a separate question?
+
+01:06:18.340 --> 01:06:23.340
+ Because I see that 4758 decides one.
+
+01:06:23.340 --> 01:06:26.340
+ So, essentially they need to be together.
+
+01:06:26.340 --> 01:06:33.340
+ Like the ban exists because it's a very clear type vector with self-destruct within frames and we need to fix them.
+
+01:06:33.340 --> 01:06:39.340
+ The fix is either you do the ban or you do 5, 7, sorry, 4758, right?
+
+01:06:39.340 --> 01:06:50.340
+ And so what we are saying is like for DevNet one, let's go with the solution, which is going using EIP 4758 instead of the ban.
+
+01:06:50.340 --> 01:07:02.340
+ So we kind of like, what we are saying is like, let's make the decision, the original, the activate self-destruct instead of this new ban that we added.
+
+01:07:02.340 --> 01:07:03.340
+ Yeah, exactly.
+
+01:07:03.340 --> 01:07:05.340
+ So I think this is the single decision.
+
+01:07:05.340 --> 01:07:09.340
+ Like, do we want to have this on DevNet one or do we want to keep the ban?
+
+01:07:09.340 --> 01:07:15.340
+ Okay, let's expedite, like, just jump into 4758 then.
+
+01:07:15.340 --> 01:07:24.340
+ Do we feel like this is, is there anyone against adding 4758 into that new one?
+
+01:07:24.340 --> 01:07:27.340
+ And basically removing the ban?
+
+01:07:39.340 --> 01:07:42.340
+ I see no one against this.
+
+01:07:42.340 --> 01:07:46.340
+ Last call before we formally add into DevNet one.
+
+01:07:46.340 --> 01:07:53.340
+ Again, 4758 going into DevNet one, which means that self-destruct ban is no longer active.
+
+01:07:53.340 --> 01:07:56.340
+ Anyone against this?
+
+01:08:00.340 --> 01:08:01.340
+ All right.
+
+01:08:01.340 --> 01:08:02.340
+ All right.
+
+01:08:02.340 --> 01:08:05.340
+ Then let's formalize it.
+
+01:08:05.340 --> 01:08:15.340
+ So the current way forward is we are going to add 4758 to Hegota DevNet one.
+
+01:08:15.340 --> 01:08:20.340
+ And we are basically removing the ban on self-destruct from frame transactions.
+
+01:08:20.340 --> 01:08:21.340
+ Okay?
+
+01:08:23.340 --> 01:08:24.340
+ Cool.
+
+01:08:24.340 --> 01:08:25.340
+ Yeah.
+
+01:08:25.340 --> 01:08:29.340
+ Let's move into the next topic.
+
+01:08:29.340 --> 01:08:32.340
+ That's also yours, Jecon.
+
+01:08:32.340 --> 01:08:33.340
+ Would you like to go ahead?
+
+01:08:33.340 --> 01:08:34.340
+ Yes.
+
+01:08:34.340 --> 01:08:39.340
+ That's about this change to frames, which is, I don't have slides for this one.
+
+01:08:39.340 --> 01:08:42.340
+ I will be quick about this.
+
+01:08:42.340 --> 01:08:49.340
+ The current way our frames is specified is that we have two, a frame has two gas limits.
+
+01:08:49.340 --> 01:08:51.340
+ The first is execution gas limit.
+
+01:08:51.340 --> 01:08:52.340
+ The second is state gas limit.
+
+01:08:52.340 --> 01:08:57.340
+ The problem is that in the current way how frames are defined, the state gas behaves differently
+
+01:08:57.340 --> 01:09:00.340
+ than the state gas in non-frame transactions.
+
+01:09:00.340 --> 01:09:07.340
+ And with this, I mean that the state gas is not a direct map to the reservoir of the non-frame transactions.
+
+01:09:07.340 --> 01:09:16.340
+ I think this is problematic because we could, for instance, we already know that many apps are inspecting the gas left of code.
+
+01:09:16.340 --> 01:09:22.340
+ In frame transactions, if we, for instance, do a gas check, like if gas left is more than 10 million, for instance,
+
+01:09:22.340 --> 01:09:27.340
+ then we assume that almost, well, most normal operations would succeed.
+
+01:09:27.340 --> 01:09:37.340
+ The problem is in current definition in frame transactions, if there is no state gas left and you are going to create like an account or a new storage slot,
+
+01:09:37.340 --> 01:09:43.340
+ and then this goes out of gas immediately because there is no state gas available.
+
+01:09:43.340 --> 01:09:51.340
+ So the rule in frame transactions is that you cannot spend execution gas to be used on state gas.
+
+01:09:51.340 --> 01:09:58.340
+ And this is different than what we are doing in non-frame transactions because you can spend execution gas on frame transactions just fine.
+
+01:09:58.340 --> 01:10:07.340
+ The problem with this is, so this problem is both on the app side and also on the client side because now clients have to develop two different kinds of EVM.
+
+01:10:07.340 --> 01:10:12.340
+ The one with non-frame transaction gas accounting and the other with frame transaction gas accounting.
+
+01:10:12.340 --> 01:10:19.340
+ The other consequence I could see is that for the app layer, people are going to create two different kinds of codes.
+
+01:10:19.340 --> 01:10:22.340
+ The first code is what happens when we are not using a frame transaction.
+
+01:10:22.340 --> 01:10:27.340
+ The second thing is what happens if you are going to be in a frame transaction.
+
+01:10:27.340 --> 01:10:31.340
+ I think it is undesirable to move this to the app layer.
+
+01:10:31.340 --> 01:10:34.340
+ Let's see, what is the other thing?
+
+01:10:34.340 --> 01:10:37.340
+ Yeah, that's the main points.
+
+01:10:37.340 --> 01:10:49.340
+ So the idea is instead to define it as state gas is to move, to define it as a reservoir gas, so as with AT37.
+
+01:10:49.340 --> 01:10:52.340
+ That's the proposed PR.
+
+01:10:52.340 --> 01:10:58.340
+ I'm not really sure because I think this is about a big change and I don't think I want to push this for DevNet 1.
+
+01:10:58.340 --> 01:11:00.340
+ That's maybe for DevNet 2.
+
+01:11:00.340 --> 01:11:01.340
+ Yeah.
+
+01:11:01.340 --> 01:11:03.340
+ Let's hear some comments.
+
+01:11:03.340 --> 01:11:08.340
+ Got it.
+
+01:11:08.340 --> 01:11:09.340
+ Thank you.
+
+01:11:09.340 --> 01:11:10.340
+ Thank you.
+
+01:11:10.340 --> 01:11:17.340
+ I agree that this is a big decision and DevNet 1 may be too soon to decide.
+
+01:11:17.340 --> 01:11:20.340
+ Do we have other voices on this?
+
+01:11:20.340 --> 01:11:28.340
+ Has anybody else read this proposal and has already thought on this?
+
+01:11:28.340 --> 01:11:30.340
+ On to it a little bit.
+
+01:11:30.340 --> 01:11:36.340
+ I feel like it's something that we may just end up happy to do.
+
+01:11:36.340 --> 01:11:41.340
+ Just fundamentally, it may be too much of a breaking change to ship.
+
+01:11:41.340 --> 01:11:47.340
+ But I would say like, I would say we should spend the next week or two looking into this more.
+
+01:11:47.340 --> 01:11:52.340
+ So on DevNet 1, we kind of keep as is and we kind of tentatively plan for this for DevNet 2.
+
+01:11:52.340 --> 01:12:02.340
+ Like my ideal outcome is that we're able to see the breakage that would come from leaving it as is.
+
+01:12:02.340 --> 01:12:21.340
+ And if we're able to determine that it's not significant enough to not go forward with, we should think about a world where, you know, in the next few years, we might actually totally disable the legacy EOA transactions, which would kind of give us this ability to fully remove the reservoir from the EVM.
+
+01:12:21.340 --> 01:12:40.340
+ So that's like one thing to keep in the back of mind, like one goal to have with the frame transaction here is that if we do this correctly, we might be able to fully remove that reservoir, which I think is good because I think the reservoir adds a lot of complication and it's very unclear to users and developers how it actually works.
+
+01:12:40.340 --> 01:12:41.340
+ Thank you.
+
+01:12:41.340 --> 01:12:42.340
+ Thank you.
+
+01:12:42.340 --> 01:12:43.340
+ Thank you.
+
+01:12:43.340 --> 01:12:44.340
+ Thank you.
+
+01:12:44.340 --> 01:12:45.340
+ Thank you.
+
+01:12:45.340 --> 01:12:46.340
+ Maria.
+
+01:12:46.340 --> 01:12:51.340
+ Oh, so I am still reviewing the proposal exactly.
+
+01:12:51.340 --> 01:12:55.340
+ But I do agree that this is something that we might need to do.
+
+01:12:55.340 --> 01:13:05.340
+ So this is not like the ideal way because ideally like transactions would set different limits and then track them really separately.
+
+01:13:05.340 --> 01:13:20.340
+ So, but I think what we can try to do is like, if we need for now to make the two gas accounting similar, we introduce the reservoir into frames, but we try to do it in a way that then we can change in the future.
+
+01:13:20.340 --> 01:13:35.340
+ So we already put the, and I think your homes PR already does this in a way where we try to keep the structure of frames in a way that is extendable in the future to the multi limits use case.
+
+01:13:35.340 --> 01:13:37.340
+ And then we have everyone.
+
+01:13:37.340 --> 01:13:51.340
+ And then we have everyone, after we launched Egotub, people start to migrate to PQ, then they will start to use frames and use more and more frames and the legacy transactions will stop being used.
+
+01:13:51.340 --> 01:14:04.340
+ And so that is a time where it might be a good point in time where we actually introduce a design where we just stop the reservoir and that would make legacy transactions.
+
+01:14:04.340 --> 01:14:13.340
+ work worse, but because everyone is already using frames and the accounting in frames could be the split limits accounting that we want.
+
+01:14:13.340 --> 01:14:27.340
+ So I think this could be like a sort of a compromise where for now we make frames a little less optimal so that we don't break a lot of contracts while people are still using legacy and frames.
+
+01:14:27.340 --> 01:14:39.340
+ And then as time bonds and then as time bonds and more and more people use frames, we kind of switch and have the two limits and essentially the legacy transaction will become less efficient.
+
+01:14:39.340 --> 01:14:52.340
+ But again, most people won't use it anyway, so the impact would be less than today.
+
+01:14:52.340 --> 01:14:53.340
+ Thank you.
+
+01:14:53.340 --> 01:14:54.340
+ Good.
+
+01:14:54.340 --> 01:14:55.340
+ Good.
+
+01:14:55.340 --> 01:14:56.340
+ Do we have other comments?
+
+01:14:56.340 --> 01:15:10.340
+ I feel like the current path forward seems to be that we are going to analyze this further to add it into DevNet 2 and give people more time to read in this proposal.
+
+01:15:10.340 --> 01:15:13.340
+ Do we have more comments on this?
+
+01:15:13.340 --> 01:15:14.340
+ Anyone has any thoughts?
+
+01:15:14.340 --> 01:15:31.340
+ I would just add something that is not yet fully clear to me, which is the current proposal essentially assumes that state gas refuels live across frames.
+
+01:15:31.340 --> 01:15:52.340
+ So for instance, if frame one does spend some gas, then frame two deletes that state, they could recover the gas essentially, or they could have that gas being refilled.
+
+01:15:52.340 --> 01:16:07.340
+ And I think this is something that I'm not sure we wanted to like if we, it seems like this also touches a bit with the discussion we had before and like, do we see a frame as like a transaction today where things need to be contained?
+
+01:16:07.340 --> 01:16:17.340
+ Then this includes temporal storage, this includes also gas accounting, or do we want frames to share stuff?
+
+01:16:17.340 --> 01:16:29.340
+ And in this case, because each frame has its own limit, I'm wondering if it'd be better to just have the refills be contained within the frame.
+
+01:16:29.340 --> 01:16:40.340
+ But yeah, I don't know if there are any thoughts on this, but this is something that came to mind while I was reading Johan's proposal.
+
+01:16:40.340 --> 01:16:41.340
+ That's a great question.
+
+01:16:41.340 --> 01:16:44.340
+ Johan, have you thought about this case?
+
+01:16:44.340 --> 01:16:49.340
+ Do you have a response?
+
+01:16:49.340 --> 01:17:02.340
+ I think this, this also touches a bit on like this information leakage between frames, and it is indeed this about like how we perceive these frames.
+
+01:17:02.340 --> 01:17:12.340
+ Because at this point, we can't really see them as like batched individual transactions or something like that, because there are like these kind of side effects.
+
+01:17:12.340 --> 01:17:15.340
+ No, I don't have a good response for this.
+
+01:17:15.340 --> 01:17:29.340
+ And like, maybe in general, I wanted to comment on maybe this general point, like, we basically have to choose between two things, or we make everything, the EVM behave the same between legacy, well, non-frame transactions and frame transactions.
+
+01:17:29.340 --> 01:17:39.340
+ And all we have to change like this, the behavior to have like this very nicely divided execution gas and state gas.
+
+01:17:39.340 --> 01:17:45.340
+ And the thing is, at this point, I don't think that we can have like a mix between these two.
+
+01:17:45.340 --> 01:17:48.340
+ So we have to choose one, and I don't know what, what, what, what, whatever demands.
+
+01:17:48.340 --> 01:17:56.340
+ But yeah, I think in general, that this point being brought up, raises maybe a little bit more questions.
+
+01:17:56.340 --> 01:18:00.340
+ I think that this is like an invite for anyone to look into this.
+
+01:18:00.340 --> 01:18:06.340
+ That would be great, because I think we need a lot more eyes on the EVM behavior of this.
+
+01:18:06.340 --> 01:18:09.340
+ I think that that is my general response.
+
+01:18:09.340 --> 01:18:10.340
+ Thank you.
+
+01:18:10.340 --> 01:18:11.340
+ Yeah.
+
+01:18:11.340 --> 01:18:12.340
+ Okay, so just to summarize current path forward is just, again, please take a look at this proposal.
+
+01:18:12.340 --> 01:18:18.340
+ And we are going to analyze this for revision into DevNet2.
+
+01:18:18.340 --> 01:18:22.340
+ Do we have last comments on this from anybody else that is concerns or opinions or thoughts?
+
+01:18:22.340 --> 01:18:23.340
+ All right.
+
+01:18:23.340 --> 01:18:28.340
+ If not, thank you Joachim for raising this topic.
+
+01:18:28.340 --> 01:18:29.340
+ And the proposal.
+
+01:18:29.340 --> 01:18:34.340
+ Let's move on to the next and last topic for the breakout in the agenda.
+
+01:18:34.340 --> 01:18:35.340
+ At least the one in the PM repo.
+
+01:18:35.340 --> 01:18:36.340
+ This one is by Ethan.
+
+01:18:36.340 --> 01:18:37.340
+ Regarding SSC.
+
+01:18:37.340 --> 01:18:37.340
+ Three hashes.
+
+01:18:37.340 --> 01:18:38.340
+ Okay.
+
+01:18:38.340 --> 01:18:39.340
+ Thank you.
+
+01:18:39.340 --> 01:18:40.340
+ Yeah.
+
+01:18:40.340 --> 01:18:41.340
+ Okay.
+
+01:18:41.340 --> 01:18:42.340
+ And we're going to focus on this.
+
+01:18:42.340 --> 01:18:43.340
+ I'm going to focus on this.
+
+01:18:43.340 --> 01:18:44.340
+ So, I'm going to focus on this.
+
+01:18:44.340 --> 01:18:45.340
+ I'm going to focus on this.
+
+01:18:45.340 --> 01:18:46.340
+ I'm going to focus on this.
+
+01:18:46.340 --> 01:18:47.340
+ I'm going to focus on this.
+
+01:18:47.340 --> 01:18:48.340
+ I'm going to focus on this.
+
+01:18:48.340 --> 01:18:49.340
+ I'm going to focus on this.
+
+01:18:49.340 --> 01:18:50.340
+ I'm going to focus on this.
+
+01:18:50.340 --> 01:18:51.340
+ I'm going to focus on this.
+
+01:18:51.340 --> 01:18:52.340
+ I'm going to focus on this.
+
+01:18:52.340 --> 01:18:53.340
+ I'm going to focus on this.
+
+01:18:53.340 --> 01:18:54.340
+ I'm going to focus on this.
+
+01:18:54.340 --> 01:18:55.340
+ If not, thank you Joachim for raising this topic and the proposal.
+
+01:18:55.340 --> 01:18:57.340
+ Let's move on to the next and last topic for the breakout in the agenda.
+
+01:18:57.340 --> 01:19:00.340
+ At least the one in the PM repo.
+
+01:19:00.340 --> 01:19:03.340
+ This one is by Ethan.
+
+01:19:03.340 --> 01:19:05.340
+ Regarding SSC.
+
+01:19:05.340 --> 01:19:06.340
+ Three hashes.
+
+01:19:06.340 --> 01:19:08.340
+ Is Ethan in the call?
+
+01:19:08.340 --> 01:19:09.340
+ That can help us out.
+
+01:19:09.340 --> 01:19:10.340
+ Yes.
+
+01:19:10.340 --> 01:19:11.340
+ Yes.
+
+01:19:11.340 --> 01:19:14.340
+ So, next week at the ACT.
+
+01:19:14.340 --> 01:19:20.340
+ We want to decide whether to use the linear hash or the three hash for the signing.
+
+01:19:20.340 --> 01:19:24.340
+ So, I just want to highlight that I updated the PR.
+
+01:19:24.340 --> 01:19:27.340
+ There is a Courtosis DevNet.
+
+01:19:27.340 --> 01:19:30.340
+ So far I added NetherMind and Nimbus to it.
+
+01:19:30.340 --> 01:19:33.340
+ It seems to work with the three hash.
+
+01:19:33.340 --> 01:19:36.340
+ And also the thing that Vitalik asked about.
+
+01:19:36.340 --> 01:19:42.340
+ This simple Python function to get rid of the scary libraries.
+
+01:19:42.340 --> 01:19:49.340
+ That's just like one file that does the entire hash computation without any libraries.
+
+01:19:49.340 --> 01:19:52.340
+ I put both links in the chat.
+
+01:19:52.340 --> 01:20:01.340
+ I would appreciate if people who are interested in this and want to have an opinion actually give it a try.
+
+01:20:01.340 --> 01:20:08.340
+ And also provide feedback to me during this week so that next ACDE we can have this decision.
+
+01:20:08.340 --> 01:20:20.340
+ Obviously lots of details about SSC.
+
+01:20:20.340 --> 01:20:24.340
+ Like if we want to change like one of the shapes to something else.
+
+01:20:24.340 --> 01:20:25.340
+ I can still do that.
+
+01:20:25.340 --> 01:20:27.340
+ It's not like final final.
+
+01:20:27.340 --> 01:20:28.340
+ Thank you, Ethan.
+
+01:20:28.340 --> 01:20:39.340
+ Just for clarification sake, are you suggesting that this should be considered for DevNet2, right?
+
+01:20:39.340 --> 01:20:40.340
+ Not for DevNet1?
+
+01:20:40.340 --> 01:20:41.340
+ Yes, yes, yes.
+
+01:20:41.340 --> 01:20:45.340
+ Like this link that I shared is a Courtosis that runs locally.
+
+01:20:45.340 --> 01:20:50.340
+ I mean, it's a hash, like either it's always right or it's always wrong.
+
+01:20:50.340 --> 01:20:55.340
+ So it's not something that has to be added to like the DevNet1.
+
+01:20:55.340 --> 01:21:00.340
+ Like I just have this Courtosis thing where you can locally try it out.
+
+01:21:00.340 --> 01:21:04.340
+ And if it works, send me the image, I add it to the config.
+
+01:21:04.340 --> 01:21:08.340
+ And otherwise it's for a future DevNet, like DevNet2 earliest.
+
+01:21:08.340 --> 01:21:18.340
+ It's not an Indefinite one.
+
+01:21:18.340 --> 01:21:19.340
+ Thank you.
+
+01:21:19.340 --> 01:21:20.340
+ All right.
+
+01:21:20.340 --> 01:21:23.340
+ Any opinions or thoughts on this?
+
+01:21:23.340 --> 01:21:29.340
+ Has anybody had the chance to read this proposal?
+
+01:21:29.340 --> 01:21:36.340
+ I mean, NetherMind has and has implemented it.
+
+01:21:36.340 --> 01:21:38.340
+ So we're in the Courtosis.
+
+01:21:38.340 --> 01:21:39.340
+ Cool.
+
+01:21:39.340 --> 01:21:40.340
+ Thank you.
+
+01:21:40.340 --> 01:21:57.340
+ Any other client teams who have an opinion on this?
+
+01:21:57.340 --> 01:22:01.340
+ Just for clarification, we are not making a decision for DevNet1.
+
+01:22:01.340 --> 01:22:03.340
+ This could be considered for DevNet2.
+
+01:22:03.340 --> 01:22:18.340
+ I probably should highlight that DevNet1, I believe when we're doing the shake change there.
+
+01:22:18.340 --> 01:22:23.340
+ Yeah, DevNet1 is linear hash, 40 byte shake.
+
+01:22:23.340 --> 01:22:30.340
+ And after that, it's only the decision whether we want the tree hash or the linear hash, nothing else.
+
+01:22:30.340 --> 01:22:55.340
+ And it's also only the signing hash that goes 40 bytes, not like TX hash or any opcodes or whatever.
+
+01:22:55.340 --> 01:22:56.340
+ Yeah.
+
+01:22:56.340 --> 01:22:57.340
+ Yes.
+
+01:22:57.340 --> 01:23:00.340
+ Do we have questions on this?
+
+01:23:00.340 --> 01:23:06.340
+ Is everyone clear on what's going in DevNet1 versus what's proposed for DevNet2?
+
+01:23:06.340 --> 01:23:07.340
+ Okay.
+
+01:23:07.340 --> 01:23:08.340
+ Okay.
+
+01:23:08.340 --> 01:23:09.340
+ Fair enough.
+
+01:23:09.340 --> 01:23:10.340
+ Yeah.
+
+01:23:10.340 --> 01:23:23.340
+ I guess the path forward is please analyze this for DevNet2 and we can make a decision on this, on a follow-up ACDD where we're deciding what's going on.
+
+01:23:23.340 --> 01:23:24.340
+ into DevNet2.
+
+01:23:24.340 --> 01:23:24.340
+ Yeah.
+
+01:23:24.340 --> 01:23:24.340
+ Yeah.
+
+01:23:24.340 --> 01:23:24.340
+ I think this is the last topic in the agenda for today.
+
+01:23:24.340 --> 01:23:24.340
+ Do we have any other topics that anyone wants to bring to the call that was not added to the agenda?
+
+01:23:24.340 --> 01:23:25.340
+ Yeah.
+
+01:23:25.340 --> 01:23:26.340
+ Yeah.
+
+01:23:26.340 --> 01:23:27.340
+ Yeah.
+
+01:23:27.340 --> 01:23:28.340
+ Yeah.
+
+01:23:28.340 --> 01:23:29.340
+ Yeah.
+
+01:23:29.340 --> 01:23:30.340
+ Yeah.
+
+01:23:30.340 --> 01:23:31.340
+ Yeah.
+
+01:23:31.340 --> 01:23:32.340
+ Yeah.
+
+01:23:32.340 --> 01:23:37.620
+ on a follow-up ACTT where we're deciding what's going on into DevNet2.
+
+01:23:40.980 --> 01:23:43.620
+ Yeah, I think this is the last topic in the agenda for today.
+
+01:23:44.900 --> 01:23:53.960
+ Do we have any other topics that anyone wants to bring to the call that was not added to the agenda today?
+
+01:24:02.340 --> 01:24:20.200
+ I guess, is anyone from ETH Panda Hubs here? Like, I guess I just put the tracker, at least the EELTS tracker, in the chat for, I guess, I think for what DevNet1 is, maybe there's a small discrepancy somewhere, but hopefully not.
+
+01:24:21.940 --> 01:24:27.540
+ But yeah, I mean, assuming that we follow that and get a release out, maybe by the end of day today.
+
+01:24:29.620 --> 01:24:39.140
+ I don't know if anyone from ETH Panda Ops is here. Like, can we launch the DevNet tomorrow? Or is that too quick?
+
+01:24:41.220 --> 01:24:42.900
+ I think Stefan's out of office, right?
+
+01:24:52.500 --> 01:24:57.540
+ Yeah, I think after the call, we can message Barnabas or Parry and then
+
+01:24:59.620 --> 01:25:02.020
+ also get them to update their hack empty.
+
+01:25:03.380 --> 01:25:07.380
+ And yeah, I think maybe we can communicate in the ETH R&D about launching a DevNet tomorrow or
+
+01:25:08.580 --> 01:25:10.980
+ potentially Wednesday, I guess.
+
+01:25:18.820 --> 01:25:25.220
+ Can you maybe ask about, like, what are the plans for next week in terms of
+
+01:25:25.940 --> 01:25:30.820
+ DevNets? Because it might be that a lot of people will be off.
+
+01:25:31.780 --> 01:25:37.220
+ And so I'm wondering if it's like, we are being too optimistic, saying that we'll make decisions on
+
+01:25:37.220 --> 01:25:44.340
+ next ACDT and then we ship a DevNet that week. Because yeah, if most people are out, then
+
+01:25:45.780 --> 01:25:48.500
+ yeah, I'm just trying to be a bit more realistic and
+
+01:25:49.140 --> 01:25:55.460
+ try to get the feel for what are the expectations and are the expectations really something we can do?
+
+01:26:03.780 --> 01:26:07.060
+ This is a great question. I have no answer for this, to be honest.
+
+01:26:07.060 --> 01:26:09.540
+ I don't know what the quorum is going to be next week's calls.
+
+01:26:10.740 --> 01:26:11.860
+ Maybe I jump the gun and...
+
+01:26:14.100 --> 01:26:20.420
+ But yeah, probably if there's not enough people joining next week's calls, it's not safe or
+
+01:26:22.900 --> 01:26:27.940
+ good to make a decision next week. Maybe at least maybe two weeks from now, maybe starting
+
+01:26:27.940 --> 01:26:32.260
+ next year or next year is the one that we're going to really start looking into that next year.
+
+01:26:34.820 --> 01:26:40.660
+ Maybe to make my request a bit more complete. So do we expect to have quorum from every client
+
+01:26:40.660 --> 01:26:47.140
+ next week? I don't know if teams have an idea if at least one person will be here.
+
+01:26:47.140 --> 01:26:51.780
+ And we will have also quorum from specs team and defend ops.
+
+01:26:54.020 --> 01:26:58.980
+ I mean, I think one of the hopes is that we can make the decision on the SSE.
+
+01:27:00.100 --> 01:27:07.540
+ Because just to get the lead time on, you know, if we're doing it, we don't want to make the decision
+
+01:27:08.420 --> 01:27:15.300
+ what we want to do DevNet 2. You know, we want a bit of warning.
+
+01:27:17.380 --> 01:27:24.340
+ But it's not like an earth-shaking, contentious decision, I hope.
+
+01:27:28.660 --> 01:27:31.300
+ I'm not sure what else would be discussed.
+
+01:27:33.860 --> 01:27:42.660
+ Yeah, to be honest, I'm more concerned about, for instance, gas accounting and the vouchings.
+
+01:27:42.660 --> 01:27:48.580
+ Again, like we've, I don't know if these are things that will have a lot of impact to the EVM.
+
+01:27:49.540 --> 01:27:53.700
+ So I worry that we make rush decisions there just because we don't have enough.
+
+01:27:54.660 --> 01:27:56.580
+ But if we have enough people, then that's fine.
+
+01:28:04.260 --> 01:28:11.860
+ Yeah, what I want to repeat is, I will again repeat it. We need more eyes on the EVM spec. And the reason
+
+01:28:11.860 --> 01:28:15.620
+ for this is that I also see things in the chat. Like for instance, you can still inspect the state
+
+01:28:15.620 --> 01:28:21.700
+ gas left in frame. No. And the consensus, well, the function to be that this is not possible. Well,
+
+01:28:21.700 --> 01:28:27.780
+ this is possible today. So this means that there are also some maybe some overlooked parts of the
+
+01:28:27.780 --> 01:28:33.060
+ EVM spec of frames. And also like this vouching. So we really need more eyes on this. So I just wanted to
+
+01:28:33.060 --> 01:28:36.260
+ repeat it.
+
+01:28:40.420 --> 01:28:45.060
+ Ansgar, I see your comment on the chat. Would you like to speak about this? What's your opinion?
+
+01:28:45.060 --> 01:28:53.140
+ Yeah, I mean, I mean, obviously, next week, we have the ACT and then ACDE. I would say we should just,
+
+01:28:53.140 --> 01:28:59.860
+ as a best practice, definitely assume that we need to be able to make decisions, any type of decision on
+
+01:28:59.860 --> 01:29:08.020
+ these calls. That said, we should then still be careful and cautious. And I, again, as I said at the
+
+01:29:08.020 --> 01:29:12.260
+ top of the call that I am a bit worried also that we basically, there's failure cases in both directions.
+
+01:29:12.260 --> 01:29:17.220
+ Being too slow is a clear failure case, but also like making decisions where we actually don't have
+
+01:29:17.220 --> 01:29:21.700
+ the full full confidence that they're right is also failure. So I still think we should need to be
+
+01:29:22.340 --> 01:29:27.860
+ careful and cautious next week. But please, everyone should assume that we need to be ready to make any
+
+01:29:28.580 --> 01:29:35.940
+ any type of decision in principle next week.
+
+01:29:39.940 --> 01:29:50.180
+ Cool. I just wanted to jump into DevNet1 because I feel like we didn't quite close on that. So from the
+
+01:29:50.180 --> 01:29:55.700
+ specs side for DevNet1, we do have, we're expecting to make a release today or tomorrow
+
+01:29:56.260 --> 01:30:03.220
+ for clients to consume based on all the decisions that we made this week and last week. Are clients
+
+01:30:03.220 --> 01:30:10.260
+ going to be ready for a DevNet launch in the middle of this week or is it that too optimistic? Do you have
+
+01:30:10.260 --> 01:30:26.340
+ like a sense of how ready people are going to be for this?
+
+01:30:37.940 --> 01:30:43.140
+ Yeah. Okay. We don't have pandops here, but I feel like they should be prepared for to launch
+
+01:30:43.140 --> 01:30:50.660
+ at the DevNet middle of this week. Client, devs, last call. Are you guys okay? Are you feeling confident?
+
+01:30:50.660 --> 01:30:56.740
+ I already heard, never mind. Anybody else that wants to restate that they will be able to
+
+01:30:57.780 --> 01:31:00.100
+ put out the branch for DevNet1, you know, this week?
+
+01:31:02.900 --> 01:31:03.460
+ Yeah, Tony.
+
+01:31:05.860 --> 01:31:12.980
+ Yeah, I'm wondering, like, is the plan to launch DevNet1 this week in this case?
+
+01:31:15.380 --> 01:31:21.060
+ Optimistically, yes. So we expect to have a spec release today or tomorrow and then
+
+01:31:21.060 --> 01:31:25.300
+ with that carries the tests and then the tests can be consumed by clients.
+
+01:31:26.980 --> 01:31:33.220
+ So, yeah, maybe middle of this week or maybe, yeah.
+
+01:31:33.220 --> 01:31:39.860
+ I see. Just wondering, like, how big is the trade-off to just say, okay, we wait for a few more weeks until
+
+01:31:41.220 --> 01:31:54.100
+ we're going to do a few months. So we're going to do a few months, we're going to do a few more weeks.
+
+01:31:54.100 --> 01:31:54.420
+ So we're going to do a couple of weeks, we're going to do a couple of weeks, so we're going to do a couple of weeks.
+
+01:31:54.420 --> 01:31:55.780
+ So we're going to do a couple of weeks, so we're going to do a couple of weeks, but we're going to do a couple of weeks, but we're going to do a couple of weeks.
+
+01:31:55.780 --> 01:31:59.080
+ quite close, I would say, and it already merges some of the things
+
+01:31:59.080 --> 01:32:01.840
+ we have decided at intro.
+
+01:32:01.840 --> 01:32:04.960
+ So from that angle, definitely positive.
+
+01:32:04.960 --> 01:32:08.700
+ But at the same time, we won't really use it that much
+
+01:32:08.700 --> 01:32:12.040
+ for testing yet, I guess.
+
+01:32:12.040 --> 01:32:12.460
+ Not sure.
+
+01:32:18.500 --> 01:32:21.820
+ That's a great question.
+
+01:32:21.820 --> 01:32:24.680
+ Yeah, I don't know.
+
+01:32:24.680 --> 01:32:26.480
+ Yeah, I agree that maybe it would
+
+01:32:26.480 --> 01:32:31.020
+ be too rushed to have a DevNet, but I
+
+01:32:31.020 --> 01:32:34.700
+ feel like that's going to be the outcome of last week's interop.
+
+01:32:34.700 --> 01:32:38.340
+ So we got together to decide on the spec changes,
+
+01:32:38.340 --> 01:32:44.400
+ and we have some confidence on the ones that are going to land
+
+01:32:44.400 --> 01:32:46.860
+ in this DevNet.
+
+01:32:46.860 --> 01:32:50.680
+ Maybe it's not going to be used, that I agree.
+
+01:32:50.680 --> 01:32:54.680
+ So there will be no much time to test on DevNet one.
+
+01:32:58.020 --> 01:33:06.360
+ I just wanted to ask, is there a downside to moving DevNet one to DevNet two, or not
+
+01:33:06.360 --> 01:33:12.780
+ having-- maybe we have a test release for the DevNet one spec, if clients are able to work
+
+01:33:12.780 --> 01:33:19.120
+ on the spec in parallel and pass the tests, that would be great.
+
+01:33:19.120 --> 01:33:26.920
+ And then having the actual first DevNet as the DevNet two proposed date,
+
+01:33:26.920 --> 01:33:31.540
+ maybe that does make more sense, because then we also get time to iron the spec out a bit more,
+
+01:33:31.540 --> 01:33:37.380
+ if we're not actually going to use the DevNet to test over the holidays.
+
+01:33:37.380 --> 01:33:41.300
+ I don't see a reason to not have DevNet one launched this week.
+
+01:33:45.800 --> 01:33:51.540
+ Like, I think that everybody will be able to implement the tests for DevNet one.
+
+01:33:51.540 --> 01:33:53.300
+ So we might as well just have it live.
+
+01:33:53.300 --> 01:33:57.480
+ I don't think that we'll have DevNet two until the beginning of next year.
+
+01:34:01.540 --> 01:34:10.540
+ To be honest, the comms might be nice as well to share that we've got our first official PQAI DevNet running before the end of the year.
+
+01:34:10.540 --> 01:34:13.540
+ Yeah.
+
+01:34:13.540 --> 01:34:13.540
+ Yeah.
+
+01:34:21.540 --> 01:34:22.040
+ OK.
+
+01:34:22.040 --> 01:34:22.540
+ Yeah.
+
+01:34:22.540 --> 01:34:26.540
+ From the specs side, we're going to work on this today and tomorrow.
+
+01:34:26.540 --> 01:34:30.540
+ We're going to try to have it released as soon as possible for clients to consume.
+
+01:34:30.540 --> 01:34:32.540
+ That will be the first step.
+
+01:34:32.540 --> 01:34:38.540
+ And then we can aim to launch sometime this week, a DevNet.
+
+01:34:38.540 --> 01:34:45.540
+ Is it OK if we keep the comms async through Discord?
+
+01:34:45.540 --> 01:34:50.540
+ And then we can keep you guys updated and see how everything is moving from the spec side and test side.
+
+01:35:06.540 --> 01:35:07.540
+ OK.
+
+01:35:07.540 --> 01:35:08.540
+ I take that as a yes.
+
+01:35:08.540 --> 01:35:09.540
+ Any last comments?
+
+01:35:09.540 --> 01:35:11.540
+ We're about to close up the call.
+
+01:35:11.540 --> 01:35:16.540
+ Anybody has any thoughts on opinions or anything that's not clear?
+
+01:35:25.540 --> 01:35:26.540
+ All right.
+
+01:35:26.540 --> 01:35:29.540
+ If not, thank you everyone for joining.
+
+01:35:29.540 --> 01:35:30.540
+ Yeah.
+
+01:35:30.540 --> 01:35:36.540
+ Happy holidays to everyone and talk to you tomorrow in ACDC.
+
+01:35:36.540 --> 01:35:37.540
+ Thank you.
+
+01:35:37.540 --> 01:35:38.540
+ Thank you.
+
+01:35:38.540 --> 01:35:39.540
+ Thank you.
+
+01:35:49.540 --> 01:35:50.540
+ Bye.
+
+01:35:50.540 --> 01:35:51.540
+ Thanks all.
+
+01:35:51.540 --> 01:35:52.540
+ Bye-bye.
+
+01:35:52.540 --> 01:35:54.130
+ Bye.
+

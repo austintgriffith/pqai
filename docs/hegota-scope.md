@@ -8,7 +8,7 @@
 
 - **In:** frames (EIP-8141), key registration (EIP-8483), retire-the-old-key (EIP-7851), the `ecRecover` change (EIP-8151), and a reserved opcode (EIP-8163).
 - **Out:** 20 EIPs declined in one batch, plus RESERVOIR, CALLSTATUS and EIP-8148.
-- **Left open until Dec 29 at the latest:** whether to add any signature scheme next to leanSPHINCS, a Keccak-f[1600] opcode (EIP-8563), and SELFDESTRUCT. The SELFDESTRUCT ban is in the EIP text since Dec 17; EIP-4758 stays as the fallback.
+- **Left open until Dec 29 at the latest:** whether to add any signature scheme next to leanSPHINCS, a Keccak-f[1600] opcode (EIP-8563), and SELFDESTRUCT. **Update Dec 21 (ACDT #108):** devnet-1 drops the frame SELFDESTRUCT ban and uses EIP-4758 instead.
 - **Since the call (Dec 17–19):** the EIP texts took most of the interop decisions. See [EIP text changes](#eip-text-changes-dec-1719).
 - **The order of attack, from the call chat (Vitalik):** BN254, then BLS12-381, then secp256k1. "CL ASAP is the main conclusion."
 - **Spec freeze** is the aim for the next ACDE, Tuesday Dec 29. No mainnet date was set.
@@ -69,7 +69,7 @@ Marked "proposed", with the default stated for each.
 | ML-DSA-44 verifier | Out | Same |
 | P-384 / P-521 verifier ([EIPs #12955](https://github.com/ethereum/EIPs/pull/12955)) | Out | Same |
 | Keccak-f[1600] opcode, EIP-8563 | In | Gas numbers due on its pull request before Dec 29 (Kev, Sirius, Nico). Not in devnet-1. |
-| 4758 Deactivate SELFDESTRUCT | Out | Kept as a fallback, see below |
+| 4758 Deactivate SELFDESTRUCT | In devnet-1 (ACDT #108, Dec 21) | Replaces the frame ban. Formal scheduling at ACDC or ACDE. See below |
 | 8116 Replace cumulative receipt fields | Out | Frames may need a receipt change anyway |
 
 ### Other signature schemes
@@ -91,6 +91,8 @@ Outcome: all three verifiers default out, the opcode defaults in, and the call a
 - Jochem Brouwer: making an opcode revert has never been done and is "very destructive". He would sooner deactivate it for all transactions. Maria Silva: the decision felt rushed. [1:30, 1:37]
 - The chair wanted this pulled into its own EIP so app developers see it. No support. It stays inside EIP-8141.
 - EIP-4758 stays "proposed" as a fallback until everyone agrees the frames behaviour is safe.
+
+**Update Dec 21 (ACDT #108): the ban is dropped for devnet-1; EIP-4758 goes in.** Jochem Brouwer's proposal, no objection. SELFDESTRUCT then only sends the balance, in every transaction, so frames can't be replayed. The ban had also blocked sending ETH without running the receiver's code (about 89% of live uses; Solady's force-send fallback relies on it). Cost: contracts that self-destruct and redeploy at the same address break in Hegotá; TCREATE is not coming this fork. The EIP text still has the ban until a PR lands. From my own transcript, [recording](https://youtube.com/watch?v=3aVP708fl0w) [0:45–1:08].
 
 ## Decisions from the Berlin interop
 
@@ -154,12 +156,12 @@ A worry raised: the 40-byte hash may break tools. Matt's answer: only wallets us
 |---|---|---|---|
 | Signing hash is 40 bytes of SHAKE256 (FIPS 202). The 32-byte hash is its first 32 bytes, no longer Keccak-256. | 8141 | [#12954](https://github.com/ethereum/EIPs/pull/12954) | Merged Dec 17 |
 | `TXPARAM` no longer returns the signing hash. Code asks for a signature over this transaction with an all-zero message of 32 or 40 bytes. | 8141 | [#12958](https://github.com/ethereum/EIPs/pull/12958) | Merged Dec 17 |
-| SELFDESTRUCT reverts inside frame transactions, at any depth, even to send ETH | 8141 | [#12946](https://github.com/ethereum/EIPs/pull/12946) | Merged Dec 17 |
+| SELFDESTRUCT reverts inside frame transactions, at any depth, even to send ETH | 8141 | [#12946](https://github.com/ethereum/EIPs/pull/12946) | Merged Dec 17. Dropped for devnet-1 in favour of EIP-4758 (ACDT #108) |
 | Base cost 9,000, down from 12,000. The 3,000 for one ECDSA check moves into the proof frame. | 8141 | [#12966](https://github.com/ethereum/EIPs/pull/12966) | Merged Dec 18. To be benchmarked. |
 | Data cost does not count against the 100,000 verify cap | 8141 | [#12617](https://github.com/ethereum/EIPs/pull/12617) | Merged Dec 18 |
 | Signature bytes for the built-in verifiers cost 48 gas a byte, not 64. The EIP's own figure: a leanSPHINCS send drops from about 380,000 to about 290,000 gas. Biggest possible block grows about 3%. | 8141 | [#12919](https://github.com/ethereum/EIPs/pull/12919) | Merged Dec 19 |
 | SETSELFDELEGATE allowed in a constructor: a new account can start with ECDSA off | 7851 | [#12947](https://github.com/ethereum/EIPs/pull/12947) | Merged Dec 17 |
-| VOUCH instruction (`0xa5`) replaces the transient-storage vouch | 8565 (new) | [#12965](https://github.com/ethereum/EIPs/pull/12965) | Merged Dec 18 |
+| VOUCH instruction (`0xa5`) replaces the transient-storage vouch | 8565 (new) | [#12965](https://github.com/ethereum/EIPs/pull/12965) | Merged Dec 18. In devnet-1 "for now" (ACDT #108) |
 | Two-part mempool limit and the canonical paymaster rule dropped | 8151 | [#12967](https://github.com/ethereum/EIPs/pull/12967) | Merged Dec 17 |
 | Contract addresses set, verifier split into its own contract | 8483 | [#12962](https://github.com/ethereum/EIPs/pull/12962) | Merged Dec 18 |
 | 160-bit leanSPHINCS (6,772 bytes, 40-byte key and message) | 8141 | [#12932](https://github.com/ethereum/EIPs/pull/12932) | **Open** |
@@ -168,7 +170,7 @@ A worry raised: the 40-byte hash may break tools. Matt's answer: only wallets us
 | The 32-byte signing hash as the transaction ID users see | 8141 | [#12974](https://github.com/ethereum/EIPs/pull/12974) | **Closed unmerged.** The text still hashes the signatures into the ID. An older alternative, [#12882](https://github.com/ethereum/EIPs/pull/12882), is open. The devnet-1 draft still lists it. |
 | SSZ encoding | 8141 | [#12845](https://github.com/ethereum/EIPs/pull/12845) | Open. Decided Dec 29. |
 | A "forward compatibility" list of what later forks may change (gas numbers, frame limit, encodings, default account) | 8141 | [#12984](https://github.com/ethereum/EIPs/pull/12984) | Open |
-| State gas replaced by reservoir gas | 8141 | [#12981](https://github.com/ethereum/EIPs/pull/12981) | Open, "draft draft" (Jochem Brouwer) |
+| State gas replaced by reservoir gas | 8141 | [#12981](https://github.com/ethereum/EIPs/pull/12981) | Open, "draft draft" (Jochem Brouwer). Not devnet-1; looked at for devnet-2 (ACDT #108) |
 
 So the "Interop" table above is now mostly in the text. The ID question and the 160-bit set are not.
 
@@ -200,6 +202,7 @@ So the "Interop" table above is now mostly in the text. The ID question and the 
 | Date | What |
 |---|---|
 | Dec 18 | PQ-CL #11. Done: attester slashings off until Izar, to be ratified ([calls](calls.md)). |
-| Dec 21–23 | hegota-devnet-1 |
+| Dec 22–24 | hegota-devnet-1. Spec release Dec 21–22, launch mid-week (ACDT #108) |
+| Dec 28 | ACDT #109 |
 | Dec 22 | ACDC #194 and PQ-CL #12, both listed at 14:00 UTC |
 | Dec 29 | ACDE #252 ([pm #2353](https://github.com/ethereum/pm/issues/2353)). Spec freeze aimed. RLP or SSZ. Final round on the extra verifiers and EIP-8563. |

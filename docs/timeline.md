@@ -7,8 +7,7 @@ Newest first. Add a line whenever something changes.
 | Date | What |
 |---|---|
 | ~Dec 19, 2026 | Core devs were to pick the fork path for PQ accounts (Q1, Q2 or Q3). No public pick seen as of Dec 19. |
-| Dec 21, 2026 | ACDT #108 ([pm #2348](https://github.com/ethereum/pm/issues/2348)) |
-| Dec 21–23, 2026 | hegota-devnet-1: cut Dec 21, 160-bit signature sets, SHAKE256 signing hash, VOUCH ([draft spec](https://notes.ethereum.org/@ethpandaops/hegota-devnet-1); was Dec 18, then Dec 21) |
+| Dec 22–24, 2026 | hegota-devnet-1: spec release Dec 21–22, launch mid-week. 160-bit signature sets, SHAKE256 signing hash, VOUCH, EIP-4758 ([draft spec](https://notes.ethereum.org/@ethpandaops/hegota-devnet-1); was Dec 18, then Dec 21) |
 | Dec 22, 2026 | ACDC #194, 14:00 UTC, moved from Dec 24 ([pm #2346](https://github.com/ethereum/pm/issues/2346)). Ratify attester slashings off. |
 | Dec 22, 2026 | PQ-CL #12, 14:00 UTC ([pm #2352](https://github.com/ethereum/pm/issues/2352)). Same slot as ACDC #194 on the agendas. |
 | Dec 29, 2026 | ACDE #252, moved from Dec 31 ([pm #2353](https://github.com/ethereum/pm/issues/2353)). Hegotá spec freeze aimed (ACDE #251). RLP or SSZ. Extra verifiers, EIP-8563. |
@@ -20,6 +19,7 @@ Newest first. Add a line whenever something changes.
 
 | Date | What |
 |---|---|
+| Dec 21 | **ACDT #108.** VOUCH (EIP-8565) goes into devnet-1 "for now"; Marius calls it "incredibly ugly" but sees nothing better. The frame SELFDESTRUCT ban is dropped for devnet-1 and EIP-4758 goes in: SELFDESTRUCT only sends the balance, ephemeral contracts break in Hegotá. Reservoir gas in frames and the SSZ tree hash wait for devnet-2. devnet-1 launch aimed mid-week. Hegotá target said as March, release candidates early February. Ansgar warns against a Hegotá "we regret for the next 20 years". pq-orbit may be picked as Izar headliner at ACDC #194 if unanimous. PQ-CL breakouts paused until Jan 5; ACDT on Dec 28. Own transcript. See [calls](calls.md). |
 | Dec 21 | **Default account merged into EIP-8141** ([EIPs #12975](https://github.com/ethereum/EIPs/pull/12975)). A new account's address now follows from its PQ key via the EIP-7997 `CREATE2` factory; the Dec 19 line "not derived from the PQ key" is outdated. No ERC-1271 in the text. Same day, Toni Wahrstätter's [ethresear.ch post](https://ethresear.ch/t/26495), widely shared: one-transaction EOA migration, key in the Keystore, ERC-1271 and vouching planned for the default code (sketches, no PRs). Forshtat posted two rival default-account drafts on Dec 20 ([#12993](https://github.com/ethereum/EIPs/pull/12993), [#12997](https://github.com/ethereum/EIPs/pull/12997)). See [scope](hegota-scope.md). |
 | Dec 19 | **Signature bytes now cost 48 gas in EIP-8141** ([EIPs #12919](https://github.com/ethereum/EIPs/pull/12919)), for proofs checked by the built-in verifiers; everything else stays at 64. With the base cost cut to 9,000 on Dec 18 ([#12966](https://github.com/ethereum/EIPs/pull/12966)), the EIP puts a leanSPHINCS send at about 290,000 gas. These docs said 384,000 (and 456,000 on the 160-bit set, now about 345,000). The Dec 17 "not in the EIP yet" note is outdated. See [cost per send](tech.md#cost-per-send). |
 | Dec 19 | ERC-8499 is being rewritten on SatoshiLabs' SLIP-0021/0027 and a new SLIP-0028 path draft ([forum](https://ethereum-magicians.org/t/erc-8499-hash-based-key-derivation-from-bip-39/30375), Dec 17). Breaks the old ERC-8499 derivation. Still differs from the lean-sphincs recipe. See [wallets](wallets.md). |

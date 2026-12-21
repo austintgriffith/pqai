@@ -2,7 +2,7 @@
 
 The key numbers and dates, one row each. **Change a number here first, then in the docs.** `python3 tools/check_docs.py` reads the "Old values" column and flags any doc still using one.
 
-Last checked 2026-12-19 (evening).
+Last checked 2026-12-21.
 
 ## Forks and dates
 
@@ -10,12 +10,12 @@ Last checked 2026-12-19 (evening).
 |---|---|---|---|---|
 | Glamsterdam mainnet | Jan 26, 2027 | Confirmed again at ACDE #251 (Dec 17) | ACDE #250, ACDC #193, ACDE #251 | |
 | Glamsterdam on Hoodi | Dec 15, 2026 | Scheduled | ACDE #250 | |
-| Hegotá execution scope | EIP-8141, 8483, 7851, 8151, 8163 scheduled. 20 EIPs declined. Extra signature verifiers, a Keccak-f[1600] opcode (EIP-8563), EIP-4758 and EIP-8116 open until Dec 29. | Decided Dec 17. Checked against Forkcast's decision list. | ACDE #251 | |
+| Hegotá execution scope | EIP-8141, 8483, 7851, 8151, 8163 scheduled. 20 EIPs declined. Extra signature verifiers, a Keccak-f[1600] opcode (EIP-8563) and EIP-8116 open until Dec 29. EIP-4758 goes into devnet-1 in place of the frame SELFDESTRUCT ban (ACDT #108, Dec 21); formal scheduling pending. | Decided Dec 17. Checked against Forkcast's decision list. | ACDE #251 | |
 | Hegotá spec freeze | Aimed for the next ACDE, Tuesday Dec 29, 2026 | Stated aim, "cannot be guaranteed" | ACDE #251 | |
 | Hegotá mainnet | No date. Working timeline from the Berlin interop: end of Q1 2027, client release cut early February. Views run to June. | Open; a working plan, not a call decision | ACDE #250, ACDT #106, [Eisblume log](https://hackmd.io/@matt/eisblume-decision-log) | |
 | Izar | Consensus fork after Hegotá. Path not chosen (pq-gasper or pq-orbit). | Open | ACDC #193 | |
 | hegota-devnet-0 | Launched Dec 14, three days late. 100% participation. Runs the old 144-bit signature sets. | Live | ACDT #107 | |
-| hegota-devnet-1 | Cut Dec 21, launch Dec 21–23. 160-bit sets, 40-byte SHAKE256 signing hash over RLP, VOUCH (EIP-8565). Was aimed at Dec 18. | Draft devnet spec, as of Dec 19. Some EIP changes it lists are still open pull requests. | ACDE #251, [devnet-1 spec](https://notes.ethereum.org/@ethpandaops/hegota-devnet-1) | |
+| hegota-devnet-1 | Spec release Dec 21–22, launch aimed mid-week (Dec 22–24). 160-bit sets, 40-byte SHAKE256 signing hash over RLP (linear, not tree), VOUCH (EIP-8565), EIP-4758 instead of the frame SELFDESTRUCT ban. Was aimed at Dec 18, then Dec 21. | Agreed at ACDT #108. Some EIP changes it lists are still open pull requests. | ACDE #251, ACDT #108, [devnet-1 spec](https://notes.ethereum.org/@ethpandaops/hegota-devnet-1) | |
 | hegota-devnet-2 | Final gas values, after benchmarks on devnet-1. Would take any verifier or opcode approved by Dec 29. No date. | Expected | ACDT #107, ACDE #251 | |
 | EF overall target | H1 2027 | EF statement. The "timeline review in January" line was removed from the page on Dec 11. | pq.ethereum.org | `review in January` |
 
