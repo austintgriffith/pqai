@@ -103,4 +103,7 @@ Keep it short. When a fact here changes, change it here and in the doc it points
 
 ## Not done
 
+- Run `python3 tools/whats_new.py` (not run since Dec 21 morning) and fold changes into `docs/`.
+- Read [EIPs PR #12993](https://github.com/ethereum/EIPs/pull/12993) (Forshtat, default account) and add it to the default account section of `docs/hegota-scope.md`.
+- ACDC #194 is Dec 22, 14:00 UTC (on the calendar): transcribe and write it up the same day.
 - Read [Antonio Sanso's post](https://x.com/asanso/status/2133564920021020885) that Vitalik linked in the ACDE #251 chat, when Austin shares an X tab. It may back the "BLS before secp256k1" order. Then update `docs/threat.md` and `docs/bn254.md`, which are still dated Dec 10.
