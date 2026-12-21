@@ -90,3 +90,6 @@ This first pass came from web search and page summaries on Dec 10, 2026. Weak sp
 - **Address collision resistance.** 160-bit security with 20-byte addresses gives it up. Which apps break?
 - **leanVM on a 192-bit field.** Does that move its Jan 31 spec-confidence date?
 
+- **Who can migrate an account after ECDSA breaks?** (Dec 21) The migration is authorized by the old key. Once that key can be forged, an attacker can migrate any unmigrated account to their own PQ key. Raised by TMerlini under [Toni's post](https://ethresear.ch/t/26495); suggests a cutoff and ERC-8373 key bindings made in advance. No answer yet.
+- **Keystore or account storage?** (Dec 21) The merged EIP-8141 text keeps the key at `KEY_SLOT` in the account. Toni's post puts it in the shared Keystore. The wallet group's keystore answer was due in 1–2 weeks from Dec 17.
+- **Does the default account answer ERC-1271?** (Dec 21) Not in the merged text. Planned in Toni's post. Forshtat's two drafts take opposite sides.

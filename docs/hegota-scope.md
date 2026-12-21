@@ -123,6 +123,27 @@ Matt (lightclient) read a decision log from three days of in-person work. Pull r
 
 **The debate, Dec 19:** Ryan McOso (MetaMask) [says](../sources/tweets/2026-12-19-mcoso_-leansphincs-eoa-address.md) the default account is "not really an improvement" without seed phrase → leanSPHINCS key → address in the protocol. The log above says no to that for now. Derek Chiang has said in public that the account still needs an EOA or a factory to exist.
 
+**Update Dec 21: the text is merged, and Toni's write-up goes further.** Two things landed the same morning, and they don't fully agree.
+
+*The EIP text* ([EIPs #12975](https://github.com/ethereum/EIPs/pull/12975), merged Dec 21; read from `eip-8141.md` the same day):
+
+- Key in the account's own storage at `KEY_SLOT`, as above. No keystore.
+- **A new account's address does follow from its PQ key**, through a factory. Initcode writes the key and runs `SETSELFDELEGATE(0x8141)`; it is deployed with the EIP-7997 `CREATE2` factory and a fixed salt. The address commits to the key, is the same on every chain with that factory, and can receive funds before it exists. No ECDSA key is ever made. This answers much of McOso's objection, though not in the protocol itself.
+- That first transaction deploys during validation, so it can't use the public mempool. Later ones can.
+- **No ERC-1271, no NFT receiver hooks.** A call to the account runs empty code. A safe transfer of an ERC-721 or ERC-1155 to it reverts.
+
+*Toni Wahrstätter's post* ([ethresear.ch 26495](https://ethresear.ch/t/26495), Dec 21, [saved](../sources/forums/ethresear.ch-26495.md); widely shared on X). Thanks lightclient, Derek, Vitalik and Mislav. He says the default-code parts are "sketches, as there aren't PRs for these changes yet."
+
+- **Migration is one transaction, five frames:** old key proves (frame 0), new leanSPHINCS key proves (1), default code approves (2), the account writes its key row (3), set-delegate to `0x8141` (4). Both keys sign the full signing hash. Frames 3 and 4 are atomic, so the account can't end up with ECDSA off and no key. Same address, balances, history.
+- **The key goes in the Keystore**, a shared contract (ERC draft) with one row per key naming its verifier. The merged text says account storage instead.
+- **The default code is planned to answer ERC-1271 and to vouch**, both in the account's own transaction and when a relayer calls it with a PROOF frame over the exact `(hash, v, r, s)`. So `permit`, ERC-3009 and Permit2 would keep working. Not in the text.
+- New accounts: same `CREATE2` path as the text.
+- Size: leanSPHINCS proof about 6.7 kB; a whole ECDSA transfer as a frame transaction about 260 bytes. EIP-8288 aggregation won't ship in Hegotá; "possibly already in I\*".
+
+**Two more drafts, Dec 20,** from Alex Forshtat, both marked early WIP and partly AI-written by him: a [smart-account-like default account](https://github.com/ethereum/EIPs/pull/12993) (ERC-1271, NFT hooks, keystore, optional 2-of-2 ECDSA + leanSPHINCS) and an [EOA-like one](https://github.com/ethereum/EIPs/pull/12997) (reports zero code to contracts so they take the EOA path, VOUCH only, key in `KEY_SLOT`).
+
+**Open question raised in the first reply** (TMerlini, Dec 21): once ECDSA can be forged, an attacker can send the same five frames with their own PQ key and take any account that hasn't migrated. Stop ECDSA-authorized migrations at some date, or allow them only to a key committed earlier? He points to ERC-8373 (draft). No answer yet.
+
 A worry raised: the 40-byte hash may break tools. Matt's answer: only wallets use the signing hash, and the RPC hash stays 32 bytes. Outreach is still needed. [0:29–0:31]
 
 ## EIP text changes, Dec 17–19
@@ -142,7 +163,7 @@ A worry raised: the 40-byte hash may break tools. Matt's answer: only wallets us
 | Two-part mempool limit and the canonical paymaster rule dropped | 8151 | [#12967](https://github.com/ethereum/EIPs/pull/12967) | Merged Dec 17 |
 | Contract addresses set, verifier split into its own contract | 8483 | [#12962](https://github.com/ethereum/EIPs/pull/12962) | Merged Dec 18 |
 | 160-bit leanSPHINCS (6,772 bytes, 40-byte key and message) | 8141 | [#12932](https://github.com/ethereum/EIPs/pull/12932) | **Open** |
-| Default account with the key in storage | 8141 | [#12975](https://github.com/ethereum/EIPs/pull/12975) | **Open** |
+| Default account with the key in storage | 8141 | [#12975](https://github.com/ethereum/EIPs/pull/12975) | **Merged Dec 21** |
 | Public mempool v1: self-paying senders only | 8141 | [#12991](https://github.com/ethereum/EIPs/pull/12991) | **Open** |
 | The 32-byte signing hash as the transaction ID users see | 8141 | [#12974](https://github.com/ethereum/EIPs/pull/12974) | **Closed unmerged.** The text still hashes the signatures into the ID. An older alternative, [#12882](https://github.com/ethereum/EIPs/pull/12882), is open. The devnet-1 draft still lists it. |
 | SSZ encoding | 8141 | [#12845](https://github.com/ethereum/EIPs/pull/12845) | Open. Decided Dec 29. |

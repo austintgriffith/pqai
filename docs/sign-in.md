@@ -18,6 +18,7 @@ Not everyone gets a deployed contract, but everyone who goes PQ gets an account 
 - Migration is opt-in. An account that does nothing stays a plain ECDSA account.
 - An account migrates by delegating to wallet code and turning its ECDSA key off (EIP-7851, scheduled for Hegotá at [ACDE #251](hegota-scope.md), Dec 17). It keeps its address. Its code starts with `0xef0101`.
 - The default account is "a simple account for all users" and will support ERC-1271 (lightclient, ACDE #251, Dec 17; not in the EIP-8141 text yet).
+- **Dec 21:** the merged EIP-8141 text says the default account answers no ERC-1271 call: a call to it runs empty code. Toni Wahrstätter's [post](https://ethresear.ch/t/26495) the same day says "the plan is" for it to answer ERC-1271, but only inside a frame transaction that carries the proof. So an offline sign-in, with no transaction, still has no answer.
 
 ## The four account states an app will see
 

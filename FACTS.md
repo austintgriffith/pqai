@@ -75,7 +75,7 @@ Last checked 2026-12-19 (evening).
 | Retire-the-key EIP | EIP-7851 SETSELFDELEGATE. Scheduled for Hegotá on Dec 17, straight from declined. Since Dec 17 the text also lets a new contract run it in its constructor, so an account can start life with no ECDSA key. | Decided. Constructor rule is draft text ([EIPs #12947](https://github.com/ethereum/EIPs/pull/12947)). | ACDE #251, EIP-7851 | `Still formally declined` |
 | `ecRecover` change | EIP-8151, scheduled for Hegotá on Dec 17 | Decided | ACDE #251 | |
 | leanSPHINCS seed phrase | 24 words → SLIP-0010 hardened, path `m/44'/1272979177'/account'/0'/index'` | Merged in the lean-sphincs repo Dec 18. No wallet ships it yet. | [lean-sphincs #117](https://github.com/ethereum/lean-sphincs/pull/117) | |
-| Default account address | Not derived from the PQ key. Key in storage at `KEY_SLOT`; account delegates to `0x8141`. | Berlin interop decision; EIP text open | Eisblume log, EIPs #12975 | |
+| Default account address | Existing EOA: keeps its address. New account: `CREATE2` address from the PQ key via the EIP-7997 factory, same on every chain. Key in storage at `KEY_SLOT`; account delegates to `0x8141`. | In the EIP text (merged Dec 21) | EIP-8141, EIPs #12975 | Not derived from the PQ key (Dec 19) |
 | Disabled-key code prefix | `0xef0101` | Draft | EIP-7851 | |
 | Opcode | `0xA7`, provisional. EIP-8298 claims the same. | Open | devnet spec | |
 | Permit tokens that still accept the old key | 359 of 406 | Third-party census, Dec 6 | ethresear.ch 26358 | |
